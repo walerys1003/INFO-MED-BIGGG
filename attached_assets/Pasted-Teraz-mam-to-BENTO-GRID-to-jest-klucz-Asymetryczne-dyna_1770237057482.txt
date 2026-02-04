@@ -1,0 +1,215 @@
+Teraz mam to! BENTO GRID - to jest klucz! Asymetryczne, dynamiczne układy jak japońskie pudełko bento, gdzie każdy moduł ma INNY rozmiar i kształt. Oto kompletnie przeprojektowana specyfikacja z różnorodnością układów:
+📋 SPECYFIKACJA INFO MED - DYNAMICZNY BENTO GRID 2026
+Asymetryczne, Zróżnicowane Układy dla 20 Specjalizacji
+🎯 FILOZOFIA DESIGNU 2026
+
+KONIEC z nudnymi, identycznymi prostokątami!
+
+Każda sekcja specjalizacji ma UNIKALNY UKŁAD - jak przegródki w japońskim bento box. Różne rozmiary, różne proporcje, różne konfiguracje. Oko użytkownika "podróżuje" po stronie, odkrywając różnorodność form.
+🔴 SEKCJA PREMIUM - 4 UNIKALNE UKŁADY BENTO
+
+Każda z 4 głównych specjalizacji ma KOMPLETNIE INNY układ!
+ONKOLOGIA - Układ "DOMINANT HERO"
+
+Duży blok główny dominuje, mniejsze otaczają
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  INFO MED ONKOLOGIA                                         [WSZYSTKIE →]   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ┌───────────────────────────────────────────┐  ┌─────────────────────────┐ │
+│  │                                           │  │                         │ │
+│  │                                           │  │    ARTYKUŁ #2           │ │
+│  │           HERO ARTYKUŁ                    │  │    ┌─────┐              │ │
+│  │           (MEGA ZDJĘCIE)                  │  │    │MINI │ Tytuł na    │ │
+│  │                                           │  │    │ATURA│ 2 linijki   │ │
+│  │           span: 3 kolumny × 2 rzędy       │  │    └─────┘              │ │
+│  │                                           │  │    Lead tekst...        │ │
+│  │    ┌─────────────────────────────────┐    │  │    [● ONKOLOGIA] 2h     │ │
+│  │    │ [ETYKIETA ONKOLOGIA]            │    │  ├─────────────────────────┤ │
+│  │    │                                 │    │  │                         │ │
+│  │    │ TYTUŁ GŁÓWNEGO ARTYKUŁU         │    │  │    ARTYKUŁ #3           │ │
+│  │    │ NA 3 LINIJKI TEKSTU MAX         │    │  │    ┌─────┐              │ │
+│  │    │                                 │    │  │    │MINI │ Tytuł na    │ │
+│  │    │ Lead artykułu z opisem na       │    │  │    │ATURA│ 2 linijki   │ │
+│  │    │ maksymalnie 3 linijki...        │    │  │    └─────┘              │ │
+│  │    │                                 │    │  │    Lead tekst...        │ │
+│  │    │ [CZYTAJ WIĘCEJ →]               │    │  │    [● ONKOLOGIA] 5h     │ │
+│  │    └─────────────────────────────────┘    │  │                         │ │
+│  └───────────────────────────────────────────┘  └─────────────────────────┘ │
+│                                                                             │
+│  ┌───────────────┐ ┌───────────────┐ ┌───────────────┐ ┌─────────────────┐  │
+│  │  ARTYKUŁ #4   │ │  ARTYKUŁ #5   │ │  ARTYKUŁ #6   │ │   ARTYKUŁ #7    │  │
+│  │  ┌───────┐    │ │  ┌───────┐    │ │  ┌───────┐    │ │   ┌───────┐     │  │
+│  │  │ MINI  │    │ │  │ MINI  │    │ │  │ MINI  │    │ │   │ MINI  │     │  │
+│  │  └───────┘    │ │  └───────┘    │ │  └───────┘    │ │   └───────┘     │  │
+│  │  Tytuł...     │ │  Tytuł...     │ │  Tytuł...     │ │   Tytuł...      │  │
+│  │  [3h]         │ │  [1 dzień]    │ │  [2 dni]      │ │   [tydzień]     │  │
+│  └───────────────┘ └───────────────┘ └───────────────┘ └─────────────────┘  │
+│                                                                             │
+│  ┌───────────────────────────────────────┐  ┌───────────────────────────┐   │
+│  │  📊 RAPORT SPECJALNY                  │  │  🔬 BADANIE KLINICZNE     │   │
+│  │  "Immunoterapia 2026 - przełom        │  │  Trial NCT-2026-ONK       │   │
+│  │   w leczeniu raka płuca"              │  │  Faza III - rekrutacja    │   │
+│  │  [POBIERZ PDF →]                      │  │  [SZCZEGÓŁY →]            │   │
+│  └───────────────────────────────────────┘  └───────────────────────────┘   │
+│                                                                             │
+│  📊 TOTAL: 9 artykułów + raport + badanie                                   │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+Grid CSS:
+
+grid-template-columns: repeat(4, 1fr);
+grid-template-rows: auto auto auto;
+Hero: grid-column: 1 / 4; grid-row: 1 / 3;
+
+NEUROLOGIA - Układ "MOSAIC TILES"
+
+Kafelki różnej wielkości tworzące mozaikę
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  INFO MED NEUROLOGIA                                        [WSZYSTKIE →]   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ┌─────────────────────┐ ┌─────────────────────────────────────────────────┐│
+│  │                     │ │                                                 ││
+│  │    ARTYKUŁ #1       │ │              ARTYKUŁ #2 (WIDE)                  ││
+│  │    (TALL CARD)      │ │              ZDJĘCIE PANORAMICZNE               ││
+│  │                     │ │                                                 ││
+│  │    ┌───────────┐    │ │    ┌────────────────────────────────────────┐   ││
+│  │    │           │    │ │    │ [NEUROLOGIA]                           │   ││
+│  │    │  ZDJĘCIE  │    │ │    │ Tytuł artykułu na 2 linijki tekstu    │   ││
+│  │    │  PIONOWE  │    │ │    │ Lead wprowadzający do treści...        │   ││
+│  │    │           │    │ │    └────────────────────────────────────────┘   ││
+│  │    │  4:5      │    │ └─────────────────────────────────────────────────┘│
+│  │    │           │    │                                                    │
+│  │    │           │    │ ┌────────────────┐ ┌────────────────┐ ┌──────────┐│
+│  │    └───────────┘    │ │  ARTYKUŁ #3    │ │  ARTYKUŁ #4    │ │ ART. #5  ││
+│  │                     │ │                │ │                │ │          ││
+│  │    Tytuł na         │ │  [MINI] Tytuł  │ │  [MINI] Tytuł  │ │ [MINI]   ││
+│  │    2 linijki        │ │  Lead...       │ │  Lead...       │ │ Tytuł    ││
+│  │                     │ │  [2h]          │ │  [5h]          │ │ [1d]     ││
+│  │    Lead tekst       │ └────────────────┘ └────────────────┘ └──────────┘│
+│  │    opisowy...       │                                                    │
+│  │                     │ ┌──────────────────────────────────────────────┐  │
+│  │    [● NEUROLOGIA]   │ │  🧠 QUIZ DIAGNOSTYCZNY                       │  │
+│  │    [3 godz.]        │ │  "Sprawdź swoją wiedzę o SM - 10 pytań"     │  │
+│  │                     │ │  [ROZPOCZNIJ QUIZ →]                         │  │
+│  └─────────────────────┘ └──────────────────────────────────────────────┘  │
+│                                                                             │
+│  ┌────────────────────────────────────────────────────────────────────────┐ │
+│  │  LISTA TEKSTOWA: ● Art.6 tytuł [2d] │ ● Art.7 tytuł [3d] │ ● Art.8 [5d]│ │
+│  └────────────────────────────────────────────────────────────────────────┘ │
+│                                                                             │
+│  📊 TOTAL: 8 artykułów + quiz                                               │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+Grid CSS:
+
+Tall card: grid-row: span 2;
+Wide card: grid-column: span 3;
+Quiz: grid-column: span 3;
+
+KARDIOLOGIA - Układ "FEATURED + GRID"
+
+Wyróżniony artykuł + siatka kafelków + video
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  INFO MED KARDIOLOGIA                                       [WSZYSTKIE →]   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ┌───────────────────────────────────────────────────────────────────────┐  │
+│  │                                                                       │  │
+│  │              🎬 FEATURED VIDEO - PEŁNA SZEROKOŚĆ                      │  │
+│  │                                                                       │  │
+│  │    ┌──────────────────────────────────────────────────────────────┐   │  │
+│  │    │                                                              │   │  │
+│  │    │                    ▶  PLAY BUTTON                            │   │  │
+│  │    │               (Video thumbnail 21:9)                         │   │  │
+│  │    │                                                              │   │  │
+│  │    └──────────────────────────────────────────────────────────────┘   │  │
+│  │    [● WIDEO] Konferencja Biomechanika Przyszłości - Nowe Metody       │  │
+│  │    Ablacji | Łódź 2026 | 45 min                                       │  │
+│  │                                                                       │  │
+│  └───────────────────────────────────────────────────────────────────────┘  │
+│                                                                             │
+│  ┌─────────────────┐ ┌─────────────────┐ ┌─────────────────┐ ┌───────────┐  │
+│  │   ARTYKUŁ #1    │ │   ARTYKUŁ #2    │ │   ARTYKUŁ #3    │ │ ART. #4   │  │
+│  │   ┌─────────┐   │ │   ┌─────────┐   │ │   ┌─────────┐   │ │ ┌──────┐  │  │
+│  │   │  MINI   │   │ │   │  MINI   │   │ │   │  MINI   │   │ │ │ MINI │  │  │
+│  │   │  16:9   │   │ │   │  16:9   │   │ │   │  16:9   │   │ │ └──────┘  │  │
+│  │   └─────────┘   │ │   └─────────┘   │ │   └─────────┘   │ │ Tytuł     │  │
+│  │   Tytuł na 2    │ │   Tytuł na 2    │ │   Tytuł na 2    │ │ [2h]      │  │
+│  │   linijki       │ │   linijki       │ │   linijki       │ │           │  │
+│  │   Lead...       │ │   Lead...       │ │   Lead...       │ ├───────────┤  │
+│  │   [● KARDIO]    │ │   [● KARDIO]    │ │   [● KARDIO]    │ │ ART. #5   │  │
+│  │   [2h]          │ │   [5h]          │ │   [1d]          │ │ ┌──────┐  │  │
+│  │                 │ │                 │ │                 │ │ │ MINI │  │  │
+│  │                 │ │                 │ │                 │ │ └──────┘  │  │
+│  │                 │ │                 │ │                 │ │ Tytuł     │  │
+│  │                 │ │                 │ │                 │ │ [5h]      │  │
+│  └─────────────────┘ └─────────────────┘ └─────────────────┘ └───────────┘  │
+│                                                                             │
+│  ┌─────────────────────────────┐  ┌─────────────────────────────────────┐   │
+│  │  📈 STATYSTYKA TYGODNIA     │  │  📋 WYTYCZNE 2026                   │   │
+│  │  ╭───────────────────────╮  │  │  ESC Guidelines Update:             │   │
+│  │  │ █████████████  78%    │  │  │  • Niewydolność serca               │   │
+│  │  │ ████████       52%    │  │  │  • Nadciśnienie tętnicze            │   │
+│  │  │ █████          31%    │  │  │  • Migotanie przedsionków           │   │
+│  │  ╰───────────────────────╯  │  │  [POBIERZ WSZYSTKIE →]              │   │
+│  │  Skuteczność ablacji FA     │  │                                     │   │
+│  └─────────────────────────────┘  └─────────────────────────────────────┘   │
+│                                                                             │
+│  📊 TOTAL: 5 artykułów + video + statystyka + wytyczne                      │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+DIABETOLOGIA - Układ "MAGAZINE SPREAD"
+
+Rozkładówka magazynowa z dużymi blokami treści
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  INFO MED DIABETOLOGIA                                      [WSZYSTKIE →]   │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ┌─────────────────────────────────────┐  ┌─────────────────────────────┐   │
+│  │                                     │  │                             │   │
+│  │    ARTYKUŁ #1 - COVER STORY         │  │    ARTYKUŁ #2               │   │
+│  │                                     │  │    (TEKST DOMINANT)         │   │
+│  │    ┌─────────────────────────────┐  │  │                             │   │
+│  │    │                             │  │  │    [● DIABETOLOGIA]         │   │
+│  │    │      DUŻE ZDJĘCIE           │  │  │                             │   │
+│  │    │      (SQUARE 1:1)           │  │  │    TYTUŁ ARTYKUŁU           │   │
+│  │    │                             │  │  │    NA MAKSYMALNIE           │   │
+│  │    │                             │  │  │    3 LINIJKI TEKSTU         │   │
+│  │    │                             │  │  │                             │   │
+│  │    └─────────────────────────────┘  │  │    Lead artykułu który      │   │
+│  │                                     │  │    opisuje szczegółowo      │   │
+│  │    [● DIABETOLOGIA]                 │  │    zawartość i zachęca      │   │
+│  │                                     │  │    do przeczytania          │   │
+│  │    TYTUŁ COVER STORY                │  │    całości materiału        │   │
+│  │    NA 2 LINIJKI                     │  │    na temat cukrzycy...     │   │
+│  │                                     │  │                             │   │
+│  │    Lead wprowadzający na            │  │    ┌─────────────────────┐  │   │
+│  │    3-4 linijki tekstu z opisem...   │  │    │ [MAŁY OBRAZEK]      │  │   │
+│  │                                     │  │    │ 16:9 aspect ratio   │  │   │
+│  │    [CZYTAJ WIĘCEJ →]                │  │    └─────────────────────┘  │   │
+│  │                                     │  │                             │   │
+│  │                                     │  │    [2 godziny temu]         │   │
+│  └─────────────────────────────────────┘  └─────────────────────────────┘   │
+│                                                                             │
+│  ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐ │
+│  │ ART. #3    │ │ ART. #4    │ │ ART. #5    │ │ ART. #6    │ │ ART. #7    │ │
+│  │ [MINI]     │ │ [MINI]     │ │ [MINI]     │ │ [MINI]     │ │ [MINI]     │ │
+│  │ Tytuł      │ │ Tytuł      │ │ Tytuł      │ │ Tytuł      │ │ Tytuł      │ │
+│  │ [3h]       │ │ [6h]       │ │ [1d]       │ │ [2d]       │ │ [4d]       │ │
+│  └────────────┘ └────────────┘ └────────────┘ └────────────┘ └────────────┘ │
+│                                                                             │
+│  ┌──────────────────────────────────────────────────────────────────────┐   │
+│  │  💊 NOWE LEKI W REFUNDACJI (luty 2026):                              │   │
+│  │  Tirzepatyd 5mg │ Semaglutyd 14mg │ Empagliflozyna 25mg              │   │
+│  │  [SPRAWDŹ LISTĘ REFUNDACYJNĄ →]                                      │   │
+│  └──────────────────────────────────────────────────────────────────────┘   │
+│                                                                             │
+│  📊 TOTAL: 7 artykułów + lista leków                                        │
+└─────────────────────────────────────────────────────────────────────────────┘
+

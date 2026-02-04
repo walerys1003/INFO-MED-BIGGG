@@ -4,6 +4,7 @@ import { NewsCard } from "@/components/NewsCard";
 import { SectionHeader } from "@/components/SectionHeader";
 import { articles, specializations } from "@/lib/data";
 import { SpecializationModule } from "@/components/SpecializationModule";
+import { OncologyBento, NeurologyBento, CardiologyBento, DiabetologyBento } from "@/components/BentoSpecialization";
 
 export default function Home() {
   // Helpers to get data
@@ -12,24 +13,26 @@ export default function Home() {
   const opinionNews = articles.find(a => a.type === "opinion") || articles[4];
   const listNews = articles.slice(5, 8);
   
-  // Specific sections
-  const oncologyNews = articles.filter(a => a.category.slug === "onkologia").slice(0, 3);
-  
   // Create a placeholder list for other sections since we don't have infinite mock data
-  const placeholderNews = (category: any) => [
-    {
-      ...articles[5], 
-      id: `${category.id}-1`, 
-      title: `Nowe wytyczne w dziedzinie ${category.name.toLowerCase()}: Standardy 2026`,
+  const placeholderNews = (category: any, count: number = 2) => Array.from({ length: count }).map((_, i) => ({
+    ...articles[(i % articles.length)], 
+    id: `${category.id}-${i}`, 
+    title: i % 2 === 0 
+      ? `Nowe wytyczne w dziedzinie ${category.name.toLowerCase()}: Standardy 2026 i perspektywy rozwoju` 
+      : `Raport specjalny: Przyszłość leczenia w ${category.name.toLowerCase()} - analiza przypadków`,
+    category: category,
+    excerpt: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+  }));
+
+  // Helper to generate enough articles for Bento grids
+  const getBentoArticles = (category: any, count: number) => {
+    return Array.from({ length: count }).map((_, i) => ({
+      ...articles[i % articles.length],
+      id: `${category.id}-bento-${i}`,
+      title: i === 0 ? `Przełom w ${category.name.toLowerCase()}: Nowe terapie 2026` : articles[i % articles.length].title,
       category: category
-    },
-    {
-       ...articles[7],
-       id: `${category.id}-2`,
-       title: `Raport specjalny: Przyszłość leczenia w ${category.name.toLowerCase()}`,
-       category: category
-    }
-  ];
+    }));
+  };
 
   return (
     <div className="min-h-screen bg-[--color-surface-off-white] flex flex-col font-sans">
@@ -121,26 +124,50 @@ export default function Home() {
            </div>
         </section>
 
-        {/* --- RESTRUCTURED SPECIALIZATION GRID (Requested Layout) --- */}
-        <div className="space-y-16 mb-20">
+        {/* --- PREMIUM BENTO GRID SPECIALIZATIONS (Level 1) --- */}
+        <div className="space-y-24 mb-24">
            
-           <div className="flex items-center justify-center gap-4 mb-8">
+           <div className="flex items-center justify-center gap-4 mb-12">
               <span className="w-8 h-px bg-slate-300"></span>
-              <h2 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Przegląd Specjalizacji</h2>
+              <h2 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Przegląd Specjalizacji Premium</h2>
               <span className="w-8 h-px bg-slate-300"></span>
            </div>
 
-           {/* LEVEL 1: PREMIUM MODULES (2 per row) */}
-           <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <SpecializationModule specialization={specializations[0]} variant="premium" image="/images/hero-oncology.jpg" />
-              <SpecializationModule specialization={specializations[2]} variant="premium" image="/images/hero-neurology.jpg" />
-              <SpecializationModule specialization={specializations[1]} variant="premium" image="/images/hero-cardiology.jpg" />
-              <SpecializationModule specialization={specializations[3]} variant="premium" image="/images/hero-diabetology.jpg" />
-           </section>
+           {/* 1. ONCOLOGY - Dominant Hero */}
+           <OncologyBento 
+             specialization={specializations[0]} 
+             articles={getBentoArticles(specializations[0], 7)} 
+             heroImage="/images/hero-oncology.jpg" 
+           />
 
-           <div className="h-px w-full bg-gradient-to-r from-transparent via-slate-200 to-transparent"></div>
+           {/* 2. NEUROLOGY - Mosaic Tiles */}
+           <NeurologyBento 
+             specialization={specializations[2]} 
+             articles={getBentoArticles(specializations[2], 8)} 
+             heroImage="/images/hero-neurology.jpg" 
+           />
+           
+           {/* 3. CARDIOLOGY - Featured + Grid */}
+           <CardiologyBento 
+             specialization={specializations[1]} 
+             articles={getBentoArticles(specializations[1], 5)} 
+             heroImage="/images/hero-cardiology.jpg" 
+           />
 
-           {/* LEVEL 2: STANDARD MODULES (3 per row) */}
+           {/* 4. DIABETOLOGY - Magazine Spread */}
+           <DiabetologyBento 
+             specialization={specializations[3]} 
+             articles={getBentoArticles(specializations[3], 7)} 
+             heroImage="/images/hero-diabetology.jpg" 
+           />
+
+        </div>
+
+        <div className="h-px w-full bg-gradient-to-r from-transparent via-slate-200 to-transparent mb-16"></div>
+
+        {/* LEVEL 2: STANDARD MODULES (3 per row) */}
+        <div className="mb-20">
+           <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-8 ml-2">Pozostałe Specjalizacje</h3>
            <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <SpecializationModule specialization={specializations[4]} variant="standard" image="/images/hero-pulmonology.jpg" />
               <SpecializationModule specialization={specializations[5]} variant="standard" image="/images/hero-rheumatology.jpg" />
@@ -149,24 +176,23 @@ export default function Home() {
               <SpecializationModule specialization={specializations[8]} variant="standard" image="/images/hero-psychiatry.jpg" />
               <SpecializationModule specialization={specializations[9]} variant="standard" image="/images/hero-endocrinology.jpg" />
            </section>
-
-           <div className="h-px w-full bg-gradient-to-r from-transparent via-slate-200 to-transparent"></div>
-
-           {/* LEVEL 3: COMPACT MODULES (5 per row) */}
-           <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-              <SpecializationModule specialization={specializations[10]} variant="compact" image="/images/hero-infectious.jpg" />
-              <SpecializationModule specialization={specializations[11]} variant="compact" image="/images/hero-hematology.jpg" />
-              <SpecializationModule specialization={specializations[12]} variant="compact" image="/images/hero-nephrology.jpg" />
-              <SpecializationModule specialization={specializations[13]} variant="compact" image="/images/hero-anesthesiology.jpg" />
-              <SpecializationModule specialization={specializations[14]} variant="compact" image="/images/hero-allergology.jpg" />
-              <SpecializationModule specialization={specializations[15]} variant="compact" image="/images/hero-urology.jpg" />
-              <SpecializationModule specialization={specializations[16]} variant="compact" image="/images/hero-ophthalmology.jpg" />
-              <SpecializationModule specialization={specializations[17]} variant="compact" image="/images/hero-gynecology.jpg" />
-              <SpecializationModule specialization={specializations[18]} variant="compact" image="/images/hero-orthopedics.jpg" />
-              <SpecializationModule specialization={specializations[19]} variant="compact" image="/images/hero-laryngology.jpg" />
-           </section>
-
         </div>
+
+        <div className="h-px w-full bg-gradient-to-r from-transparent via-slate-200 to-transparent mb-16"></div>
+
+        {/* LEVEL 3: COMPACT MODULES (5 per row) */}
+        <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+           <SpecializationModule specialization={specializations[10]} variant="compact" image="/images/hero-infectious.jpg" />
+           <SpecializationModule specialization={specializations[11]} variant="compact" image="/images/hero-hematology.jpg" />
+           <SpecializationModule specialization={specializations[12]} variant="compact" image="/images/hero-nephrology.jpg" />
+           <SpecializationModule specialization={specializations[13]} variant="compact" image="/images/hero-anesthesiology.jpg" />
+           <SpecializationModule specialization={specializations[14]} variant="compact" image="/images/hero-allergology.jpg" />
+           <SpecializationModule specialization={specializations[15]} variant="compact" image="/images/hero-urology.jpg" />
+           <SpecializationModule specialization={specializations[16]} variant="compact" image="/images/hero-ophthalmology.jpg" />
+           <SpecializationModule specialization={specializations[17]} variant="compact" image="/images/hero-gynecology.jpg" />
+           <SpecializationModule specialization={specializations[18]} variant="compact" image="/images/hero-orthopedics.jpg" />
+           <SpecializationModule specialization={specializations[19]} variant="compact" image="/images/hero-laryngology.jpg" />
+        </section>
 
       </main>
 
