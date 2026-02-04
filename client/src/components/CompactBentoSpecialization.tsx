@@ -174,9 +174,24 @@ export function OpinionColumnBento({ specialization, articles, heroImage }: Bent
   const mainArticle = articles[0] || { title: "Przełom w terapii", author: { name: "Ekspert", title: "Specjalista" } };
   // Fallback list
   const list = articles.length > 1 ? articles.slice(1, 4) : [
-    { title: "Otwarcie poradni genetycznej NZOZ Genomed w Lublinie" },
-    { title: "Nowy sprzęt szpitala wojewódzkiego: Inwestycja 20mln PLN" },
-    { title: "Zbudowano robota z DNA niszczącego komórki nowotworowe" }
+    { 
+      title: "Otwarcie poradni genetycznej NZOZ Genomed w Lublinie",
+      date: "Wczoraj, 18:30",
+      image: "https://source.unsplash.com/random/100x100?hospital",
+      excerpt: "Nowoczesna placówka oferuje pełen zakres badań genetycznych."
+    },
+    { 
+      title: "Nowy sprzęt szpitala wojewódzkiego: Inwestycja 20mln PLN",
+      date: "Wczoraj",
+      image: "https://source.unsplash.com/random/100x100?medical-device",
+      excerpt: "Szpital zakupił najnowszy rezonans magnetyczny 3T."
+    },
+    { 
+      title: "Zbudowano robota z DNA niszczącego komórki nowotworowe",
+      date: "Wczoraj",
+      image: "https://source.unsplash.com/random/100x100?dna",
+      excerpt: "Przełom w nanotechnologii medycznej."
+    }
   ];
 
   return (
@@ -205,11 +220,26 @@ export function OpinionColumnBento({ specialization, articles, heroImage }: Bent
 
        <div className="flex flex-col gap-3 mt-auto">
           {list.map((article: any, idx) => (
-             <div key={idx} className="group/item cursor-pointer border-b border-slate-50 pb-2.5 last:border-0 last:pb-0">
-                <h5 className="text-[10px] font-bold text-slate-700 leading-snug group-hover/item:text-slate-900 transition-colors mb-1 line-clamp-2">
-                   {article.title}
-                </h5>
-                <span className="text-[8px] text-slate-400 font-bold uppercase tracking-wider">Komentarz • {idx === 0 ? "2h temu" : "1d temu"}</span>
+             <div key={idx} className="group/item cursor-pointer border-b border-slate-50 pb-2.5 last:border-0 last:pb-0 flex gap-3">
+                {/* Image for list item */}
+                <div className="w-16 h-12 shrink-0 rounded-lg bg-slate-100 overflow-hidden relative">
+                   <img 
+                      src={article.image || `https://source.unsplash.com/random/100x100?medical,${idx}`} 
+                      className="w-full h-full object-cover group-hover/item:scale-105 transition-transform" 
+                   />
+                </div>
+                
+                <div className="flex flex-col justify-center">
+                   <h5 className="text-[10px] font-bold text-slate-700 leading-snug group-hover/item:text-slate-900 transition-colors mb-0.5 line-clamp-2">
+                      {article.title}
+                   </h5>
+                   <p className="text-[9px] text-slate-500 line-clamp-1 mb-1 hidden sm:block opacity-80 leading-tight">
+                      {article.excerpt || "Kliknij aby przeczytać więcej..."}
+                   </p>
+                   <span className="text-[8px] text-slate-400 font-bold uppercase tracking-wider">
+                      {article.date || (idx === 0 ? "2h temu" : "1d temu")}
+                   </span>
+                </div>
              </div>
           ))}
        </div>
