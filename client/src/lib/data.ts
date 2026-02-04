@@ -130,5 +130,111 @@ export const articles: Article[] = [
     date: "3 godz. temu",
     type: "article",
     image: "/images/news-flu.jpg"
+  },
+  // --- USER PROVIDED CONTENT FOR COMPACT SECTIONS ---
+  // INFEKCJOLOGIA
+  {
+    id: "inf-1",
+    title: "Przełom w infekcjologii: Nowe terapie 2026",
+    excerpt: "Lódzcy lekarze - prawdopodobnie jako pierwsi w kraju - pokazali publicznie przebieg operacji na otwartym sercu metodą ablacji. Przełom w kardiologii inwazyjnej.",
+    category: specializations[10],
+    date: "Raport",
+    type: "article",
+    image: "/images/bento-infectious.jpg"
+  },
+  // HEMATOLOGIA
+  {
+    id: "hem-1",
+    title: "Przełom w hematologii: Nowe terapie 2026",
+    excerpt: "Nowe metody leczenia białaczki limfoblastycznej wchodzą do fazy badań klinicznych III fazy.",
+    category: specializations[11],
+    date: "14:30",
+    isBreaking: true,
+    type: "article",
+    image: "/images/bento-hematology.jpg"
+  },
+  // NEFROLOGIA
+  {
+    id: "nef-1",
+    title: "Przełom w nefrologii: Nowe terapie 2026",
+    excerpt: "Sztuczna nerka biohybrydowa - czy to koniec ery dializ? Analiza postępów w inżynierii tkankowej.",
+    category: specializations[12],
+    date: "Dzisiaj",
+    type: "article",
+    image: "/images/bento-nephrology.jpg"
+  },
+  // ANESTEZJOLOGIA
+  {
+    id: "ane-1",
+    title: "Przełom w anestezjologii: Nowe terapie 2026",
+    excerpt: "Bezpieczeństwo pacjenta w dobie AI - automatyzacja podawania leków znieczulających.",
+    category: specializations[13],
+    date: "Analiza Eksperta",
+    author: { name: "Dr hab. Medyk", title: "Anestezjolog", avatar: "/images/doctor-1.png" },
+    type: "opinion",
+    image: "/images/bento-anesthesiology.jpg"
+  },
+  // ALERGOLOGIA
+  {
+    id: "ale-1",
+    title: "Przełom w alergologii: Nowe terapie 2026",
+    excerpt: "Odczulanie nowej generacji - szczepionki peptydowe zmieniają paradygmat leczenia.",
+    category: specializations[14],
+    date: "Wczoraj",
+    type: "article",
+    image: "/images/bento-allergology.jpg"
+  },
+  // UROLOGIA
+  {
+    id: "uro-1",
+    title: "Przełom w urologii: Nowe terapie 2026",
+    excerpt: "Lódzcy lekarze - prawdopodobnie jako pierwsi w kraju - pokazali publicznie przebieg operacji na otwartym sercu metodą ablacji.",
+    category: specializations[15],
+    date: "Raport",
+    type: "article",
+    image: "/images/bento-urology.jpg"
+  },
+  // OFTALMOLOGIA
+  {
+    id: "oft-1",
+    title: "Przełom w oftalmologii: Nowe terapie 2026",
+    excerpt: "Terapia genowa w leczeniu dziedzicznych chorób siatkówki - pierwsze sukcesy w Polsce.",
+    category: specializations[16],
+    date: "Analiza Eksperta",
+    author: { name: "Dr hab. Medyk", title: "Okulista", avatar: "/images/doctor-2.png" },
+    type: "opinion",
+    image: "/images/bento-ophthalmology.jpg"
+  },
+  // GINEKOLOGIA
+  {
+    id: "gin-1",
+    title: "Przełom w ginekologii: Nowe terapie 2026",
+    excerpt: "Diagnostyka prenatalna z krwi matki - rozszerzony panel badań refundowany od lipca.",
+    category: specializations[17],
+    date: "14:30",
+    isBreaking: true,
+    type: "article",
+    image: "/images/bento-gynecology.jpg"
+  },
+  // ORTOPEDIA
+  {
+    id: "ort-1",
+    title: "Przełom w ortopedii: Nowe terapie 2026",
+    excerpt: "Biodrukowanie łąkotek i więzadeł - szansa dla sportowców na szybszy powrót do zdrowia.",
+    category: specializations[18],
+    date: "14:30",
+    isBreaking: true,
+    type: "article",
+    image: "/images/bento-orthopedics.jpg"
+  },
+  // LARYNGOLOGIA
+  {
+    id: "lar-1",
+    title: "Przełom w laryngologii: Nowe terapie 2026",
+    excerpt: "Implanty ślimakowe nowej generacji współpracujące bezpośrednio ze smartfonem.",
+    category: specializations[19],
+    date: "Raport",
+    type: "article",
+    image: "/images/bento-laryngology.jpg"
   }
 ];
