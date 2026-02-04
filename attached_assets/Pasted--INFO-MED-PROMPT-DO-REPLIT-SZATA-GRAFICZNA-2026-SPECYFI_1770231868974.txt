@@ -1,0 +1,1598 @@
+# 🏥 INFO MED — PROMPT DO REPLIT: SZATA GRAFICZNA 2026
+
+## SPECYFIKACJA WIZUALNA PORTALU MEDYCZNEGO
+
+---
+
+## WPROWADZENIE DLA AI
+
+```
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║   ZADANIE: Zaprojektuj szatę graficzną portalu INFO MED                     ║
+║                                                                              ║
+║   ŹRÓDŁA:                                                                    ║
+║   • STRUKTURA I TREŚĆ → Blueprint INFO MED (20 specjalizacji medycznych)    ║
+║   • INSPIRACJA WIZUALNA → Załączone zdjęcia (układ modułowy, newsowy)       ║
+║   • MODERNIZACJA → Standardy UI/UX 2026                                     ║
+║                                                                              ║
+║   UWAGA: Portal zawiera TYLKO 20 specjalizacji medycznych z Blueprint.      ║
+║   NIE kopiuj nazw sekcji ze zdjęć (Exclusive Med, Tech Med, itp.).          ║
+║   Użyj WYŁĄCZNIE specjalizacji z Blueprint:                                 ║
+║   Onkologia, Kardiologia, Diabetologia, Neurologia, Pulmonologia,           ║
+║   Reumatologia, Gastroenterologia, Dermatologia, Psychiatria,               ║
+║   Endokrynologia, Infekcjologia, Hematologia, Nefrologia, Anestezjologia,   ║
+║   Alergologia, Urologia, Oftalmologia, Ginekologia, Ortopedia, Laryngologia ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+```
+
+---
+
+## SEKCJA 1: PALETA KOLORÓW
+
+### 1.1 Kolory Główne (inspiracja zdjęciami + modernizacja)
+
+```css
+:root {
+  /* ═══════════════════════════════════════════════════════════════════════
+     KOLOR GŁÓWNY MARKI — Medyczny Czerwony
+     Inspiracja: czerwony akcent z załączonych zdjęć
+     Modernizacja: głębszy, bardziej elegancki odcień
+     ═══════════════════════════════════════════════════════════════════════ */
+  
+  --brand-primary: #C41E3A;        /* Główny czerwony — elegancki, medyczny */
+  --brand-primary-dark: #9B1B30;   /* Ciemniejszy wariant */
+  --brand-primary-light: #E8394D; /* Jaśniejszy wariant */
+  --brand-primary-subtle: #FDF2F4; /* Bardzo jasne tło */
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     TŁO I POWIERZCHNIE
+     Inspiracja: białe tło z zdjęć
+     Modernizacja: delikatne odcienie dla głębi
+     ═══════════════════════════════════════════════════════════════════════ */
+  
+  --surface-white: #FFFFFF;
+  --surface-off-white: #FAFBFC;    /* Główne tło strony */
+  --surface-light: #F4F6F8;        /* Tło sekcji */
+  --surface-muted: #EDF0F3;        /* Tło kart alternatywne */
+  --surface-card: #FFFFFF;         /* Karty artykułów */
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     TEKST
+     Inspiracja: ciemny tekst na jasnym tle
+     Modernizacja: lepsza hierarchia kontrastów
+     ═══════════════════════════════════════════════════════════════════════ */
+  
+  --text-primary: #1A1D23;         /* Nagłówki, tytuły */
+  --text-secondary: #4A5568;       /* Treść główna */
+  --text-tertiary: #718096;        /* Meta, daty, opisy */
+  --text-muted: #A0AEC0;           /* Placeholder, disabled */
+  --text-inverse: #FFFFFF;         /* Na ciemnym tle */
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     OBRAMOWANIA I SEPARATORY
+     ═══════════════════════════════════════════════════════════════════════ */
+  
+  --border-light: #E8ECF1;
+  --border-default: #D1D9E6;
+  --border-strong: #B8C4D4;
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     KOLORY SEMANTYCZNE
+     ═══════════════════════════════════════════════════════════════════════ */
+  
+  --color-success: #0D9488;        /* Teal — poziom dowodów A */
+  --color-info: #2563EB;           /* Blue — poziom dowodów B */
+  --color-warning: #D97706;        /* Amber — poziom dowodów C */
+  --color-error: #DC2626;          /* Red — poziom dowodów D */
+}
+```
+
+### 1.2 Kolory 20 Specjalizacji Medycznych
+
+```css
+:root {
+  /* ═══════════════════════════════════════════════════════════════════════
+     20 SPECJALIZACJI MEDYCZNYCH — Unikalne kolory brandowe
+     Każda specjalizacja ma przypisany kolor główny i jasny wariant
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  /* 1. ONKOLOGIA — Fioletowy */
+  --spec-onkologia: #7C3AED;
+  --spec-onkologia-light: #EDE9FE;
+  
+  /* 2. KARDIOLOGIA — Czerwony (zbliżony do brand) */
+  --spec-kardiologia: #DC2626;
+  --spec-kardiologia-light: #FEE2E2;
+  
+  /* 3. DIABETOLOGIA — Pomarańczowy */
+  --spec-diabetologia: #EA580C;
+  --spec-diabetologia-light: #FFEDD5;
+  
+  /* 4. NEUROLOGIA — Granatowy */
+  --spec-neurologia: #1E3A8A;
+  --spec-neurologia-light: #DBEAFE;
+  
+  /* 5. PULMONOLOGIA — Cyjan */
+  --spec-pulmonologia: #0891B2;
+  --spec-pulmonologia-light: #CFFAFE;
+  
+  /* 6. REUMATOLOGIA — Fioletowy ciemny */
+  --spec-reumatologia: #6D28D9;
+  --spec-reumatologia-light: #EDE9FE;
+  
+  /* 7. GASTROENTEROLOGIA — Szmaragdowy */
+  --spec-gastroenterologia: #059669;
+  --spec-gastroenterologia-light: #D1FAE5;
+  
+  /* 8. DERMATOLOGIA — Różowy */
+  --spec-dermatologia: #DB2777;
+  --spec-dermatologia-light: #FCE7F3;
+  
+  /* 9. PSYCHIATRIA — Indygo */
+  --spec-psychiatria: #4F46E5;
+  --spec-psychiatria-light: #E0E7FF;
+  
+  /* 10. ENDOKRYNOLOGIA — Bursztynowy */
+  --spec-endokrynologia: #D97706;
+  --spec-endokrynologia-light: #FEF3C7;
+  
+  /* 11. INFEKCJOLOGIA — Czerwony jasny */
+  --spec-infekcjologia: #EF4444;
+  --spec-infekcjologia-light: #FEE2E2;
+  
+  /* 12. HEMATOLOGIA — Bordowy */
+  --spec-hematologia: #991B1B;
+  --spec-hematologia-light: #FEE2E2;
+  
+  /* 13. NEFROLOGIA — Teal */
+  --spec-nefrologia: #0D9488;
+  --spec-nefrologia-light: #CCFBF1;
+  
+  /* 14. ANESTEZJOLOGIA — Szary */
+  --spec-anestezjologia: #4B5563;
+  --spec-anestezjologia-light: #F3F4F6;
+  
+  /* 15. ALERGOLOGIA — Limonkowy */
+  --spec-alergologia: #65A30D;
+  --spec-alergologia-light: #ECFCCB;
+  
+  /* 16. UROLOGIA — Niebieski */
+  --spec-urologia: #2563EB;
+  --spec-urologia-light: #DBEAFE;
+  
+  /* 17. OFTALMOLOGIA — Jasny cyjan */
+  --spec-oftalmologia: #06B6D4;
+  --spec-oftalmologia-light: #CFFAFE;
+  
+  /* 18. GINEKOLOGIA — Różowy ciepły */
+  --spec-ginekologia: #EC4899;
+  --spec-ginekologia-light: #FCE7F3;
+  
+  /* 19. ORTOPEDIA — Kamienny */
+  --spec-ortopedia: #78716C;
+  --spec-ortopedia-light: #F5F5F4;
+  
+  /* 20. LARYNGOLOGIA — Pomarańczowy jasny */
+  --spec-laryngologia: #F97316;
+  --spec-laryngologia-light: #FFEDD5;
+}
+```
+
+---
+
+## SEKCJA 2: TYPOGRAFIA
+
+### 2.1 Czcionki
+
+```css
+:root {
+  /* ═══════════════════════════════════════════════════════════════════════
+     RODZINY CZCIONEK
+     Inspiracja: profesjonalna, newsowa typografia
+     Modernizacja: Variable fonts dla płynności
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  /* Główna czcionka — nagłówki, UI, nawigacja */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 
+                  Roboto, sans-serif;
+  
+  /* Czcionka treści artykułów — lepsza czytelność długich tekstów */
+  --font-article: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  
+  /* Czcionka kodu i danych medycznych */
+  --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+}
+```
+
+### 2.2 Skala Rozmiarów (Fluid Typography)
+
+```css
+:root {
+  /* ═══════════════════════════════════════════════════════════════════════
+     ROZMIARY CZCIONEK — Responsywne z clamp()
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  /* Nagłówki */
+  --text-hero: clamp(2.5rem, 2rem + 2.5vw, 3.5rem);    /* 40-56px */
+  --text-h1: clamp(2rem, 1.75rem + 1.25vw, 2.75rem);   /* 32-44px */
+  --text-h2: clamp(1.5rem, 1.35rem + 0.75vw, 2rem);    /* 24-32px */
+  --text-h3: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);  /* 20-24px */
+  --text-h4: clamp(1.125rem, 1.05rem + 0.375vw, 1.25rem); /* 18-20px */
+  
+  /* Treść */
+  --text-body-lg: clamp(1.0625rem, 1rem + 0.3125vw, 1.125rem); /* 17-18px */
+  --text-body: clamp(0.9375rem, 0.9rem + 0.1875vw, 1rem);       /* 15-16px */
+  --text-body-sm: clamp(0.8125rem, 0.8rem + 0.0625vw, 0.875rem); /* 13-14px */
+  
+  /* UI i meta */
+  --text-caption: 0.75rem;    /* 12px — daty, kategorie */
+  --text-label: 0.6875rem;    /* 11px — badge'e, tagi */
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     GRUBOŚCI CZCIONEK
+     ═══════════════════════════════════════════════════════════════════════ */
+  
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     WYSOKOŚCI LINII
+     ═══════════════════════════════════════════════════════════════════════ */
+  
+  --leading-tight: 1.2;      /* Nagłówki */
+  --leading-snug: 1.35;      /* Podtytuły */
+  --leading-normal: 1.5;     /* Treść UI */
+  --leading-relaxed: 1.65;   /* Długie teksty, artykuły */
+}
+```
+
+### 2.3 Style Typograficzne
+
+```
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                         HIERARCHIA TYPOGRAFICZNA                              ║
+╠═══════════════════════════════════════════════════════════════════════════════╣
+║                                                                               ║
+║  HERO (Główny banner)                                                        ║
+║  ─────────────────────────────────────────────────────────────────────────── ║
+║  Font: var(--font-primary)                                                   ║
+║  Size: var(--text-hero)                                                      ║
+║  Weight: var(--font-bold)                                                    ║
+║  Line-height: var(--leading-tight)                                           ║
+║  Color: var(--text-inverse) lub var(--text-primary)                          ║
+║  Letter-spacing: -0.02em                                                     ║
+║                                                                               ║
+║  H1 — Tytuł strony                                                           ║
+║  ─────────────────────────────────────────────────────────────────────────── ║
+║  Font: var(--font-primary)                                                   ║
+║  Size: var(--text-h1)                                                        ║
+║  Weight: var(--font-bold)                                                    ║
+║  Line-height: var(--leading-tight)                                           ║
+║  Color: var(--text-primary)                                                  ║
+║  Letter-spacing: -0.01em                                                     ║
+║                                                                               ║
+║  H2 — Nagłówek sekcji                                                        ║
+║  ─────────────────────────────────────────────────────────────────────────── ║
+║  Font: var(--font-primary)                                                   ║
+║  Size: var(--text-h2)                                                        ║
+║  Weight: var(--font-semibold)                                                ║
+║  Line-height: var(--leading-snug)                                            ║
+║  Color: var(--text-primary)                                                  ║
+║                                                                               ║
+║  H3 — Tytuł karty artykułu                                                   ║
+║  ─────────────────────────────────────────────────────────────────────────── ║
+║  Font: var(--font-primary)                                                   ║
+║  Size: var(--text-h3)                                                        ║
+║  Weight: var(--font-semibold)                                                ║
+║  Line-height: var(--leading-snug)                                            ║
+║  Color: var(--text-primary)                                                  ║
+║  Hover: var(--brand-primary)                                                 ║
+║                                                                               ║
+║  BODY — Treść artykułów                                                      ║
+║  ─────────────────────────────────────────────────────────────────────────── ║
+║  Font: var(--font-article)                                                   ║
+║  Size: var(--text-body-lg)                                                   ║
+║  Weight: var(--font-normal)                                                  ║
+║  Line-height: var(--leading-relaxed)                                         ║
+║  Color: var(--text-secondary)                                                ║
+║                                                                               ║
+║  META — Daty, autorzy, kategorie                                             ║
+║  ─────────────────────────────────────────────────────────────────────────── ║
+║  Font: var(--font-primary)                                                   ║
+║  Size: var(--text-caption)                                                   ║
+║  Weight: var(--font-medium)                                                  ║
+║  Line-height: var(--leading-normal)                                          ║
+║  Color: var(--text-tertiary)                                                 ║
+║  Text-transform: uppercase (dla kategorii)                                   ║
+║  Letter-spacing: 0.05em (dla kategorii)                                      ║
+║                                                                               ║
+║  BADGE — Etykiety specjalizacji                                              ║
+║  ─────────────────────────────────────────────────────────────────────────── ║
+║  Font: var(--font-primary)                                                   ║
+║  Size: var(--text-label)                                                     ║
+║  Weight: var(--font-semibold)                                                ║
+║  Text-transform: uppercase                                                   ║
+║  Letter-spacing: 0.03em                                                      ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+```
+
+---
+
+## SEKCJA 3: SPACING I LAYOUT
+
+### 3.1 System Odstępów
+
+```css
+:root {
+  /* ═══════════════════════════════════════════════════════════════════════
+     SKALA ODSTĘPÓW — Bazowa jednostka 4px
+     ═══════════════════════════════════════════════════════════════════════ */
+  
+  --space-0: 0;
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     ODSTĘPY SEKCJI
+     ═══════════════════════════════════════════════════════════════════════ */
+  
+  --section-gap: var(--space-16);          /* Między sekcjami */
+  --section-padding-y: var(--space-12);    /* Padding pionowy sekcji */
+  --section-padding-x: var(--space-6);     /* Padding poziomy sekcji */
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     ODSTĘPY KART
+     ═══════════════════════════════════════════════════════════════════════ */
+  
+  --card-gap: var(--space-6);              /* Między kartami w gridzie */
+  --card-padding: var(--space-5);          /* Wewnętrzny padding karty */
+}
+```
+
+### 3.2 Layout Grid
+
+```css
+:root {
+  /* ═══════════════════════════════════════════════════════════════════════
+     SZEROKOŚCI KONTENERÓW
+     ═══════════════════════════════════════════════════════════════════════ */
+  
+  --container-max: 1400px;           /* Maksymalna szerokość strony */
+  --container-content: 1200px;       /* Szerokość treści */
+  --container-narrow: 800px;         /* Wąski kontener (artykuły) */
+  
+  /* ═══════════════════════════════════════════════════════════════════════
+     WYMIARY ELEMENTÓW LAYOUTU
+     ═══════════════════════════════════════════════════════════════════════ */
+  
+  --header-height: 72px;             /* Wysokość headera */
+  --sidebar-width: 320px;            /* Szerokość sidebara */
+  --sidebar-width-collapsed: 80px;   /* Zwinięty sidebar */
+}
+```
+
+### 3.3 Grid Kart Artykułów
+
+```
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                           GRID LAYOUTS                                        ║
+╠═══════════════════════════════════════════════════════════════════════════════╣
+║                                                                               ║
+║  DESKTOP (≥1200px)                                                           ║
+║  ─────────────────────────────────────────────────────────────────────────── ║
+║  Main + Sidebar: grid-template-columns: 1fr 320px;                           ║
+║  Karty specjalizacji: grid-template-columns: repeat(4, 1fr);                 ║
+║  Karty artykułów: grid-template-columns: repeat(3, 1fr);                     ║
+║  Gap: var(--card-gap) = 24px                                                 ║
+║                                                                               ║
+║  TABLET (768px - 1199px)                                                     ║
+║  ─────────────────────────────────────────────────────────────────────────── ║
+║  Main: pełna szerokość (sidebar ukryty lub drawer)                           ║
+║  Karty specjalizacji: grid-template-columns: repeat(3, 1fr);                 ║
+║  Karty artykułów: grid-template-columns: repeat(2, 1fr);                     ║
+║  Gap: var(--space-5) = 20px                                                  ║
+║                                                                               ║
+║  MOBILE (<768px)                                                             ║
+║  ─────────────────────────────────────────────────────────────────────────── ║
+║  Main: pełna szerokość                                                       ║
+║  Karty specjalizacji: grid-template-columns: repeat(2, 1fr);                 ║
+║  Karty artykułów: grid-template-columns: 1fr;                                ║
+║  Gap: var(--space-4) = 16px                                                  ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+```
+
+---
+
+## SEKCJA 4: CIENIE I GŁĘBIA
+
+```css
+:root {
+  /* ═══════════════════════════════════════════════════════════════════════
+     SYSTEM CIENI — Subtelne, nowoczesne (2026)
+     Inspiracja: głębia ze zdjęć
+     Modernizacja: miększe, bardziej rozproszone cienie
+     ═══════════════════════════════════════════════════════════════════════ */
+  
+  /* Minimalny cień — dla subtelnych elementów */
+  --shadow-xs: 
+    0 1px 2px 0 rgba(0, 0, 0, 0.03),
+    0 1px 3px 0 rgba(0, 0, 0, 0.02);
+  
+  /* Mały cień — dla kart w stanie spoczynku */
+  --shadow-sm: 
+    0 1px 3px 0 rgba(0, 0, 0, 0.04),
+    0 2px 6px 0 rgba(0, 0, 0, 0.03);
+  
+  /* Średni cień — dla kart na hover */
+  --shadow-md: 
+    0 4px 12px -2px rgba(0, 0, 0, 0.08),
+    0 2px 6px -2px rgba(0, 0, 0, 0.04);
+  
+  /* Duży cień — dla modali i dropdown */
+  --shadow-lg: 
+    0 12px 28px -8px rgba(0, 0, 0, 0.12),
+    0 8px 16px -8px rgba(0, 0, 0, 0.06);
+  
+  /* Bardzo duży cień — dla floating elements */
+  --shadow-xl: 
+    0 20px 40px -12px rgba(0, 0, 0, 0.15),
+    0 12px 24px -12px rgba(0, 0, 0, 0.08);
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     CIENIE SPECJALNE
+     ═══════════════════════════════════════════════════════════════════════ */
+  
+  /* Cień karty artykułu — domyślny */
+  --shadow-card: 
+    0 2px 8px -2px rgba(0, 0, 0, 0.06),
+    0 4px 16px -4px rgba(0, 0, 0, 0.04);
+  
+  /* Cień karty artykułu — hover */
+  --shadow-card-hover: 
+    0 8px 24px -6px rgba(0, 0, 0, 0.1),
+    0 4px 12px -4px rgba(0, 0, 0, 0.06);
+  
+  /* Cień headera (sticky) */
+  --shadow-header: 
+    0 2px 12px 0 rgba(0, 0, 0, 0.06);
+  
+  /* Cień kolorowy (dla wyróżnionych kart) */
+  --shadow-brand: 
+    0 8px 24px -6px rgba(196, 30, 58, 0.2),
+    0 4px 12px -4px rgba(196, 30, 58, 0.1);
+}
+```
+
+---
+
+## SEKCJA 5: BORDER RADIUS
+
+```css
+:root {
+  /* ═══════════════════════════════════════════════════════════════════════
+     ZAOKRĄGLENIA — Nowoczesne, ale nie przesadne (2026)
+     Inspiracja: ostre krawędzie ze zdjęć
+     Modernizacja: delikatne zaokrąglenia dla miękkości
+     ═══════════════════════════════════════════════════════════════════════ */
+  
+  --radius-none: 0;
+  --radius-sm: 4px;        /* Małe elementy: badge'e, tagi */
+  --radius-md: 8px;        /* Średnie: buttony, inputy */
+  --radius-lg: 12px;       /* Duże: karty artykułów */
+  --radius-xl: 16px;       /* Bardzo duże: modale, hero images */
+  --radius-2xl: 20px;      /* Sekcje wyróżnione */
+  --radius-full: 9999px;   /* Avatary, ikony okrągłe */
+}
+```
+
+---
+
+## SEKCJA 6: ANIMACJE I PRZEJŚCIA
+
+```css
+:root {
+  /* ═══════════════════════════════════════════════════════════════════════
+     TIMING FUNCTIONS
+     ═══════════════════════════════════════════════════════════════════════ */
+  
+  --ease-default: cubic-bezier(0.4, 0, 0.2, 1);    /* Standardowe */
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);           /* Wejście */
+  --ease-out: cubic-bezier(0, 0, 0.2, 1);          /* Wyjście */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* Sprężysty */
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     DURACJE
+     ═══════════════════════════════════════════════════════════════════════ */
+  
+  --duration-instant: 50ms;
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 350ms;
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     ZŁOŻONE PRZEJŚCIA
+     ═══════════════════════════════════════════════════════════════════════ */
+  
+  --transition-colors: color var(--duration-fast) var(--ease-default),
+                       background-color var(--duration-fast) var(--ease-default),
+                       border-color var(--duration-fast) var(--ease-default);
+  
+  --transition-shadow: box-shadow var(--duration-normal) var(--ease-default);
+  
+  --transition-transform: transform var(--duration-normal) var(--ease-out);
+  
+  --transition-all: all var(--duration-normal) var(--ease-default);
+}
+```
+
+---
+
+## SEKCJA 7: LAYOUT STRONY GŁÓWNEJ
+
+### 7.1 Struktura Główna
+
+```
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║                            LAYOUT STRONY GŁÓWNEJ                              ║
+║                            INFO MED — Desktop 1400px                          ║
+║                                                                               ║
+╠═══════════════════════════════════════════════════════════════════════════════╣
+║                                                                               ║
+║  ┌─────────────────────────────────────────────────────────────────────────┐ ║
+║  │                                                                         │ ║
+║  │                              HEADER                                     │ ║
+║  │                           (sticky, 72px)                                │ ║
+║  │                                                                         │ ║
+║  │  ┌──────────┐                                    ┌────┐ ┌────┐ ┌─────┐ │ ║
+║  │  │  INFO    │  ┌─────────────────────────────┐  │ 🔍 │ │ 🔔 │ │USER │ │ ║
+║  │  │  MED     │  │  Szukaj w 20 specjalizacjach│  └────┘ └────┘ └─────┘ │ ║
+║  │  │  🏥      │  └─────────────────────────────┘                         │ ║
+║  │  └──────────┘                                                          │ ║
+║  │                                                                         │ ║
+║  └─────────────────────────────────────────────────────────────────────────┘ ║
+║                                                                               ║
+║  ┌─────────────────────────────────────────────────────────────────────────┐ ║
+║  │                                                                         │ ║
+║  │                    PASEK NAWIGACJI SPECJALIZACJI                        │ ║
+║  │                         (sticky pod headerem)                           │ ║
+║  │                                                                         │ ║
+║  │  ┌───────────┬───────────┬───────────┬───────────┬───────────┬────────┐│ ║
+║  │  │Wszystkie  │Onkologia  │Kardiologia│Neurologia │Diabetolog.│  •••   ││ ║
+║  │  │  ════     │           │           │           │           │        ││ ║
+║  │  └───────────┴───────────┴───────────┴───────────┴───────────┴────────┘│ ║
+║  │   (aktywny tab = podkreślenie w kolorze specjalizacji)                 │ ║
+║  │   (scroll horizontal na mobile)                                        │ ║
+║  │                                                                         │ ║
+║  └─────────────────────────────────────────────────────────────────────────┘ ║
+║                                                                               ║
+╠═══════════════════════════════════════════════════════════════════════════════╣
+║                                                                               ║
+║  ┌─────────────────────────────────────────────────────────────────────────┐ ║
+║  │                                                                         │ ║
+║  │                           HERO CAROUSEL                                 │ ║
+║  │                         (pełna szerokość)                               │ ║
+║  │                         aspect-ratio: 21/9                              │ ║
+║  │                                                                         │ ║
+║  │  ┌───────────────────────────────────────────────────────────────────┐ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │                     [GŁÓWNY ARTYKUŁ — OBRAZ]                      │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ┌─────────────────────────────────────────────────────────────┐ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  │  gradient: linear-gradient(to top,                         │ │ │ ║
+║  │  │  │            rgba(0,0,0,0.8) 0%,                              │ │ │ ║
+║  │  │  │            rgba(0,0,0,0.4) 50%,                             │ │ │ ║
+║  │  │  │            transparent 100%)                                │ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  │  ┌────────────────┐                                        │ │ │ ║
+║  │  │  │  │ ● KARDIOLOGIA  │  badge w kolorze specjalizacji         │ │ │ ║
+║  │  │  │  └────────────────┘                                        │ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  │  Przełomowe badanie terapii genowej                        │ │ │ ║
+║  │  │  │  w leczeniu niewydolności serca                            │ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  │  font: var(--text-hero)                                    │ │ │ ║
+║  │  │  │  color: white                                              │ │ │ ║
+║  │  │  │  max-width: 800px                                          │ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  │  ┌────────┐ ┌──────────┐ ┌─────────────────┐              │ │ │ ║
+║  │  │  │  │Poziom A│ │ 12 min   │ │Prof. J. Kowalski│              │ │ │ ║
+║  │  │  │  └────────┘ └──────────┘ └─────────────────┘              │ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  └─────────────────────────────────────────────────────────────┘ │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │                    ○ ○ ● ○ ○  (carousel dots)                    │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  └───────────────────────────────────────────────────────────────────┘ │ ║
+║  │                                                                         │ ║
+║  └─────────────────────────────────────────────────────────────────────────┘ ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+```
+
+### 7.2 Sekcja Specjalizacji (Grid 4x5)
+
+```
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║                        SEKCJA: 20 SPECJALIZACJI                               ║
+║                                                                               ║
+╠═══════════════════════════════════════════════════════════════════════════════╣
+║                                                                               ║
+║  ┌─────────────────────────────────────────────────────────────────────────┐ ║
+║  │                                                                         │ ║
+║  │  ┌───────────────────────────────────────────────────────────────────┐ │ ║
+║  │  │  SPECJALIZACJE MEDYCZNE                    [Zobacz wszystkie →]   │ │ ║
+║  │  │  ═════════════════════════                                        │ │ ║
+║  │  │  (podkreślenie w kolorze brand)                                   │ │ ║
+║  │  └───────────────────────────────────────────────────────────────────┘ │ ║
+║  │                                                                         │ ║
+║  │  grid: 4 kolumny × 5 wierszy                                          │ ║
+║  │  gap: 20px                                                             │ ║
+║  │                                                                         │ ║
+║  │  ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐          │ ║
+║  │  │            │ │            │ │            │ │            │          │ ║
+║  │  │ ONKOLOGIA  │ │KARDIOLOGIA │ │DIABETOLOG. │ │ NEUROLOGIA │          │ ║
+║  │  │   🎗️       │ │    ❤️      │ │    💉      │ │    🧠      │          │ ║
+║  │  │            │ │            │ │            │ │            │          │ ║
+║  │  │  127 art.  │ │  98 art.   │ │  85 art.   │ │  112 art.  │          │ ║
+║  │  │            │ │            │ │            │ │            │          │ ║
+║  │  └────────────┘ └────────────┘ └────────────┘ └────────────┘          │ ║
+║  │                                                                         │ ║
+║  │  ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐          │ ║
+║  │  │            │ │            │ │            │ │            │          │ ║
+║  │  │PULMONOLOG. │ │REUMATOLOG. │ │GASTROENT.  │ │DERMATOLOG. │          │ ║
+║  │  │    🫁      │ │    🦴      │ │    🏥      │ │    👤      │          │ ║
+║  │  │            │ │            │ │            │ │            │          │ ║
+║  │  └────────────┘ └────────────┘ └────────────┘ └────────────┘          │ ║
+║  │                                                                         │ ║
+║  │  ... (kontynuacja dla wszystkich 20 specjalizacji)                    │ ║
+║  │                                                                         │ ║
+║  └─────────────────────────────────────────────────────────────────────────┘ ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+```
+
+### 7.3 Karta Specjalizacji — Szczegóły
+
+```
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║                        KARTA SPECJALIZACJI — DESIGN                           ║
+║                                                                               ║
+╠═══════════════════════════════════════════════════════════════════════════════╣
+║                                                                               ║
+║  ┌─────────────────────────────────────────────────────────────────────────┐ ║
+║  │                                                                         │ ║
+║  │  Stan: DEFAULT                                                         │ ║
+║  │  ─────────────────────────────────────────────────────────────────────  │ ║
+║  │                                                                         │ ║
+║  │  ┌───────────────────────────────┐                                     │ ║
+║  │  │                               │  background: var(--surface-card)    │ ║
+║  │  │  ┌─────────────────────────┐  │  border: 1px solid var(--border-light)│║
+║  │  │  │                         │  │  border-radius: var(--radius-lg)    │ ║
+║  │  │  │    [IKONA SPECJALIZACJI]│  │  padding: var(--space-5)            │ ║
+║  │  │  │         48×48           │  │  box-shadow: var(--shadow-sm)       │ ║
+║  │  │  │    w kolorze spec.      │  │                                     │ ║
+║  │  │  │                         │  │                                     │ ║
+║  │  │  └─────────────────────────┘  │                                     │ ║
+║  │  │                               │                                     │ ║
+║  │  │  KARDIOLOGIA                  │  font: var(--text-h4)               │ ║
+║  │  │                               │  weight: var(--font-semibold)       │ ║
+║  │  │  Innowacje w leczeniu        │  color: var(--text-primary)         │ ║
+║  │  │  nadciśnienia i zawałów      │                                     │ ║
+║  │  │                               │  font: var(--text-body-sm)          │ ║
+║  │  │  ─────────────────────────   │  color: var(--text-tertiary)        │ ║
+║  │  │                               │  line-clamp: 2                      │ ║
+║  │  │  📄 98 artykułów             │                                     │ ║
+║  │  │  🤖 12 raportów AI           │  font: var(--text-caption)          │ ║
+║  │  │  🧪 24 przypadki              │  color: var(--text-muted)           │ ║
+║  │  │                               │                                     │ ║
+║  │  └───────────────────────────────┘                                     │ ║
+║  │                                                                         │ ║
+║  │                                                                         │ ║
+║  │  Stan: HOVER                                                           │ ║
+║  │  ─────────────────────────────────────────────────────────────────────  │ ║
+║  │                                                                         │ ║
+║  │  ┌───────────────────────────────┐                                     │ ║
+║  │  │                               │  border-color: kolor specjalizacji  │ ║
+║  │  │       (tak samo jak wyżej    │  box-shadow: var(--shadow-card-hover)│ ║
+║  │  │        ale z efektami)       │  transform: translateY(-2px)        │ ║
+║  │  │                               │                                     │ ║
+║  │  │  KARDIOLOGIA                  │  color: kolor specjalizacji        │ ║
+║  │  │         ↑                     │                                     │ ║
+║  │  │  (tytuł zmienia kolor)       │                                     │ ║
+║  │  │                               │                                     │ ║
+║  │  └───────────────────────────────┘                                     │ ║
+║  │                                                                         │ ║
+║  │  transition: var(--transition-all)                                     │ ║
+║  │                                                                         │ ║
+║  └─────────────────────────────────────────────────────────────────────────┘ ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+```
+
+### 7.4 Sekcja Główna z Sidebaerm
+
+```
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║                    GŁÓWNA SEKCJA TREŚCI + SIDEBAR                             ║
+║                                                                               ║
+╠═══════════════════════════════════════════════════════════════════════════════╣
+║                                                                               ║
+║  ┌─────────────────────────────────────────────┬─────────────────────────┐   ║
+║  │                                             │                         │   ║
+║  │              MAIN CONTENT                   │       SIDEBAR           │   ║
+║  │                 (1fr)                       │       (320px)           │   ║
+║  │                                             │                         │   ║
+║  │  ┌───────────────────────────────────────┐ │  ┌───────────────────┐  │   ║
+║  │  │                                       │ │  │                   │  │   ║
+║  │  │  NAJNOWSZE W ONKOLOGII               │ │  │  NAJPOPULARNIEJSZE│  │   ║
+║  │  │  ════════════════════                 │ │  │  ═════════════════│  │   ║
+║  │  │  (podkreślenie w kolorze onkologii)  │ │  │                   │  │   ║
+║  │  │                                       │ │  │  1. Tytuł art... │  │   ║
+║  │  │  ┌─────────────────────────────────┐ │ │  │     👁 2.4k       │  │   ║
+║  │  │  │                                 │ │ │  │                   │  │   ║
+║  │  │  │  [FEATURED ARTICLE CARD]        │ │ │  │  2. Tytuł art... │  │   ║
+║  │  │  │  duża karta z obrazem           │ │ │  │     👁 1.8k       │  │   ║
+║  │  │  │  aspect-ratio: 16/9             │ │ │  │                   │  │   ║
+║  │  │  │                                 │ │ │  │  3. Tytuł art... │  │   ║
+║  │  │  └─────────────────────────────────┘ │ │  │     👁 1.2k       │  │   ║
+║  │  │                                       │ │  │                   │  │   ║
+║  │  │  ┌───────────┐ ┌───────────┐         │ │  │  ... (5 pozycji) │  │   ║
+║  │  │  │ ARTICLE   │ │ ARTICLE   │         │ │  │                   │  │   ║
+║  │  │  │ CARD      │ │ CARD      │         │ │  └───────────────────┘  │   ║
+║  │  │  │ compact   │ │ compact   │         │ │                         │   ║
+║  │  │  └───────────┘ └───────────┘         │ │  ┌───────────────────┐  │   ║
+║  │  │                                       │ │  │                   │  │   ║
+║  │  │  ┌───────────┐ ┌───────────┐         │ │  │  EKSPERCI         │  │   ║
+║  │  │  │ ARTICLE   │ │ ARTICLE   │         │ │  │  ═════════════════│  │   ║
+║  │  │  │ CARD      │ │ CARD      │         │ │  │                   │  │   ║
+║  │  │  └───────────┘ └───────────┘         │ │  │  ┌────┐           │  │   ║
+║  │  │                                       │ │  │  │ 🧑‍⚕️│ Prof. Jan │  │   ║
+║  │  │  [Więcej z Onkologii →]              │ │  │  └────┘ Kowalski  │  │   ║
+║  │  │                                       │ │  │        Kardiolog │  │   ║
+║  │  └───────────────────────────────────────┘ │  │                   │  │   ║
+║  │                                             │  │  ┌────┐           │  │   ║
+║  │  ─────────────────────────────────────────  │  │  │ 👩‍⚕️│ Dr Anna   │  │   ║
+║  │                                             │  │  └────┘ Nowak    │  │   ║
+║  │  ┌───────────────────────────────────────┐ │  │        Onkolog   │  │   ║
+║  │  │                                       │ │  │                   │  │   ║
+║  │  │  NAJNOWSZE W KARDIOLOGII              │ │  └───────────────────┘  │   ║
+║  │  │  ══════════════════════               │ │                         │   ║
+║  │  │  (podkreślenie w kolorze kardiologii) │ │  ┌───────────────────┐  │   ║
+║  │  │                                       │ │  │                   │  │   ║
+║  │  │  ... (analogiczna struktura)         │ │  │  NEWSLETTER       │  │   ║
+║  │  │                                       │ │  │  ═════════════════│  │   ║
+║  │  └───────────────────────────────────────┘ │  │                   │  │   ║
+║  │                                             │  │  📧 Bądź na       │  │   ║
+║  │  (powtórz dla każdej specjalizacji        │  │  bieżąco z        │  │   ║
+║  │   która ma nowe treści)                    │  │  medycyną         │  │   ║
+║  │                                             │  │                   │  │   ║
+║  │                                             │  │  ┌─────────────┐ │  │   ║
+║  │                                             │  │  │ email@...   │ │  │   ║
+║  │                                             │  │  └─────────────┘ │  │   ║
+║  │                                             │  │                   │  │   ║
+║  │                                             │  │  [Zapisz się]    │  │   ║
+║  │                                             │  │                   │  │   ║
+║  │                                             │  └───────────────────┘  │   ║
+║  │                                             │                         │   ║
+║  └─────────────────────────────────────────────┴─────────────────────────┘   ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+```
+
+---
+
+## SEKCJA 8: KARTA ARTYKUŁU — WSZYSTKIE WARIANTY
+
+### 8.1 Wariant: DEFAULT (pełna karta)
+
+```
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║                     KARTA ARTYKUŁU — WARIANT DEFAULT                          ║
+║                                                                               ║
+╠═══════════════════════════════════════════════════════════════════════════════╣
+║                                                                               ║
+║  Wymiary: szerokość zależy od grida, wysokość automatyczna                   ║
+║  Użycie: główny grid artykułów, strona specjalizacji                         ║
+║                                                                               ║
+║  ┌─────────────────────────────────────────────────────────────────────────┐ ║
+║  │                                                                         │ ║
+║  │  ┌───────────────────────────────────────────────────────────────────┐ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │                        [OBRAZ ARTYKUŁU]                           │ │ ║
+║  │  │                         aspect-ratio: 16/9                        │ │ ║
+║  │  │                         object-fit: cover                         │ │ ║
+║  │  │                         border-radius: var(--radius-lg)           │ │ ║
+║  │  │                                (tylko górne rogi)                 │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ┌──────────────────┐                      ┌──────────────────┐  │ │ ║
+║  │  │  │ ● ONKOLOGIA      │                      │ 👑 PREMIUM       │  │ │ ║
+║  │  │  └──────────────────┘                      └──────────────────┘  │ │ ║
+║  │  │  position: absolute                        position: absolute    │ │ ║
+║  │  │  top: 12px; left: 12px                    top: 12px; right: 12px│ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  Badge specjalizacji:                      Badge premium:        │ │ ║
+║  │  │  • background: kolor spec.                 • background: gold    │ │ ║
+║  │  │  • color: white                            • color: dark         │ │ ║
+║  │  │  • font-size: var(--text-label)           • opcjonalny          │ │ ║
+║  │  │  • font-weight: var(--font-semibold)                            │ │ ║
+║  │  │  • padding: 4px 10px                                             │ │ ║
+║  │  │  • border-radius: var(--radius-sm)                              │ │ ║
+║  │  │  • text-transform: uppercase                                     │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  └───────────────────────────────────────────────────────────────────┘ │ ║
+║  │                                                                         │ ║
+║  │  ┌───────────────────────────────────────────────────────────────────┐ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  padding: var(--space-5)                                         │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ┌─────────────────────────────────────────────────────────────┐ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  │  ┌──────────┐  ┌──────────┐  ┌──────────┐                  │ │ │ ║
+║  │  │  │  │ Analiza  │  │  8 min   │  │ Poziom A │                  │ │ │ ║
+║  │  │  │  └──────────┘  └──────────┘  └──────────┘                  │ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  │  display: flex; gap: 8px                                   │ │ │ ║
+║  │  │  │  font-size: var(--text-caption)                            │ │ │ ║
+║  │  │  │  color: var(--text-tertiary)                               │ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  │  Evidence badge (Poziom A/B/C/D):                          │ │ │ ║
+║  │  │  │  • A = green background                                     │ │ │ ║
+║  │  │  │  • B = blue background                                      │ │ │ ║
+║  │  │  │  • C = amber background                                     │ │ │ ║
+║  │  │  │  • D = red background                                       │ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  └─────────────────────────────────────────────────────────────┘ │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ┌─────────────────────────────────────────────────────────────┐ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  │  Immunoterapia w niedrobnokomórkowym raku                  │ │ │ ║
+║  │  │  │  płuca — wyniki badania fazy III                           │ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  │  font-size: var(--text-h3)                                 │ │ │ ║
+║  │  │  │  font-weight: var(--font-semibold)                         │ │ │ ║
+║  │  │  │  line-height: var(--leading-snug)                          │ │ │ ║
+║  │  │  │  color: var(--text-primary)                                │ │ │ ║
+║  │  │  │  -webkit-line-clamp: 2                                     │ │ │ ║
+║  │  │  │  margin-top: var(--space-3)                                │ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  │  HOVER: color → kolor specjalizacji                        │ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  └─────────────────────────────────────────────────────────────┘ │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ┌─────────────────────────────────────────────────────────────┐ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  │  Najnowsze wyniki badania KEYNOTE-XXX pokazują, że         │ │ │ ║
+║  │  │  │  pembrolizumab w połączeniu z chemioterapią...             │ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  │  font-size: var(--text-body-sm)                            │ │ │ ║
+║  │  │  │  color: var(--text-secondary)                              │ │ │ ║
+║  │  │  │  line-height: var(--leading-relaxed)                       │ │ │ ║
+║  │  │  │  -webkit-line-clamp: 2                                     │ │ │ ║
+║  │  │  │  margin-top: var(--space-2)                                │ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  └─────────────────────────────────────────────────────────────┘ │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ─────────────────────────────────────────────────────────────   │ │ ║
+║  │  │  border-top: 1px solid var(--border-light)                       │ │ ║
+║  │  │  margin-top: var(--space-4)                                      │ │ ║
+║  │  │  padding-top: var(--space-4)                                     │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ┌─────────────────────────────────────────────────────────────┐ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  │  ┌────────┐                                                │ │ │ ║
+║  │  │  │  │ AVATAR │  Prof. Jan Kowalski        12 stycznia 2026    │ │ │ ║
+║  │  │  │  │  32px  │  Patron naukowy                                │ │ │ ║
+║  │  │  │  └────────┘                                                │ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  │  display: flex; justify-content: space-between             │ │ │ ║
+║  │  │  │  align-items: center                                       │ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  └─────────────────────────────────────────────────────────────┘ │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  └───────────────────────────────────────────────────────────────────┘ │ ║
+║  │                                                                         │ ║
+║  └─────────────────────────────────────────────────────────────────────────┘ ║
+║                                                                               ║
+║  CARD CONTAINER STYLES:                                                       ║
+║  ─────────────────────────────────────────────────────────────────────────── ║
+║  • background: var(--surface-card)                                           ║
+║  • border: 1px solid var(--border-light)                                     ║
+║  • border-radius: var(--radius-lg)                                           ║
+║  • box-shadow: var(--shadow-card)                                            ║
+║  • overflow: hidden                                                           ║
+║  • transition: var(--transition-all)                                         ║
+║                                                                               ║
+║  HOVER STATE:                                                                 ║
+║  ─────────────────────────────────────────────────────────────────────────── ║
+║  • box-shadow: var(--shadow-card-hover)                                      ║
+║  • border-color: var(--border-default)                                       ║
+║  • transform: translateY(-2px)                                               ║
+║  • Obraz: transform: scale(1.03)                                             ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+```
+
+### 8.2 Wariant: COMPACT (lista boczna)
+
+```
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║                     KARTA ARTYKUŁU — WARIANT COMPACT                          ║
+║                                                                               ║
+╠═══════════════════════════════════════════════════════════════════════════════╣
+║                                                                               ║
+║  Wymiary: pełna szerokość kontenera, wysokość ~90px                          ║
+║  Użycie: sidebar, listy "więcej artykułów", sekcje z wieloma elementami     ║
+║                                                                               ║
+║  ┌─────────────────────────────────────────────────────────────────────────┐ ║
+║  │                                                                         │ ║
+║  │  ┌──────────────┐  ┌───────────────────────────────────────────────┐   │ ║
+║  │  │              │  │                                               │   │ ║
+║  │  │   [OBRAZ]    │  │  ┌─────────────────────────────────────────┐ │   │ ║
+║  │  │    80×80     │  │  │ ● NEUROLOGIA                            │ │   │ ║
+║  │  │  aspect: 1/1 │  │  └─────────────────────────────────────────┘ │   │ ║
+║  │  │   rounded    │  │  font-size: var(--text-label)                │   │ ║
+║  │  │              │  │  color: kolor specjalizacji                  │   │ ║
+║  │  │              │  │                                               │   │ ║
+║  │  │              │  │  Nowe wytyczne w leczeniu                    │   │ ║
+║  │  │              │  │  udarów niedokrwiennych                      │   │ ║
+║  │  │              │  │                                               │   │ ║
+║  │  │              │  │  font-size: var(--text-body-sm)              │   │ ║
+║  │  │              │  │  font-weight: var(--font-medium)             │   │ ║
+║  │  │              │  │  -webkit-line-clamp: 2                       │   │ ║
+║  │  │              │  │                                               │   │ ║
+║  │  │              │  │  ┌────────────────────────────────────────┐  │   │ ║
+║  │  │              │  │  │ 12 sty • 5 min • Poziom B              │  │   │ ║
+║  │  │              │  │  └────────────────────────────────────────┘  │   │ ║
+║  │  │              │  │  font-size: var(--text-caption)              │   │ ║
+║  │  │              │  │  color: var(--text-muted)                    │   │ ║
+║  │  │              │  │                                               │   │ ║
+║  │  └──────────────┘  └───────────────────────────────────────────────┘   │ ║
+║  │                                                                         │ ║
+║  │  display: flex; gap: var(--space-4)                                    │ ║
+║  │  padding: var(--space-3)                                                │ ║
+║  │  border-radius: var(--radius-md)                                        │ ║
+║  │                                                                         │ ║
+║  │  HOVER:                                                                 │ ║
+║  │  • background: var(--surface-light)                                    │ ║
+║  │  • Tytuł: color → kolor specjalizacji                                  │ ║
+║  │                                                                         │ ║
+║  └─────────────────────────────────────────────────────────────────────────┘ ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+```
+
+### 8.3 Wariant: FEATURED (hero carousel)
+
+```
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║                     KARTA ARTYKUŁU — WARIANT FEATURED                         ║
+║                                                                               ║
+╠═══════════════════════════════════════════════════════════════════════════════╣
+║                                                                               ║
+║  Wymiary: pełna szerokość, aspect-ratio: 21/9                                ║
+║  Użycie: hero carousel na stronie głównej                                    ║
+║                                                                               ║
+║  ┌─────────────────────────────────────────────────────────────────────────┐ ║
+║  │                                                                         │ ║
+║  │                        [PEŁNOEKRANOWY OBRAZ]                            │ ║
+║  │                         aspect-ratio: 21/9                              │ ║
+║  │                         object-fit: cover                               │ ║
+║  │                         position: relative                              │ ║
+║  │                                                                         │ ║
+║  │  ┌───────────────────────────────────────────────────────────────────┐ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  background: linear-gradient(                                    │ │ ║
+║  │  │    to top,                                                        │ │ ║
+║  │  │    rgba(0, 0, 0, 0.85) 0%,                                       │ │ ║
+║  │  │    rgba(0, 0, 0, 0.5) 40%,                                       │ │ ║
+║  │  │    rgba(0, 0, 0, 0.2) 70%,                                       │ │ ║
+║  │  │    transparent 100%                                               │ │ ║
+║  │  │  )                                                                │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  position: absolute                                               │ │ ║
+║  │  │  inset: 0                                                         │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ┌─────────────────────────────────────────────────────────────┐ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  │  position: absolute                                        │ │ │ ║
+║  │  │  │  bottom: var(--space-10)                                   │ │ │ ║
+║  │  │  │  left: var(--space-10)                                     │ │ │ ║
+║  │  │  │  max-width: 800px                                          │ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  │  ┌───────────────────┐                                     │ │ │ ║
+║  │  │  │  │ ● KARDIOLOGIA     │                                     │ │ │ ║
+║  │  │  │  └───────────────────┘                                     │ │ │ ║
+║  │  │  │  background: kolor specjalizacji                           │ │ │ ║
+║  │  │  │  padding: 6px 14px                                         │ │ │ ║
+║  │  │  │  border-radius: var(--radius-sm)                           │ │ │ ║
+║  │  │  │  margin-bottom: var(--space-4)                             │ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  │  Przełomowa terapia genowa w leczeniu                     │ │ │ ║
+║  │  │  │  niewydolności serca — wyniki badania HEART-2026          │ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  │  font-size: var(--text-hero)                               │ │ │ ║
+║  │  │  │  font-weight: var(--font-bold)                             │ │ │ ║
+║  │  │  │  color: white                                              │ │ │ ║
+║  │  │  │  line-height: var(--leading-tight)                         │ │ │ ║
+║  │  │  │  letter-spacing: -0.02em                                   │ │ │ ║
+║  │  │  │  text-shadow: 0 2px 12px rgba(0,0,0,0.3)                  │ │ │ ║
+║  │  │  │  margin-bottom: var(--space-4)                             │ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  │  ┌───────────┐ ┌───────────┐ ┌───────────────────────┐    │ │ │ ║
+║  │  │  │  │● Poziom A │ │ 12 min    │ │ Prof. Jan Kowalski    │    │ │ │ ║
+║  │  │  │  └───────────┘ └───────────┘ └───────────────────────┘    │ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  │  display: flex; gap: var(--space-4)                        │ │ │ ║
+║  │  │  │  font-size: var(--text-body-sm)                            │ │ │ ║
+║  │  │  │  color: rgba(255,255,255,0.85)                             │ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  └─────────────────────────────────────────────────────────────┘ │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  └───────────────────────────────────────────────────────────────────┘ │ ║
+║  │                                                                         │ ║
+║  │                         ○ ○ ● ○ ○                                      │ ║
+║  │                     (carousel indicators)                               │ ║
+║  │                     position: absolute                                  │ ║
+║  │                     bottom: var(--space-6)                              │ ║
+║  │                     left: 50%                                           │ ║
+║  │                     transform: translateX(-50%)                         │ ║
+║  │                                                                         │ ║
+║  └─────────────────────────────────────────────────────────────────────────┘ ║
+║                                                                               ║
+║  CAROUSEL INDICATOR STYLES:                                                   ║
+║  • Inactive: width: 8px; height: 8px; background: rgba(255,255,255,0.4)     ║
+║  • Active: width: 24px; background: white                                    ║
+║  • border-radius: var(--radius-full)                                         ║
+║  • transition: all 300ms ease                                                 ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+```
+
+---
+
+## SEKCJA 9: NAGŁÓWEK SEKCJI SPECJALIZACJI
+
+```
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║                     NAGŁÓWEK SEKCJI SPECJALIZACJI                             ║
+║                                                                               ║
+╠═══════════════════════════════════════════════════════════════════════════════╣
+║                                                                               ║
+║  Użycie: nad każdą sekcją z artykułami danej specjalizacji                   ║
+║                                                                               ║
+║  ┌─────────────────────────────────────────────────────────────────────────┐ ║
+║  │                                                                         │ ║
+║  │  ┌───────────────────────────────────────────────────────────────────┐ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ┌────────────────────────────────────────┐  [Zobacz wszystkie →]│ │ ║
+║  │  │  │                                        │                      │ │ ║
+║  │  │  │  ┌────────┐  NAJNOWSZE W ONKOLOGII    │  link do strony      │ │ ║
+║  │  │  │  │  🎗️   │                            │  specjalizacji       │ │ ║
+║  │  │  │  │ ikona  │                            │                      │ │ ║
+║  │  │  │  └────────┘                            │  font-size: var(...) │ │ ║
+║  │  │  │                                        │  color: spec color   │ │ ║
+║  │  │  │  display: flex                         │  hover: underline    │ │ ║
+║  │  │  │  align-items: center                   │                      │ │ ║
+║  │  │  │  gap: var(--space-3)                   │                      │ │ ║
+║  │  │  │                                        │                      │ │ ║
+║  │  │  └────────────────────────────────────────┘                      │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ════════════════════════════════                                │ │ ║
+║  │  │  height: 3px                                                     │ │ ║
+║  │  │  background: kolor specjalizacji (np. #7C3AED dla onkologii)    │ │ ║
+║  │  │  width: fit-content (szerokość tytułu)                          │ │ ║
+║  │  │  margin-top: var(--space-2)                                      │ │ ║
+║  │  │  border-radius: var(--radius-full)                               │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  └───────────────────────────────────────────────────────────────────┘ │ ║
+║  │                                                                         │ ║
+║  │  STYLES:                                                               │ ║
+║  │  ─────────────────────────────────────────────────────────────────────  │ ║
+║  │  • Container: display: flex; justify-content: space-between            │ ║
+║  │  • Tytuł: font-size: var(--text-h2); font-weight: var(--font-bold)    │ ║
+║  │  • Tytuł color: var(--text-primary)                                    │ ║
+║  │  • Ikona: width: 32px; height: 32px; color: kolor specjalizacji       │ ║
+║  │  • margin-bottom: var(--space-6)                                       │ ║
+║  │                                                                         │ ║
+║  └─────────────────────────────────────────────────────────────────────────┘ ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+```
+
+---
+
+## SEKCJA 10: SEKCJA RAPORTÓW AI
+
+```
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║                          SEKCJA RAPORTÓW AI                                   ║
+║                       (wyróżniona, ciemne tło)                                ║
+║                                                                               ║
+╠═══════════════════════════════════════════════════════════════════════════════╣
+║                                                                               ║
+║  ┌─────────────────────────────────────────────────────────────────────────┐ ║
+║  │                                                                         │ ║
+║  │  background: linear-gradient(135deg,                                   │ ║
+║  │              #0F172A 0%,                                                │ ║
+║  │              #1E293B 50%,                                               │ ║
+║  │              #0F172A 100%)                                              │ ║
+║  │                                                                         │ ║
+║  │  padding: var(--space-16) var(--space-6)                               │ ║
+║  │  margin: var(--space-16) 0                                              │ ║
+║  │  border-radius: var(--radius-2xl)                                       │ ║
+║  │                                                                         │ ║
+║  │  ┌───────────────────────────────────────────────────────────────────┐ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ┌────────┐                                                       │ │ ║
+║  │  │  │  🤖    │  RAPORTY AI                                          │ │ ║
+║  │  │  └────────┘                                                       │ │ ║
+║  │  │  icon: animated glow                                              │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  font-size: var(--text-h2)                                       │ │ ║
+║  │  │  font-weight: var(--font-bold)                                   │ │ ║
+║  │  │  color: white                                                     │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  Syntezy oparte na analizie tysięcy publikacji naukowych         │ │ ║
+║  │  │  z PubMed, ClinicalTrials.gov i MedRxiv                          │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  font-size: var(--text-body)                                     │ │ ║
+║  │  │  color: rgba(255,255,255,0.7)                                    │ │ ║
+║  │  │  margin-top: var(--space-2)                                      │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  └───────────────────────────────────────────────────────────────────┘ │ ║
+║  │                                                                         │ ║
+║  │  ┌───────────────────────────────────────────────────────────────────┐ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  display: grid                                                    │ │ ║
+║  │  │  grid-template-columns: repeat(4, 1fr)                           │ │ ║
+║  │  │  gap: var(--space-6)                                              │ │ ║
+║  │  │  margin-top: var(--space-10)                                      │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐│ │ ║
+║  │  │  │             │ │             │ │             │ │             ││ │ ║
+║  │  │  │  AI REPORT  │ │  AI REPORT  │ │  AI REPORT  │ │  AI REPORT  ││ │ ║
+║  │  │  │    CARD     │ │    CARD     │ │    CARD     │ │    CARD     ││ │ ║
+║  │  │  │             │ │             │ │             │ │             ││ │ ║
+║  │  │  │  (glow      │ │             │ │             │ │             ││ │ ║
+║  │  │  │   effect)   │ │             │ │             │ │             ││ │ ║
+║  │  │  │             │ │             │ │             │ │             ││ │ ║
+║  │  │  └─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘│ │ ║
+║  │  │                                                                   │ │ ║
+║  │  └───────────────────────────────────────────────────────────────────┘ │ ║
+║  │                                                                         │ ║
+║  │  ┌───────────────────────────────────────────────────────────────────┐ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │                    [Zobacz wszystkie raporty →]                   │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  text-align: center                                               │ │ ║
+║  │  │  margin-top: var(--space-8)                                       │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  Button:                                                          │ │ ║
+║  │  │  • background: transparent                                        │ │ ║
+║  │  │  • border: 1px solid rgba(255,255,255,0.3)                       │ │ ║
+║  │  │  • color: white                                                   │ │ ║
+║  │  │  • hover: background: rgba(255,255,255,0.1)                      │ │ ║
+║  │  │  • hover: border-color: rgba(255,255,255,0.5)                    │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  └───────────────────────────────────────────────────────────────────┘ │ ║
+║  │                                                                         │ ║
+║  └─────────────────────────────────────────────────────────────────────────┘ ║
+║                                                                               ║
+║  KARTA RAPORTU AI:                                                            ║
+║  ─────────────────────────────────────────────────────────────────────────── ║
+║  • background: rgba(255,255,255,0.05)                                        ║
+║  • border: 1px solid rgba(255,255,255,0.1)                                   ║
+║  • border-radius: var(--radius-lg)                                           ║
+║  • padding: var(--space-5)                                                   ║
+║  • hover: border-color: kolor specjalizacji                                  ║
+║  • hover: box-shadow: 0 0 20px rgba(kolor spec., 0.2)                       ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+```
+
+---
+
+## SEKCJA 11: SEKCJA PRZYPADKÓW KLINICZNYCH
+
+```
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║                      SEKCJA PRZYPADKÓW KLINICZNYCH                            ║
+║                                                                               ║
+╠═══════════════════════════════════════════════════════════════════════════════╣
+║                                                                               ║
+║  ┌─────────────────────────────────────────────────────────────────────────┐ ║
+║  │                                                                         │ ║
+║  │  ┌───────────────────────────────────────────────────────────────────┐ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  🧪 PRZYPADKI KLINICZNE              [Wszystkie przypadki →]     │ │ ║
+║  │  │  ═══════════════════════                                         │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  Interaktywne quizy rozwijające kompetencje diagnostyczne        │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  └───────────────────────────────────────────────────────────────────┘ │ ║
+║  │                                                                         │ ║
+║  │  ┌───────────────────────────────────────────────────────────────────┐ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  grid-template-columns: repeat(4, 1fr)                           │ │ ║
+║  │  │  gap: var(--space-6)                                              │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐│ │ ║
+║  │  │  │             │ │             │ │             │ │             ││ │ ║
+║  │  │  │  CASE CARD  │ │  CASE CARD  │ │  CASE CARD  │ │  CASE CARD  ││ │ ║
+║  │  │  │             │ │             │ │             │ │             ││ │ ║
+║  │  │  │  ┌────────┐ │ │  ┌────────┐ │ │  ┌────────┐ │ │  ┌────────┐ ││ │ ║
+║  │  │  │  │KARDIOL.│ │ │  │ONKOLOG.│ │ │  │NEUROLOG│ │ │  │DIABETOL│ ││ │ ║
+║  │  │  │  └────────┘ │ │  └────────┘ │ │  └────────┘ │ │  └────────┘ ││ │ ║
+║  │  │  │             │ │             │ │             │ │             ││ │ ║
+║  │  │  │  KARD-2026  │ │  ONKO-2026  │ │  NEUR-2026  │ │  DIAB-2026  ││ │ ║
+║  │  │  │  -047       │ │  -123       │ │  -089       │ │  -056       ││ │ ║
+║  │  │  │             │ │             │ │             │ │             ││ │ ║
+║  │  │  │  Pacjent z  │ │  58-letni   │ │  Młoda      │ │  Kontrola   ││ │ ║
+║  │  │  │  bólem w    │ │  mężczyzna  │ │  kobieta z  │ │  glikemii   ││ │ ║
+║  │  │  │  kl. piers. │ │  z kaszlem  │ │  bólami     │ │  u pacj...  ││ │ ║
+║  │  │  │             │ │             │ │  głowy      │ │             ││ │ ║
+║  │  │  │  ┌────────┐ │ │  ┌────────┐ │ │  ┌────────┐ │ │  ┌────────┐ ││ │ ║
+║  │  │  │  │ŚREDNI  │ │ │  │TRUDNY  │ │ │  │ŁATWY   │ │ │  │ŚREDNI  │ ││ │ ║
+║  │  │  │  └────────┘ │ │  └────────┘ │ │  └────────┘ │ │  └────────┘ ││ │ ║
+║  │  │  │             │ │             │ │             │ │             ││ │ ║
+║  │  │  │  10 pytań   │ │  15 pytań   │ │  8 pytań    │ │  12 pytań   ││ │ ║
+║  │  │  │  ~15 min    │ │  ~25 min    │ │  ~10 min    │ │  ~20 min    ││ │ ║
+║  │  │  │             │ │             │ │             │ │             ││ │ ║
+║  │  │  └─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘│ │ ║
+║  │  │                                                                   │ │ ║
+║  │  └───────────────────────────────────────────────────────────────────┘ │ ║
+║  │                                                                         │ ║
+║  └─────────────────────────────────────────────────────────────────────────┘ ║
+║                                                                               ║
+║  DIFFICULTY BADGE COLORS:                                                     ║
+║  ─────────────────────────────────────────────────────────────────────────── ║
+║  • ŁATWY (basic): bg-green-100, text-green-800                               ║
+║  • ŚREDNI (intermediate): bg-amber-100, text-amber-800                       ║
+║  • TRUDNY (advanced): bg-orange-100, text-orange-800                         ║
+║  • EKSPERT (expert): bg-red-100, text-red-800                                ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+```
+
+---
+
+## SEKCJA 12: KOMPONENTY SIDEBAR
+
+### 12.1 Najpopularniejsze Artykuły
+
+```
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║                     SIDEBAR: NAJPOPULARNIEJSZE                                ║
+║                                                                               ║
+╠═══════════════════════════════════════════════════════════════════════════════╣
+║                                                                               ║
+║  ┌─────────────────────────────────────────────────────────────────────────┐ ║
+║  │                                                                         │ ║
+║  │  background: var(--surface-card)                                       │ ║
+║  │  border: 1px solid var(--border-light)                                  │ ║
+║  │  border-radius: var(--radius-lg)                                        │ ║
+║  │  padding: var(--space-5)                                                │ ║
+║  │                                                                         │ ║
+║  │  ┌───────────────────────────────────────────────────────────────────┐ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  🔥 NAJPOPULARNIEJSZE                                            │ │ ║
+║  │  │  ═══════════════════                                              │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  font-size: var(--text-h4)                                       │ │ ║
+║  │  │  font-weight: var(--font-bold)                                   │ │ ║
+║  │  │  margin-bottom: var(--space-4)                                   │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  └───────────────────────────────────────────────────────────────────┘ │ ║
+║  │                                                                         │ ║
+║  │  ┌───────────────────────────────────────────────────────────────────┐ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ┌────┐                                                          │ │ ║
+║  │  │  │ 1  │  Przełomowa immunoterapia w leczeniu                    │ │ ║
+║  │  │  │    │  niedrobnokomórkowego raka płuca                        │ │ ║
+║  │  │  └────┘                                                          │ │ ║
+║  │  │  number: font-size: 20px; font-weight: bold                      │ │ ║
+║  │  │          color: var(--brand-primary)                             │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │         👁 2.4k wyświetleń • ONKOLOGIA                          │ │ ║
+║  │  │         font-size: var(--text-caption)                           │ │ ║
+║  │  │         color: var(--text-muted)                                 │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ─────────────────────────────────────────────────────────────   │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ┌────┐                                                          │ │ ║
+║  │  │  │ 2  │  Nowe wytyczne ESC w leczeniu                           │ │ ║
+║  │  │  │    │  niewydolności serca 2026                               │ │ ║
+║  │  │  └────┘                                                          │ │ ║
+║  │  │         👁 1.8k • KARDIOLOGIA                                   │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ─────────────────────────────────────────────────────────────   │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ... (5 pozycji łącznie)                                        │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  └───────────────────────────────────────────────────────────────────┘ │ ║
+║  │                                                                         │ ║
+║  └─────────────────────────────────────────────────────────────────────────┘ ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+```
+
+### 12.2 Eksperci / Redakcja
+
+```
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║                        SIDEBAR: EKSPERCI                                      ║
+║                                                                               ║
+╠═══════════════════════════════════════════════════════════════════════════════╣
+║                                                                               ║
+║  ┌─────────────────────────────────────────────────────────────────────────┐ ║
+║  │                                                                         │ ║
+║  │  background: var(--surface-card)                                       │ ║
+║  │  border: 1px solid var(--border-light)                                  │ ║
+║  │  border-radius: var(--radius-lg)                                        │ ║
+║  │  padding: var(--space-5)                                                │ ║
+║  │                                                                         │ ║
+║  │  ┌───────────────────────────────────────────────────────────────────┐ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  👨‍⚕️ NASI EKSPERCI                                                │ │ ║
+║  │  │  ════════════════                                                 │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  └───────────────────────────────────────────────────────────────────┘ │ ║
+║  │                                                                         │ ║
+║  │  ┌───────────────────────────────────────────────────────────────────┐ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ┌─────────────┐                                                 │ │ ║
+║  │  │  │             │  Prof. dr hab. n. med.                         │ │ ║
+║  │  │  │   AVATAR    │  Jan Kowalski                                  │ │ ║
+║  │  │  │    56×56    │                                                │ │ ║
+║  │  │  │             │  Kardiolog                                     │ │ ║
+║  │  │  └─────────────┘  Centrum Kardiologii, Warszawa                 │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  avatar: border-radius: var(--radius-full)                       │ │ ║
+║  │  │  avatar: border: 2px solid kolor specjalizacji                   │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  name: font-weight: var(--font-semibold)                         │ │ ║
+║  │  │  title: font-size: var(--text-caption)                           │ │ ║
+║  │  │         color: kolor specjalizacji                               │ │ ║
+║  │  │  institution: font-size: var(--text-caption)                     │ │ ║
+║  │  │               color: var(--text-muted)                           │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ─────────────────────────────────────────────────────────────   │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ... (3-5 ekspertów)                                            │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ─────────────────────────────────────────────────────────────   │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  [Zobacz wszystkich ekspertów →]                                 │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  └───────────────────────────────────────────────────────────────────┘ │ ║
+║  │                                                                         │ ║
+║  └─────────────────────────────────────────────────────────────────────────┘ ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+```
+
+### 12.3 Newsletter
+
+```
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║                       SIDEBAR: NEWSLETTER                                     ║
+║                                                                               ║
+╠═══════════════════════════════════════════════════════════════════════════════╣
+║                                                                               ║
+║  ┌─────────────────────────────────────────────────────────────────────────┐ ║
+║  │                                                                         │ ║
+║  │  background: linear-gradient(135deg,                                   │ ║
+║  │              var(--brand-primary) 0%,                                   │ ║
+║  │              var(--brand-primary-dark) 100%)                           │ ║
+║  │  border-radius: var(--radius-lg)                                        │ ║
+║  │  padding: var(--space-6)                                                │ ║
+║  │  color: white                                                           │ ║
+║  │                                                                         │ ║
+║  │  ┌───────────────────────────────────────────────────────────────────┐ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ┌────────┐                                                       │ │ ║
+║  │  │  │   📧   │                                                       │ │ ║
+║  │  │  └────────┘                                                       │ │ ║
+║  │  │  icon: 32×32                                                      │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  Bądź na bieżąco                                                 │ │ ║
+║  │  │  z medycyną                                                       │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  font-size: var(--text-h4)                                       │ │ ║
+║  │  │  font-weight: var(--font-bold)                                   │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  Otrzymuj najważniejsze artykuły                                 │ │ ║
+║  │  │  i raporty AI prosto na skrzynkę                                 │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  font-size: var(--text-body-sm)                                  │ │ ║
+║  │  │  color: rgba(255,255,255,0.85)                                   │ │ ║
+║  │  │  margin-top: var(--space-2)                                      │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ┌─────────────────────────────────────────────────────────────┐ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  │  ┌───────────────────────────────────────────────────────┐ │ │ │ ║
+║  │  │  │  │ twoj@email.com                                        │ │ │ │ ║
+║  │  │  │  └───────────────────────────────────────────────────────┘ │ │ │ ║
+║  │  │  │  background: white                                         │ │ │ ║
+║  │  │  │  border-radius: var(--radius-md)                           │ │ │ ║
+║  │  │  │  padding: var(--space-3)                                   │ │ │ ║
+║  │  │  │  margin-top: var(--space-4)                                │ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  │  ┌───────────────────────────────────────────────────────┐ │ │ │ ║
+║  │  │  │  │              ZAPISZ SIĘ                                │ │ │ │ ║
+║  │  │  │  └───────────────────────────────────────────────────────┘ │ │ │ ║
+║  │  │  │  background: var(--text-primary)                           │ │ │ ║
+║  │  │  │  color: white                                              │ │ │ ║
+║  │  │  │  border-radius: var(--radius-md)                           │ │ │ ║
+║  │  │  │  padding: var(--space-3)                                   │ │ │ ║
+║  │  │  │  margin-top: var(--space-3)                                │ │ │ ║
+║  │  │  │  font-weight: var(--font-semibold)                         │ │ │ ║
+║  │  │  │  text-align: center                                        │ │ │ ║
+║  │  │  │  width: 100%                                               │ │ │ ║
+║  │  │  │                                                             │ │ │ ║
+║  │  │  └─────────────────────────────────────────────────────────────┘ │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  └───────────────────────────────────────────────────────────────────┘ │ ║
+║  │                                                                         │ ║
+║  └─────────────────────────────────────────────────────────────────────────┘ ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+```
+
+---
+
+## SEKCJA 13: FOOTER
+
+```
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║                                FOOTER                                         ║
+║                                                                               ║
+╠═══════════════════════════════════════════════════════════════════════════════╣
+║                                                                               ║
+║  ┌─────────────────────────────────────────────────────────────────────────┐ ║
+║  │                                                                         │ ║
+║  │  background: var(--text-primary)  (#1A1D23)                            │ ║
+║  │  color: white                                                           │ ║
+║  │  padding: var(--space-16) var(--space-6)                               │ ║
+║  │                                                                         │ ║
+║  │  ┌───────────────────────────────────────────────────────────────────┐ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  display: grid                                                    │ │ ║
+║  │  │  grid-template-columns: 2fr repeat(4, 1fr)                       │ │ ║
+║  │  │  gap: var(--space-12)                                             │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ┌─────────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐ ┌──┐│ │ ║
+║  │  │  │             │ │            │ │            │ │            │ │  ││ │ ║
+║  │  │  │  INFO MED   │ │ SPECJALI-  │ │  TREŚCI    │ │   FIRMA    │ │PR││ │ ║
+║  │  │  │  🏥         │ │ ZACJE      │ │            │ │            │ │AW││ │ ║
+║  │  │  │             │ │            │ │            │ │            │ │NE││ │ ║
+║  │  │  │  Platforma  │ │ Onkologia  │ │ Artykuły   │ │ O nas      │ │  ││ │ ║
+║  │  │  │  wiedzy     │ │ Kardiologia│ │ Raporty AI │ │ Kariera    │ │Re││ │ ║
+║  │  │  │  medycznej  │ │ Neurologia │ │ Przypadki  │ │ Blog       │ │gu││ │ ║
+║  │  │  │  nowej      │ │ Diabetol.  │ │ Eksperci   │ │ Kontakt    │ │la││ │ ║
+║  │  │  │  generacji  │ │ ...więcej  │ │            │ │            │ │mi││ │ ║
+║  │  │  │             │ │            │ │            │ │            │ │n ││ │ ║
+║  │  │  │  Social:    │ │            │ │            │ │            │ │RO││ │ ║
+║  │  │  │  [f][in][x] │ │            │ │            │ │            │ │DO││ │ ║
+║  │  │  │             │ │            │ │            │ │            │ │  ││ │ ║
+║  │  │  └─────────────┘ └────────────┘ └────────────┘ └────────────┘ └──┘│ │ ║
+║  │  │                                                                   │ │ ║
+║  │  └───────────────────────────────────────────────────────────────────┘ │ ║
+║  │                                                                         │ ║
+║  │  ─────────────────────────────────────────────────────────────────────  │ ║
+║  │  border-top: 1px solid rgba(255,255,255,0.1)                            │ ║
+║  │  margin-top: var(--space-12)                                            │ ║
+║  │  padding-top: var(--space-8)                                            │ ║
+║  │                                                                         │ ║
+║  │  ┌───────────────────────────────────────────────────────────────────┐ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  © 2026 INFO MED. Wszelkie prawa zastrzeżone.                    │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  font-size: var(--text-body-sm)                                  │ │ ║
+║  │  │  color: rgba(255,255,255,0.5)                                    │ │ ║
+║  │  │  text-align: center                                              │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  └───────────────────────────────────────────────────────────────────┘ │ ║
+║  │                                                                         │ ║
+║  └─────────────────────────────────────────────────────────────────────────┘ ║
+║                                                                               ║
+║  LINK STYLES:                                                                 ║
+║  • color: rgba(255,255,255,0.7)                                              ║
+║  • hover: color: white                                                       ║
+║  • font-size: var(--text-body-sm)                                            ║
+║  • line-height: 2                                                            ║
+║                                                                               ║
+║  HEADING STYLES:                                                              ║
+║  • color: white                                                              ║
+║  • font-weight: var(--font-semibold)                                         ║
+║  • font-size: var(--text-body)                                               ║
+║  • margin-bottom: var(--space-4)                                             ║
+║  • text-transform: uppercase                                                 ║
+║  • letter-spacing: 0.05em                                                    ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
+```
+
+---
+
+## SEKCJA 14: STRONA SPECJALIZACJI
+
+```
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                                                                               ║
+║                      STRONA POJEDYNCZEJ SPECJALIZACJI                         ║
+║                           (np. /specjalizacje/onkologia)                      ║
+║                                                                               ║
+╠═══════════════════════════════════════════════════════════════════════════════╣
+║                                                                               ║
+║  ┌─────────────────────────────────────────────────────────────────────────┐ ║
+║  │                                                                         │ ║
+║  │                           HERO SPECJALIZACJI                            │ ║
+║  │                                                                         │ ║
+║  │  background: linear-gradient(135deg,                                   │ ║
+║  │              kolor_specjalizacji 0%,                                    │ ║
+║  │              kolor_specjalizacji_ciemny 100%)                          │ ║
+║  │                                                                         │ ║
+║  │  min-height: 280px                                                      │ ║
+║  │  padding: var(--space-12) var(--space-6)                               │ ║
+║  │  position: relative                                                     │ ║
+║  │  overflow: hidden                                                       │ ║
+║  │                                                                         │ ║
+║  │  ┌───────────────────────────────────────────────────────────────────┐ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ← Powrót do specjalizacji                                       │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  color: rgba(255,255,255,0.7)                                    │ │ ║
+║  │  │  hover: color: white                                             │ │ ║
+║  │  │  margin-bottom: var(--space-6)                                   │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  └───────────────────────────────────────────────────────────────────┘ │ ║
+║  │                                                                         │ ║
+║  │  ┌───────────────────────────────────────────────────────────────────┐ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  ┌──────────┐                                                    │ │ ║
+║  │  │  │          │                                                    │ │ ║
+║  │  │  │   🎗️    │  ONKOLOGIA                                         │ │ ║
+║  │  │  │  IKONA   │                                                    │ │ ║
+║  │  │  │  64×64   │  font-size: var(--text-h1)                        │ │ ║
+║  │  │  │          │  font-weight: var(--font-bold)                    │ │ ║
+║  │  │  └──────────┘  color: white                                      │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  Najnowsze terapie celowane, immunoterapia,                      │ │ ║
+║  │  │  badania nad terapiami genowymi                                  │ │ ║
+║  │  │                                                                   │ │ ║
+║  │  │  font-size: var(--text-body-lg)                                  │ │ ║
+║  │  │  color: rgba(255,255,255,0.85)                                   │ │ ║
+║  │  │  max-width: 600px                                                │ │ ║
+║  │  │
