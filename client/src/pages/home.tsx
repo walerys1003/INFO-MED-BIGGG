@@ -4,6 +4,7 @@ import { SectionHeader } from "@/components/SectionHeader";
 import { articles, specializations, Article } from "@/lib/data";
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
+import { User, ArrowRight } from "lucide-react";
 
 export default function Home() {
   // Helpers to get data
@@ -108,6 +109,52 @@ export default function Home() {
              </div>
           </div>
         </section>
+        
+        {/* NEW SECTION 7.2: Specializations Grid 4x5 */}
+        <section className="mb-20">
+           <div className="flex items-center justify-between mb-8 pb-4 border-b border-[--color-border-strong] relative">
+              <div className="absolute bottom-[-1px] left-0 h-[3px] w-24 bg-[--color-brand-primary] rounded-full"></div>
+              <h2 className="text-2xl font-black uppercase tracking-tight text-[--color-text-primary] flex items-center gap-2">
+                SPECJALIZACJE MEDYCZNE
+              </h2>
+              <a href="#" className="text-sm font-bold text-[--color-brand-primary] hover:text-[--color-brand-dark] flex items-center gap-1 group uppercase tracking-wide">
+                Zobacz wszystkie <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </a>
+           </div>
+           
+           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
+              {specializations.map((spec) => (
+                <a 
+                  key={spec.id} 
+                  href={`#${spec.slug}`}
+                  className="group relative flex flex-col items-center justify-center p-6 bg-white rounded-xl border border-slate-200 hover:border-[--color-brand-primary] shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-1 overflow-hidden"
+                >
+                   {/* Background Glow on Hover */}
+                   <div className="absolute inset-0 bg-gradient-to-br from-transparent to-slate-50 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                   
+                   {/* Icon */}
+                   <div className="relative mb-3 w-12 h-12 flex items-center justify-center rounded-full bg-slate-50 group-hover:bg-white transition-colors duration-300 shadow-sm border border-slate-100">
+                      {spec.icon && <spec.icon className="w-6 h-6 transition-transform duration-300 group-hover:scale-110" style={{ color: `var(${spec.colorVar})` }} />}
+                   </div>
+                   
+                   {/* Name */}
+                   <h3 className="relative text-sm font-bold uppercase tracking-wider text-[--color-text-secondary] group-hover:text-[--color-text-primary] mb-1.5 text-center">
+                     {spec.name}
+                   </h3>
+                   
+                   {/* Article Count */}
+                   <span 
+                     className="relative text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500 group-hover:bg-[--color-brand-primary] group-hover:text-white transition-colors duration-300"
+                   >
+                     {spec.articleCount} art.
+                   </span>
+                   
+                   {/* Top Highlight Bar */}
+                   <div className="absolute top-0 left-0 w-full h-1 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" style={{ backgroundColor: `var(${spec.colorVar})` }} />
+                </a>
+              ))}
+           </div>
+        </section>
 
         {/* SECONDARY NEWS GRID */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
@@ -150,69 +197,6 @@ export default function Home() {
               <NewsCard article={{...opinionNews, id: "op3", title: "System ochrony zdrowia a starzejące się społeczeństwo", author: {name: "Prof. Jan Kowalski", title: "Ekonomista", avatar: "/images/doctor-1.png"}}} variant="opinion" />
            </div>
         </section>
-
-        {/* SPECIALIZATION SECTIONS (3 Columns) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12 mb-16">
-          {/* Column 1 */}
-          <div className="flex flex-col gap-12">
-            <section>
-              <SectionHeader title={specializations[0].name} colorVar={specializations[0].colorVar} />
-              <div className="flex flex-col gap-6">
-                <NewsCard article={articles[1]} variant="standard" />
-                <NewsCard article={articles[3]} variant="list" />
-              </div>
-            </section>
-            
-            <section>
-              <SectionHeader title={specializations[3].name} colorVar={specializations[3].colorVar} />
-              <div className="flex flex-col gap-6">
-                 {placeholderNews(specializations[3]).map(a => (
-                   <NewsCard key={a.id} article={a} variant={a.id.includes("1") ? "standard" : "list"} />
-                 ))}
-              </div>
-            </section>
-          </div>
-
-          {/* Column 2 */}
-          <div className="flex flex-col gap-12">
-             <section>
-              <SectionHeader title={specializations[1].name} colorVar={specializations[1].colorVar} />
-              <div className="flex flex-col gap-6">
-                <NewsCard article={articles[0]} variant="standard" />
-                 <NewsCard article={{...listNews[0], category: specializations[1]}} variant="list" />
-              </div>
-            </section>
-            
-            <section>
-              <SectionHeader title={specializations[4].name} colorVar={specializations[4].colorVar} />
-              <div className="flex flex-col gap-6">
-                 {placeholderNews(specializations[4]).map(a => (
-                   <NewsCard key={a.id} article={a} variant={a.id.includes("1") ? "standard" : "list"} />
-                 ))}
-              </div>
-            </section>
-          </div>
-
-          {/* Column 3 */}
-          <div className="flex flex-col gap-12">
-             <section>
-              <SectionHeader title={specializations[2].name} colorVar={specializations[2].colorVar} />
-              <div className="flex flex-col gap-6">
-                <NewsCard article={articles[5]} variant="standard" />
-                 <NewsCard article={{...listNews[1], category: specializations[2]}} variant="list" />
-              </div>
-            </section>
-            
-            <section>
-              <SectionHeader title={specializations[5].name} colorVar={specializations[5].colorVar} />
-              <div className="flex flex-col gap-6">
-                 {placeholderNews(specializations[5]).map(a => (
-                   <NewsCard key={a.id} article={a} variant={a.id.includes("1") ? "standard" : "list"} />
-                 ))}
-              </div>
-            </section>
-          </div>
-        </div>
         
         {/* Full Width Banner */}
          <div className="my-8 relative overflow-hidden rounded-2xl bg-slate-900 py-16 px-6 text-center isolate">
@@ -252,5 +236,3 @@ export default function Home() {
     </div>
   );
 }
-
-import { User } from "lucide-react";
