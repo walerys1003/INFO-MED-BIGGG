@@ -1,0 +1,109 @@
+
+2.2 Skala Rozmiarów (Fluid Typography)
+:root {
+  /* ═══════════════════════════════════════════════════════════════════════
+     ROZMIARY CZCIONEK — Responsywne z clamp()
+     ═══════════════════════════════════════════════════════════════════════ */
+
+  /* Nagłówki */
+  --text-hero: clamp(2.5rem, 2rem + 2.5vw, 3.5rem);    /* 40-56px */
+  --text-h1: clamp(2rem, 1.75rem + 1.25vw, 2.75rem);   /* 32-44px */
+  --text-h2: clamp(1.5rem, 1.35rem + 0.75vw, 2rem);    /* 24-32px */
+  --text-h3: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);  /* 20-24px */
+  --text-h4: clamp(1.125rem, 1.05rem + 0.375vw, 1.25rem); /* 18-20px */
+  
+  /* Treść */
+  --text-body-lg: clamp(1.0625rem, 1rem + 0.3125vw, 1.125rem); /* 17-18px */
+  --text-body: clamp(0.9375rem, 0.9rem + 0.1875vw, 1rem);       /* 15-16px */
+  --text-body-sm: clamp(0.8125rem, 0.8rem + 0.0625vw, 0.875rem); /* 13-14px */
+  
+  /* UI i meta */
+  --text-caption: 0.75rem;    /* 12px — daty, kategorie */
+  --text-label: 0.6875rem;    /* 11px — badge'e, tagi */
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     GRUBOŚCI CZCIONEK
+     ═══════════════════════════════════════════════════════════════════════ */
+  
+  --font-normal: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+
+  /* ═══════════════════════════════════════════════════════════════════════
+     WYSOKOŚCI LINII
+     ═══════════════════════════════════════════════════════════════════════ */
+  
+  --leading-tight: 1.2;      /* Nagłówki */
+  --leading-snug: 1.35;      /* Podtytuły */
+  --leading-normal: 1.5;     /* Treść UI */
+  --leading-relaxed: 1.65;   /* Długie teksty, artykuły */
+}
+
+2.3 Style Typograficzne
+╔═══════════════════════════════════════════════════════════════════════════════╗
+║                         HIERARCHIA TYPOGRAFICZNA                              ║
+╠═══════════════════════════════════════════════════════════════════════════════╣
+║                                                                               ║
+║  HERO (Główny banner)                                                        ║
+║  ─────────────────────────────────────────────────────────────────────────── ║
+║  Font: var(--font-primary)                                                   ║
+║  Size: var(--text-hero)                                                      ║
+║  Weight: var(--font-bold)                                                    ║
+║  Line-height: var(--leading-tight)                                           ║
+║  Color: var(--text-inverse) lub var(--text-primary)                          ║
+║  Letter-spacing: -0.02em                                                     ║
+║                                                                               ║
+║  H1 — Tytuł strony                                                           ║
+║  ─────────────────────────────────────────────────────────────────────────── ║
+║  Font: var(--font-primary)                                                   ║
+║  Size: var(--text-h1)                                                        ║
+║  Weight: var(--font-bold)                                                    ║
+║  Line-height: var(--leading-tight)                                           ║
+║  Color: var(--text-primary)                                                  ║
+║  Letter-spacing: -0.01em                                                     ║
+║                                                                               ║
+║  H2 — Nagłówek sekcji                                                        ║
+║  ─────────────────────────────────────────────────────────────────────────── ║
+║  Font: var(--font-primary)                                                   ║
+║  Size: var(--text-h2)                                                        ║
+║  Weight: var(--font-semibold)                                                ║
+║  Line-height: var(--leading-snug)                                            ║
+║  Color: var(--text-primary)                                                  ║
+║                                                                               ║
+║  H3 — Tytuł karty artykułu                                                   ║
+║  ─────────────────────────────────────────────────────────────────────────── ║
+║  Font: var(--font-primary)                                                   ║
+║  Size: var(--text-h3)                                                        ║
+║  Weight: var(--font-semibold)                                                ║
+║  Line-height: var(--leading-snug)                                            ║
+║  Color: var(--text-primary)                                                  ║
+║  Hover: var(--brand-primary)                                                 ║
+║                                                                               ║
+║  BODY — Treść artykułów                                                      ║
+║  ─────────────────────────────────────────────────────────────────────────── ║
+║  Font: var(--font-article)                                                   ║
+║  Size: var(--text-body-lg)                                                   ║
+║  Weight: var(--font-normal)                                                  ║
+║  Line-height: var(--leading-relaxed)                                         ║
+║  Color: var(--text-secondary)                                                ║
+║                                                                               ║
+║  META — Daty, autorzy, kategorie                                             ║
+║  ─────────────────────────────────────────────────────────────────────────── ║
+║  Font: var(--font-primary)                                                   ║
+║  Size: var(--text-caption)                                                   ║
+║  Weight: var(--font-medium)                                                  ║
+║  Line-height: var(--leading-normal)                                          ║
+║  Color: var(--text-tertiary)                                                 ║
+║  Text-transform: uppercase (dla kategorii)                                   ║
+║  Letter-spacing: 0.05em (dla kategorii)                                      ║
+║                                                                               ║
+║  BADGE — Etykiety specjalizacji                                              ║
+║  ─────────────────────────────────────────────────────────────────────────── ║
+║  Font: var(--font-primary)                                                   ║
+║  Size: var(--text-label)                                                     ║
+║  Weight: var(--font-semibold)                                                ║
+║  Text-transform: uppercase                                                   ║
+║  Letter-spacing: 0.03em                                                      ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝
