@@ -13,7 +13,7 @@ export function Footer() {
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] h-[500px] bg-rose-900/10 rounded-full blur-[120px] opacity-40 mix-blend-screen"></div>
        </div>
 
-       <div className="container mx-auto px-6 relative z-10">
+       <div className="w-full px-4 relative z-10">
          
          {/* Top Section: Brand & Newsletter */}
          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-20 items-start">

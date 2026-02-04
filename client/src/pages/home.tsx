@@ -40,7 +40,7 @@ export default function Home() {
     <div className="min-h-screen bg-[--color-surface-off-white] flex flex-col font-sans">
       <Header />
 
-      <main className="flex-1 w-full max-w-[1600px] mx-auto px-2 md:px-4 pt-36 pb-12">
+      <main className="flex-1 w-full px-2 pt-36 pb-12">
         
         {/* HERO SECTION - 2026 Split Layout */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-16">

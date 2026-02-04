@@ -27,7 +27,7 @@ export function Header() {
     )}>
       {/* Top Bar: Brand & Utilities */}
       <div className={cn("transition-all duration-500 ease-[cubic-bezier(0.25,0.1,0.25,1.0)]", isScrolled ? "py-2" : "py-5")}>
-        <div className="container mx-auto px-4 flex items-center justify-between">
+        <div className="w-full px-2 md:px-4 flex items-center justify-between">
           <div className="flex items-center gap-8">
             <button className="md:hidden p-2 text-[--color-text-primary] hover:bg-slate-100/50 rounded-full transition-colors backdrop-blur-sm" onClick={() => setIsMenuOpen(!isMenuOpen)}>
               <Menu className="w-6 h-6" />
@@ -92,7 +92,7 @@ export function Header() {
         "border-b border-slate-100/50 transition-all duration-500 bg-white/70 backdrop-blur-xl supports-[backdrop-filter]:bg-white/60",
         isScrolled ? "py-2 shadow-sm" : "py-3"
       )}>
-        <div className="container mx-auto px-4">
+        <div className="w-full px-2 md:px-4">
           <nav className="flex items-center gap-2 overflow-x-auto no-scrollbar mask-fade-right pb-1">
             <Link href="/" className="shrink-0 px-3.5 py-1 text-[10px] md:text-[11px] font-bold text-white bg-slate-900 uppercase tracking-wider rounded-full shadow-md hover:bg-slate-800 transition-colors">
               Home
