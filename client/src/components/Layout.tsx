@@ -87,19 +87,19 @@ export function Header() {
 
       {/* Main Navigation - Horizontal Scroll on Mobile */}
       <div className={cn(
-        "border-b border-slate-100/50 transition-all duration-500 bg-white/40 backdrop-blur-xl supports-[backdrop-filter]:bg-white/30",
-        isScrolled ? "h-0 opacity-0 overflow-hidden py-0 border-0" : "h-auto py-3 opacity-100"
+        "border-b border-slate-100/50 transition-all duration-500 bg-white/70 backdrop-blur-xl supports-[backdrop-filter]:bg-white/60",
+        isScrolled ? "py-2 shadow-sm" : "py-3"
       )}>
         <div className="container mx-auto px-4">
-          <nav className="flex items-center gap-3 overflow-x-auto no-scrollbar mask-fade-right pb-1">
-            <Link href="/" className="shrink-0 px-4 py-1.5 text-[11px] md:text-xs font-bold text-white bg-slate-900 uppercase tracking-wider rounded-full shadow-md hover:bg-slate-800 transition-colors">
+          <nav className="flex items-center gap-2 overflow-x-auto no-scrollbar mask-fade-right pb-1">
+            <Link href="/" className="shrink-0 px-3.5 py-1 text-[10px] md:text-[11px] font-bold text-white bg-slate-900 uppercase tracking-wider rounded-full shadow-md hover:bg-slate-800 transition-colors">
               Home
             </Link>
             {specializations.map((spec) => (
               <a
                 key={spec.id}
                 href={`#${spec.slug}`}
-                className="group shrink-0 px-4 py-1.5 text-[11px] md:text-xs font-bold text-[--color-text-secondary] uppercase tracking-wider hover:text-[--color-brand-primary] bg-white hover:bg-white rounded-full transition-all whitespace-nowrap border border-slate-200 hover:border-[--color-brand-primary] hover:shadow-md shadow-sm"
+                className="group shrink-0 px-3.5 py-1 text-[10px] md:text-[11px] font-bold text-[--color-text-secondary] uppercase tracking-wider hover:text-[--color-brand-primary] bg-white/50 hover:bg-white rounded-full transition-all whitespace-nowrap border border-transparent hover:border-slate-200 hover:shadow-sm"
               >
                 {spec.name}
               </a>
