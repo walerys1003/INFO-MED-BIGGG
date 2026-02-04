@@ -101,7 +101,7 @@ export default function Home() {
                 <NewsCard article={listNews[0]} variant="list" />
                 <NewsCard article={listNews[1]} variant="list" />
                 <NewsCard article={listNews[2]} variant="list" />
-                <NewsCard article={{...listNews[0], id: "extra1", title: "Zmiany w refundacji leków kardiologicznych od 1 marca"}} variant="list" />
+                <NewsCard article={{...listNews[0], id: "extra1", title: "Zmiany w refundacji leków kardiologicznych od 1 marca", image: "/images/news-pharma.jpg"}} variant="list" />
              </div>
            </div>
            

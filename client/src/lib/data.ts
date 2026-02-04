@@ -105,7 +105,8 @@ export const articles: Article[] = [
     excerpt: "Zaktualizowane standardy Polskiego Towarzystwa Diabetologicznego kładą nacisk na wczesną interwencję farmakologiczną.",
     category: specializations[2], // Diabetologia
     date: "10 min temu",
-    type: "article"
+    type: "article",
+    image: "/images/news-diabetes.jpg"
   },
   {
     id: "7",
@@ -113,7 +114,8 @@ export const articles: Article[] = [
     excerpt: "Ministerstwo Zdrowia ogłosiło nową listę refundacyjną obejmującą innowacyjne terapie reumatologiczne.",
     category: specializations[5], // Reumatologia
     date: "1 godz. temu",
-    type: "article"
+    type: "article",
+    image: "/images/news-rheumatology.jpg"
   },
    {
     id: "8",
@@ -121,6 +123,7 @@ export const articles: Article[] = [
     excerpt: "Liczba zachorowań spada trzeci tydzień z rzędu, jednak eksperci ostrzegają przed drugą falą.",
     category: specializations[10], // Infekcjologia
     date: "3 godz. temu",
-    type: "article"
+    type: "article",
+    image: "/images/news-flu.jpg"
   }
 ];

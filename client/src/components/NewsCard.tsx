@@ -203,13 +203,28 @@ export function NewsCard({ article, variant = "standard", className }: NewsCardP
 
   if (variant === "list") {
     return (
-      <div className={cn("group flex items-start gap-4 py-4 border-b border-slate-100 last:border-0 hover:bg-slate-50 transition-colors px-3 rounded-xl -mx-3", className)}>
-         <div className="mt-2 h-2 w-2 rounded-full shrink-0 shadow-sm group-hover:ring-2 ring-offset-2 ring-offset-white transition-all duration-300" style={{ backgroundColor: categoryColor, '--tw-ring-color': categoryColor } as React.CSSProperties} />
+      <div className={cn("group flex items-center gap-4 py-4 border-b border-slate-100 last:border-0 hover:bg-slate-50 transition-colors px-3 rounded-xl -mx-3", className)}>
+         {/* Optional Mini Image */}
+         {article.image ? (
+            <div className="shrink-0 relative w-16 h-16 rounded-lg overflow-hidden shadow-sm group-hover:shadow-md transition-all">
+               <img src={article.image} alt="" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+               <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors" />
+            </div>
+         ) : (
+            <div className="mt-2 h-2 w-2 rounded-full shrink-0 shadow-sm group-hover:ring-2 ring-offset-2 ring-offset-white transition-all duration-300" style={{ backgroundColor: categoryColor, '--tw-ring-color': categoryColor } as React.CSSProperties} />
+         )}
+         
          <div className="flex flex-col">
             <span className="text-[10px] uppercase font-bold text-[--color-text-muted] mb-1 group-hover:text-[--color-text-primary] transition-colors flex items-center gap-1.5">
-              {article.category.name}
+              {!article.image && article.category.name}
+              {article.image && (
+                <span className="flex items-center gap-1.5">
+                   <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: categoryColor }}></span>
+                   {article.category.name}
+                </span>
+              )}
             </span>
-            <h4 className="text-[15px] font-semibold text-[--color-text-primary] leading-snug group-hover:text-[--color-brand-primary] transition-colors font-sans tracking-tight">
+            <h4 className="text-[15px] font-semibold text-[--color-text-primary] leading-snug group-hover:text-[--color-brand-primary] transition-colors font-sans tracking-tight line-clamp-2">
               {article.title}
             </h4>
          </div>
