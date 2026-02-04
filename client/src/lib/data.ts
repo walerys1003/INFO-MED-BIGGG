@@ -1,0 +1,126 @@
+import { Zap, Play, FileText, Activity, User, Calendar, ArrowRight } from "lucide-react";
+
+export interface Specialization {
+  id: string;
+  name: string;
+  colorVar: string;
+  lightColorVar: string;
+  slug: string;
+}
+
+export const specializations: Specialization[] = [
+  { id: "onkologia", name: "ONKOLOGIA", colorVar: "--color-spec-onkologia", lightColorVar: "--color-spec-onkologia-light", slug: "onkologia" },
+  { id: "kardiologia", name: "KARDIOLOGIA", colorVar: "--color-spec-kardiologia", lightColorVar: "--color-spec-kardiologia-light", slug: "kardiologia" },
+  { id: "diabetologia", name: "DIABETOLOGIA", colorVar: "--color-spec-diabetologia", lightColorVar: "--color-spec-diabetologia-light", slug: "diabetologia" },
+  { id: "neurologia", name: "NEUROLOGIA", colorVar: "--color-spec-neurologia", lightColorVar: "--color-spec-neurologia-light", slug: "neurologia" },
+  { id: "pulmonologia", name: "PULMONOLOGIA", colorVar: "--color-spec-pulmonologia", lightColorVar: "--color-spec-pulmonologia-light", slug: "pulmonologia" },
+  { id: "reumatologia", name: "REUMATOLOGIA", colorVar: "--color-spec-reumatologia", lightColorVar: "--color-spec-reumatologia-light", slug: "reumatologia" },
+  { id: "gastroenterologia", name: "GASTROENTEROLOGIA", colorVar: "--color-spec-gastroenterologia", lightColorVar: "--color-spec-gastroenterologia-light", slug: "gastroenterologia" },
+  { id: "dermatologia", name: "DERMATOLOGIA", colorVar: "--color-spec-dermatologia", lightColorVar: "--color-spec-dermatologia-light", slug: "dermatologia" },
+  { id: "psychiatria", name: "PSYCHIATRIA", colorVar: "--color-spec-psychiatria", lightColorVar: "--color-spec-psychiatria-light", slug: "psychiatria" },
+  { id: "endokrynologia", name: "ENDOKRYNOLOGIA", colorVar: "--color-spec-endokrynologia", lightColorVar: "--color-spec-endokrynologia-light", slug: "endokrynologia" },
+  { id: "infekcjologia", name: "INFEKCJOLOGIA", colorVar: "--color-spec-infekcjologia", lightColorVar: "--color-spec-infekcjologia-light", slug: "infekcjologia" },
+  { id: "hematologia", name: "HEMATOLOGIA", colorVar: "--color-spec-hematologia", lightColorVar: "--color-spec-hematologia-light", slug: "hematologia" },
+  { id: "nefrologia", name: "NEFROLOGIA", colorVar: "--color-spec-nefrologia", lightColorVar: "--color-spec-nefrologia-light", slug: "nefrologia" },
+  { id: "anestezjologia", name: "ANESTEZJOLOGIA", colorVar: "--color-spec-anestezjologia", lightColorVar: "--color-spec-anestezjologia-light", slug: "anestezjologia" },
+  { id: "alergologia", name: "ALERGOLOGIA", colorVar: "--color-spec-alergologia", lightColorVar: "--color-spec-alergologia-light", slug: "alergologia" },
+  { id: "urologia", name: "UROLOGIA", colorVar: "--color-spec-urologia", lightColorVar: "--color-spec-urologia-light", slug: "urologia" },
+  { id: "oftalmologia", name: "OFTALMOLOGIA", colorVar: "--color-spec-oftalmologia", lightColorVar: "--color-spec-oftalmologia-light", slug: "oftalmologia" },
+  { id: "ginekologia", name: "GINEKOLOGIA", colorVar: "--color-spec-ginekologia", lightColorVar: "--color-spec-ginekologia-light", slug: "ginekologia" },
+  { id: "ortopedia", name: "ORTOPEDIA", colorVar: "--color-spec-ortopedia", lightColorVar: "--color-spec-ortopedia-light", slug: "ortopedia" },
+  { id: "laryngologia", name: "LARYNGOLOGIA", colorVar: "--color-spec-laryngologia", lightColorVar: "--color-spec-laryngologia-light", slug: "laryngologia" },
+];
+
+export interface Article {
+  id: string;
+  title: string;
+  excerpt: string;
+  category: Specialization;
+  image?: string;
+  author?: {
+    name: string;
+    title: string;
+    avatar: string;
+  };
+  date: string;
+  type: "video" | "article" | "opinion";
+  isBreaking?: boolean;
+}
+
+export const articles: Article[] = [
+  {
+    id: "1",
+    title: "Konferencja w Łodzi: Biomechanika Przyszłości i Nowe Metody Ablacji",
+    excerpt: "Lódzcy lekarze - prawdopodobnie jako pierwsi w kraju - pokazali publicznie przebieg operacji na otwartym sercu metodą ablacji. Przełom w kardiologii inwazyjnej.",
+    category: specializations[1], // Kardiologia
+    image: "/images/hero-conference.png",
+    date: "Dzisiaj, 14:00",
+    type: "video",
+    isBreaking: true,
+  },
+  {
+    id: "2",
+    title: "Otwarcie poradni genetycznej NZOZ Genomed w Lublinie",
+    excerpt: "Mając na uwadze, że nowy model działalności organizacyjnej ukazuje nam horyzonty kolejnych kroków w rozwoju diagnostyki genetycznej.",
+    category: specializations[0], // Onkologia
+    image: "/images/news-lab.png",
+    date: "Wczoraj, 18:30",
+    type: "article",
+  },
+  {
+    id: "3",
+    title: "Nowy sprzęt szpitala wojewódzkiego: Inwestycja 20mln PLN",
+    excerpt: "Pomijając fakt, że aktualna struktura organizacji rozszerza nam horyzonty, szpital zyskał najnowocześniejszy rezonans magnetyczny w regionie.",
+    category: specializations[13], // Anestezjologia (generic hospital news)
+    image: "/images/news-hospital.png",
+    date: "Dzisiaj, 09:15",
+    type: "article",
+  },
+  {
+    id: "4",
+    title: "Zbudowano robota z DNA niszczącego komórki nowotworowe",
+    excerpt: "Gdy za sobą proces wdrożenia i unowocześniania form oddziaływania. Podobnie, wzmocnienie i miejsce ostatnimi czasy.",
+    category: specializations[0], // Onkologia
+    image: "/images/news-dna.png",
+    date: "2 godz. temu",
+    type: "article",
+  },
+  {
+    id: "5",
+    title: "Etyka w medycynie przyszłości: Gdzie stawiamy granicę?",
+    excerpt: "Analiza prawna i etyczna nowych procedur edycji genomu ludzkiego w kontekście standardów europejskich.",
+    category: specializations[8], // Psychiatria (used for opinion/ethics here visually)
+    image: "/images/doctor-1.png",
+    author: {
+      name: "prof. William Robles",
+      title: "Filozof Medycyny",
+      avatar: "/images/doctor-1.png"
+    },
+    date: "Opinia Eksperta",
+    type: "opinion",
+  },
+  {
+    id: "6",
+    title: "Nowe wytyczne w leczeniu cukrzycy typu 2 u młodzieży",
+    excerpt: "Zaktualizowane standardy Polskiego Towarzystwa Diabetologicznego kładą nacisk na wczesną interwencję farmakologiczną.",
+    category: specializations[2], // Diabetologia
+    date: "10 min temu",
+    type: "article"
+  },
+  {
+    id: "7",
+    title: "Przełom w terapii RZS: Nowy lek biologiczny refundowany",
+    excerpt: "Ministerstwo Zdrowia ogłosiło nową listę refundacyjną obejmującą innowacyjne terapie reumatologiczne.",
+    category: specializations[5], // Reumatologia
+    date: "1 godz. temu",
+    type: "article"
+  },
+   {
+    id: "8",
+    title: "Epidemia grypy w odwrocie - raport PZH",
+    excerpt: "Liczba zachorowań spada trzeci tydzień z rzędu, jednak eksperci ostrzegają przed drugą falą.",
+    category: specializations[10], // Infekcjologia
+    date: "3 godz. temu",
+    type: "article"
+  }
+];
