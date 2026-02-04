@@ -198,33 +198,6 @@ export default function Home() {
            </div>
         </div>
         
-        {/* Full Width Banner - Modernized */}
-         <div className="my-20 relative overflow-hidden rounded-[3rem] bg-slate-900 text-white p-12 lg:p-16 text-center shadow-2xl shadow-rose-900/20 isolate">
-            <div className="absolute inset-0 bg-gradient-to-br from-rose-600 via-rose-900 to-slate-900 opacity-90 -z-10"></div>
-            <div className="absolute -top-24 -left-24 w-64 h-64 bg-rose-500 rounded-full blur-[100px] opacity-40"></div>
-            <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-600 rounded-full blur-[120px] opacity-30"></div>
-            
-            <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
-              <span className="inline-block px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-black uppercase tracking-[0.2em] mb-6">Społeczność</span>
-              <h2 className="text-4xl md:text-6xl font-black mb-6 tracking-tight leading-[0.9]">
-                DOŁĄCZ DO ELITY<br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-white/50">20,000 LEKARZY</span>
-              </h2>
-              <p className="text-xl text-slate-300 mb-10 font-serif max-w-xl">
-                Otrzymuj spersonalizowany przegląd prasy medycznej z Twojej specjalizacji codziennie rano prosto na maila.
-              </p>
-              
-              <div className="w-full max-w-md bg-white/5 p-1.5 rounded-full border border-white/10 backdrop-blur-sm flex">
-                 <input 
-                   type="email" 
-                   placeholder="Twój adres e-mail" 
-                   className="flex-1 bg-transparent border-0 px-6 text-white placeholder:text-slate-400 focus:ring-0 focus:outline-none" 
-                 />
-                 <button className="px-8 py-3 rounded-full bg-white text-slate-900 font-black uppercase text-xs tracking-widest hover:bg-rose-50 transition-colors">
-                   Dołącz
-                 </button>
-              </div>
-            </div>
-         </div>
 
         {/* Remaining Sections Grid - Minimal */}
          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
