@@ -1,9 +1,4 @@
-import { 
-  Zap, Play, FileText, Activity, User, Calendar, ArrowRight,
-  Stethoscope, Heart, Syringe, Brain, Wind, Bone, Utensils, 
-  ScanFace, Smile, ThermometerSun, Bug, Droplet, Filter, 
-  Activity as Anesthesia, Leaf, Baby, Microscope, Eye, Settings, Ear
-} from "lucide-react";
+import { Zap, Play, FileText, Activity, User, Calendar, ArrowRight } from "lucide-react";
 
 export interface Specialization {
   id: string;
@@ -11,31 +6,29 @@ export interface Specialization {
   colorVar: string;
   lightColorVar: string;
   slug: string;
-  icon?: any;
-  articleCount?: number;
 }
 
 export const specializations: Specialization[] = [
-  { id: "onkologia", name: "ONKOLOGIA", colorVar: "--color-spec-onkologia", lightColorVar: "--color-spec-onkologia-light", slug: "onkologia", icon: Zap, articleCount: 127 },
-  { id: "kardiologia", name: "KARDIOLOGIA", colorVar: "--color-spec-kardiologia", lightColorVar: "--color-spec-kardiologia-light", slug: "kardiologia", icon: Heart, articleCount: 98 },
-  { id: "diabetologia", name: "DIABETOLOGIA", colorVar: "--color-spec-diabetologia", lightColorVar: "--color-spec-diabetologia-light", slug: "diabetologia", icon: Syringe, articleCount: 85 },
-  { id: "neurologia", name: "NEUROLOGIA", colorVar: "--color-spec-neurologia", lightColorVar: "--color-spec-neurologia-light", slug: "neurologia", icon: Brain, articleCount: 112 },
-  { id: "pulmonologia", name: "PULMONOLOGIA", colorVar: "--color-spec-pulmonologia", lightColorVar: "--color-spec-pulmonologia-light", slug: "pulmonologia", icon: Wind, articleCount: 64 },
-  { id: "reumatologia", name: "REUMATOLOGIA", colorVar: "--color-spec-reumatologia", lightColorVar: "--color-spec-reumatologia-light", slug: "reumatologia", icon: Bone, articleCount: 45 },
-  { id: "gastroenterologia", name: "GASTROENTEROLOGIA", colorVar: "--color-spec-gastroenterologia", lightColorVar: "--color-spec-gastroenterologia-light", slug: "gastroenterologia", icon: Utensils, articleCount: 78 },
-  { id: "dermatologia", name: "DERMATOLOGIA", colorVar: "--color-spec-dermatologia", lightColorVar: "--color-spec-dermatologia-light", slug: "dermatologia", icon: ScanFace, articleCount: 92 },
-  { id: "psychiatria", name: "PSYCHIATRIA", colorVar: "--color-spec-psychiatria", lightColorVar: "--color-spec-psychiatria-light", slug: "psychiatria", icon: Smile, articleCount: 105 },
-  { id: "endokrynologia", name: "ENDOKRYNOLOGIA", colorVar: "--color-spec-endokrynologia", lightColorVar: "--color-spec-endokrynologia-light", slug: "endokrynologia", icon: ThermometerSun, articleCount: 56 },
-  { id: "infekcjologia", name: "INFEKCJOLOGIA", colorVar: "--color-spec-infekcjologia", lightColorVar: "--color-spec-infekcjologia-light", slug: "infekcjologia", icon: Bug, articleCount: 134 },
-  { id: "hematologia", name: "HEMATOLOGIA", colorVar: "--color-spec-hematologia", lightColorVar: "--color-spec-hematologia-light", slug: "hematologia", icon: Droplet, articleCount: 42 },
-  { id: "nefrologia", name: "NEFROLOGIA", colorVar: "--color-spec-nefrologia", lightColorVar: "--color-spec-nefrologia-light", slug: "nefrologia", icon: Filter, articleCount: 38 },
-  { id: "anestezjologia", name: "ANESTEZJOLOGIA", colorVar: "--color-spec-anestezjologia", lightColorVar: "--color-spec-anestezjologia-light", slug: "anestezjologia", icon: Anesthesia, articleCount: 29 },
-  { id: "alergologia", name: "ALERGOLOGIA", colorVar: "--color-spec-alergologia", lightColorVar: "--color-spec-alergologia-light", slug: "alergologia", icon: Leaf, articleCount: 67 },
-  { id: "urologia", name: "UROLOGIA", colorVar: "--color-spec-urologia", lightColorVar: "--color-spec-urologia-light", slug: "urologia", icon: Settings, articleCount: 51 },
-  { id: "oftalmologia", name: "OFTALMOLOGIA", colorVar: "--color-spec-oftalmologia", lightColorVar: "--color-spec-oftalmologia-light", slug: "oftalmologia", icon: Eye, articleCount: 44 },
-  { id: "ginekologia", name: "GINEKOLOGIA", colorVar: "--color-spec-ginekologia", lightColorVar: "--color-spec-ginekologia-light", slug: "ginekologia", icon: Baby, articleCount: 118 },
-  { id: "ortopedia", name: "ORTOPEDIA", colorVar: "--color-spec-ortopedia", lightColorVar: "--color-spec-ortopedia-light", slug: "ortopedia", icon: Bone, articleCount: 89 },
-  { id: "laryngologia", name: "LARYNGOLOGIA", colorVar: "--color-spec-laryngologia", lightColorVar: "--color-spec-laryngologia-light", slug: "laryngologia", icon: Ear, articleCount: 35 },
+  { id: "onkologia", name: "ONKOLOGIA", colorVar: "--color-spec-onkologia", lightColorVar: "--color-spec-onkologia-light", slug: "onkologia" },
+  { id: "kardiologia", name: "KARDIOLOGIA", colorVar: "--color-spec-kardiologia", lightColorVar: "--color-spec-kardiologia-light", slug: "kardiologia" },
+  { id: "diabetologia", name: "DIABETOLOGIA", colorVar: "--color-spec-diabetologia", lightColorVar: "--color-spec-diabetologia-light", slug: "diabetologia" },
+  { id: "neurologia", name: "NEUROLOGIA", colorVar: "--color-spec-neurologia", lightColorVar: "--color-spec-neurologia-light", slug: "neurologia" },
+  { id: "pulmonologia", name: "PULMONOLOGIA", colorVar: "--color-spec-pulmonologia", lightColorVar: "--color-spec-pulmonologia-light", slug: "pulmonologia" },
+  { id: "reumatologia", name: "REUMATOLOGIA", colorVar: "--color-spec-reumatologia", lightColorVar: "--color-spec-reumatologia-light", slug: "reumatologia" },
+  { id: "gastroenterologia", name: "GASTROENTEROLOGIA", colorVar: "--color-spec-gastroenterologia", lightColorVar: "--color-spec-gastroenterologia-light", slug: "gastroenterologia" },
+  { id: "dermatologia", name: "DERMATOLOGIA", colorVar: "--color-spec-dermatologia", lightColorVar: "--color-spec-dermatologia-light", slug: "dermatologia" },
+  { id: "psychiatria", name: "PSYCHIATRIA", colorVar: "--color-spec-psychiatria", lightColorVar: "--color-spec-psychiatria-light", slug: "psychiatria" },
+  { id: "endokrynologia", name: "ENDOKRYNOLOGIA", colorVar: "--color-spec-endokrynologia", lightColorVar: "--color-spec-endokrynologia-light", slug: "endokrynologia" },
+  { id: "infekcjologia", name: "INFEKCJOLOGIA", colorVar: "--color-spec-infekcjologia", lightColorVar: "--color-spec-infekcjologia-light", slug: "infekcjologia" },
+  { id: "hematologia", name: "HEMATOLOGIA", colorVar: "--color-spec-hematologia", lightColorVar: "--color-spec-hematologia-light", slug: "hematologia" },
+  { id: "nefrologia", name: "NEFROLOGIA", colorVar: "--color-spec-nefrologia", lightColorVar: "--color-spec-nefrologia-light", slug: "nefrologia" },
+  { id: "anestezjologia", name: "ANESTEZJOLOGIA", colorVar: "--color-spec-anestezjologia", lightColorVar: "--color-spec-anestezjologia-light", slug: "anestezjologia" },
+  { id: "alergologia", name: "ALERGOLOGIA", colorVar: "--color-spec-alergologia", lightColorVar: "--color-spec-alergologia-light", slug: "alergologia" },
+  { id: "urologia", name: "UROLOGIA", colorVar: "--color-spec-urologia", lightColorVar: "--color-spec-urologia-light", slug: "urologia" },
+  { id: "oftalmologia", name: "OFTALMOLOGIA", colorVar: "--color-spec-oftalmologia", lightColorVar: "--color-spec-oftalmologia-light", slug: "oftalmologia" },
+  { id: "ginekologia", name: "GINEKOLOGIA", colorVar: "--color-spec-ginekologia", lightColorVar: "--color-spec-ginekologia-light", slug: "ginekologia" },
+  { id: "ortopedia", name: "ORTOPEDIA", colorVar: "--color-spec-ortopedia", lightColorVar: "--color-spec-ortopedia-light", slug: "ortopedia" },
+  { id: "laryngologia", name: "LARYNGOLOGIA", colorVar: "--color-spec-laryngologia", lightColorVar: "--color-spec-laryngologia-light", slug: "laryngologia" },
 ];
 
 export interface Article {
