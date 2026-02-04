@@ -8,87 +8,54 @@
   --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
 
-  --color-brand-primary: #C41E3A;
-  --color-brand-dark: #9B1B30;
-  --color-brand-light: #E8394D;
-  --color-brand-subtle: #FDF2F4;
+  /* Richer, deeper brand palette for 2026 */
+  --color-brand-primary: #B91C1C; /* Slightly deeper red */
+  --color-brand-dark: #7F1D1D;
+  --color-brand-light: #EF4444;
+  --color-brand-subtle: #FEF2F2;
+  
+  /* Modern "Medical Tech" Gradients */
+  --color-brand-gradient-start: #DC2626;
+  --color-brand-gradient-end: #991B1B;
 
   --color-surface-white: #FFFFFF;
-  --color-surface-off-white: #FAFBFC;
-  --color-surface-light: #F4F6F8;
-  --color-surface-muted: #EDF0F3;
+  --color-surface-off-white: #F8FAFC; /* Slate-50 - cleaner, cooler */
+  --color-surface-light: #F1F5F9; /* Slate-100 */
+  --color-surface-muted: #E2E8F0; /* Slate-200 */
   --color-surface-card: #FFFFFF;
+  --color-surface-glass: rgba(255, 255, 255, 0.85);
 
-  --color-text-primary: #1A1D23;
-  --color-text-secondary: #4A5568;
-  --color-text-tertiary: #718096;
-  --color-text-muted: #A0AEC0;
+  --color-text-primary: #0F172A; /* Slate-900 - Sharp, deep contrast */
+  --color-text-secondary: #334155; /* Slate-700 */
+  --color-text-tertiary: #64748B; /* Slate-500 */
+  --color-text-muted: #94A3B8; /* Slate-400 */
   --color-text-inverse: #FFFFFF;
 
-  --color-border-light: #E8ECF1;
-  --color-border-default: #D1D9E6;
-  --color-border-strong: #B8C4D4;
+  --color-border-light: #F1F5F9;
+  --color-border-default: #E2E8F0;
+  --color-border-strong: #CBD5E1;
 
-  /* Specializations */
-  --color-spec-onkologia: #7C3AED;
-  --color-spec-onkologia-light: #EDE9FE;
-  
-  --color-spec-kardiologia: #DC2626;
-  --color-spec-kardiologia-light: #FEE2E2;
-  
-  --color-spec-diabetologia: #EA580C;
-  --color-spec-diabetologia-light: #FFEDD5;
-  
-  --color-spec-neurologia: #1E3A8A;
-  --color-spec-neurologia-light: #DBEAFE;
-  
-  --color-spec-pulmonologia: #0891B2;
-  --color-spec-pulmonologia-light: #CFFAFE;
-  
-  --color-spec-reumatologia: #6D28D9;
-  --color-spec-reumatologia-light: #EDE9FE;
-  
-  --color-spec-gastroenterologia: #059669;
-  --color-spec-gastroenterologia-light: #D1FAE5;
-  
-  --color-spec-dermatologia: #DB2777;
-  --color-spec-dermatologia-light: #FCE7F3;
-  
-  --color-spec-psychiatria: #4F46E5;
-  --color-spec-psychiatria-light: #E0E7FF;
-  
-  --color-spec-endokrynologia: #D97706;
-  --color-spec-endokrynologia-light: #FEF3C7;
-  
-  --color-spec-infekcjologia: #EF4444;
-  --color-spec-infekcjologia-light: #FEE2E2;
-  
-  --color-spec-hematologia: #991B1B;
-  --color-spec-hematologia-light: #FEE2E2;
-  
-  --color-spec-nefrologia: #0D9488;
-  --color-spec-nefrologia-light: #CCFBF1;
-  
-  --color-spec-anestezjologia: #4B5563;
-  --color-spec-anestezjologia-light: #F3F4F6;
-  
-  --color-spec-alergologia: #65A30D;
-  --color-spec-alergologia-light: #ECFCCB;
-  
-  --color-spec-urologia: #2563EB;
-  --color-spec-urologia-light: #DBEAFE;
-  
-  --color-spec-oftalmologia: #06B6D4;
-  --color-spec-oftalmologia-light: #CFFAFE;
-  
-  --color-spec-ginekologia: #EC4899;
-  --color-spec-ginekologia-light: #FCE7F3;
-  
-  --color-spec-ortopedia: #78716C;
-  --color-spec-ortopedia-light: #F5F5F4;
-  
-  --color-spec-laryngologia: #F97316;
-  --color-spec-laryngologia-light: #FFEDD5;
+  /* Refined Specialization Colors - Less Neon, More "Clinical" */
+  --color-spec-onkologia: #7C3AED; --color-spec-onkologia-light: #F5F3FF;
+  --color-spec-kardiologia: #DC2626; --color-spec-kardiologia-light: #FEF2F2;
+  --color-spec-diabetologia: #EA580C; --color-spec-diabetologia-light: #FFF7ED;
+  --color-spec-neurologia: #2563EB; --color-spec-neurologia-light: #EFF6FF;
+  --color-spec-pulmonologia: #0891B2; --color-spec-pulmonologia-light: #ECFEFF;
+  --color-spec-reumatologia: #9333EA; --color-spec-reumatologia-light: #FAF5FF;
+  --color-spec-gastroenterologia: #059669; --color-spec-gastroenterologia-light: #ECFDF5;
+  --color-spec-dermatologia: #DB2777; --color-spec-dermatologia-light: #FDF2F8;
+  --color-spec-psychiatria: #4F46E5; --color-spec-psychiatria-light: #EEF2FF;
+  --color-spec-endokrynologia: #D97706; --color-spec-endokrynologia-light: #FFFBEB;
+  --color-spec-infekcjologia: #E11D48; --color-spec-infekcjologia-light: #FFF1F2;
+  --color-spec-hematologia: #9F1239; --color-spec-hematologia-light: #FFF1F2;
+  --color-spec-nefrologia: #0D9488; --color-spec-nefrologia-light: #F0FDFA;
+  --color-spec-anestezjologia: #475569; --color-spec-anestezjologia-light: #F8FAFC;
+  --color-spec-alergologia: #65A30D; --color-spec-alergologia-light: #F7FEE7;
+  --color-spec-urologia: #3B82F6; --color-spec-urologia-light: #EFF6FF;
+  --color-spec-oftalmologia: #06B6D4; --color-spec-oftalmologia-light: #ECFEFF;
+  --color-spec-ginekologia: #EC4899; --color-spec-ginekologia-light: #FDF2F8;
+  --color-spec-ortopedia: #57534E; --color-spec-ortopedia-light: #FAFAF9;
+  --color-spec-laryngologia: #F97316; --color-spec-laryngologia-light: #FFF7ED;
 
   /* Standard Shadcn/UI mappings */
   --color-background: var(--color-surface-off-white);
@@ -119,7 +86,15 @@
   --color-input: var(--color-border-default);
   --color-ring: var(--color-brand-primary);
   
-  --radius: 0rem; /* Sharp corners for news aesthetic */
+  /* Modern soft radius - not sharp, not rounded */
+  --radius: 0.375rem; /* 6px */
+  
+  /* Elevation Shadows - key for depth */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+  --shadow-card-hover: 0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.01);
+  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
 }
 
 @layer base {
@@ -128,32 +103,44 @@
   }
   body {
     @apply font-sans antialiased bg-background text-foreground;
+    background-image: radial-gradient(circle at top right, rgba(196, 30, 58, 0.03), transparent 40%),
+                      radial-gradient(circle at bottom left, rgba(37, 99, 235, 0.03), transparent 40%);
+    background-attachment: fixed;
   }
   
-  /* Typography Scale */
+  /* Typography Scale - Refined */
   h1 {
-    font-size: clamp(2rem, 1.75rem + 1.25vw, 2.75rem);
+    font-size: clamp(2.25rem, 2rem + 1.5vw, 3rem);
     line-height: 1.1;
     font-weight: 800;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.03em;
+    color: var(--color-text-primary);
   }
   h2 {
-    font-size: clamp(1.5rem, 1.35rem + 0.75vw, 2rem);
+    font-size: clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
     line-height: 1.2;
     font-weight: 700;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
   }
   h3 {
     font-size: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
-    line-height: 1.3;
+    line-height: 1.35;
     font-weight: 600;
-  }
-  h4 {
-    font-size: clamp(1.125rem, 1.05rem + 0.375vw, 1.25rem);
-    line-height: 1.4;
-    font-weight: 600;
+    letter-spacing: -0.01em;
   }
   p {
-    line-height: 1.6;
+    line-height: 1.7; /* increased for elegance */
+    color: var(--color-text-secondary);
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-white/90 backdrop-blur-md border border-white/20 shadow-sm;
+  }
+  
+  .glass-badge {
+    @apply bg-white/90 backdrop-blur-sm shadow-sm;
   }
 }
