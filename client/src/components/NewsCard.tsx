@@ -19,7 +19,7 @@ export function NewsCard({ article, variant = "standard", className }: NewsCardP
         className={cn("group relative grid grid-cols-1 overflow-hidden rounded-2xl bg-white shadow-xl shadow-slate-200/40 transition-all duration-500 hover:shadow-2xl hover:shadow-slate-300/50 h-full border border-white/50", className)}
         data-testid={`card-hero-${article.id}`}
       >
-        <div className="relative aspect-video w-full overflow-hidden">
+        <div className="relative h-full w-full overflow-hidden">
            {article.type === "video" && (
             <div className="absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
               <div className="flex h-20 w-20 items-center justify-center rounded-full bg-white/10 backdrop-blur-md border border-white/40 text-white shadow-2xl transform transition-all duration-500 group-hover:scale-110 group-hover:bg-[--color-brand-primary] group-hover:border-[--color-brand-primary]">
@@ -30,7 +30,7 @@ export function NewsCard({ article, variant = "standard", className }: NewsCardP
           <img 
             src={article.image} 
             alt={article.title}
-            className="h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
+            className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
           />
           
           {/* Advanced Gradient Overlay */}
