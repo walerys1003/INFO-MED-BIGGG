@@ -4,6 +4,8 @@ import { Menu, Search, User, Bell, ChevronDown } from "lucide-react";
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
 
+import { Footer } from "@/components/Footer";
+
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -111,94 +113,4 @@ export function Header() {
   );
 }
 
-export function Footer() {
-  return (
-    <footer className="bg-slate-950 text-white pt-24 pb-12 relative overflow-hidden mt-20">
-       {/* Background Decoration */}
-       <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[--color-brand-primary] opacity-[0.03] rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/2 pointer-events-none"></div>
-       <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-900 opacity-[0.03] rounded-full blur-3xl transform -translate-x-1/3 translate-y-1/3 pointer-events-none"></div>
-       
-       <div className="container mx-auto px-4 relative z-10">
-         <div className="grid grid-cols-1 md:grid-cols-4 gap-16 mb-20">
-            <div className="col-span-1 md:col-span-1">
-               <div className="flex items-center gap-3 mb-8">
-                  <div className="bg-white text-slate-950 px-3 py-1.5 font-black text-xl tracking-tighter uppercase rounded-lg shadow-glow">
-                    TVM
-                  </div>
-                  <div className="text-white font-black text-xl tracking-tighter">
-                    24
-                  </div>
-               </div>
-               <p className="text-slate-400 text-sm leading-relaxed mb-8 max-w-xs font-medium">
-                 Profesjonalna platforma wiedzy medycznej. 
-                 Codzienna dawka rzetelnej nauki dla lekarzy, farmaceutów i menedżerów.
-               </p>
-               <div className="text-xs text-slate-500 font-bold uppercase tracking-wider">
-                 © 2026 TVM24 Group.
-               </div>
-            </div>
-            
-            <div className="col-span-1">
-              <h4 className="font-bold text-white uppercase tracking-wider mb-8 text-xs flex items-center gap-3 opacity-80">
-                <span className="w-8 h-[1px] bg-slate-700"></span>
-                Dla Lekarzy
-              </h4>
-              <ul className="space-y-4 text-sm text-slate-400 font-medium">
-                <li><a href="#" className="hover:text-white transition-colors flex items-center gap-2 group"><span className="w-1 h-1 bg-slate-600 rounded-full group-hover:bg-[--color-brand-primary] transition-colors"></span>Baza Wiedzy</a></li>
-                <li><a href="#" className="hover:text-white transition-colors flex items-center gap-2 group"><span className="w-1 h-1 bg-slate-600 rounded-full group-hover:bg-[--color-brand-primary] transition-colors"></span>Standardy 2026</a></li>
-                <li><a href="#" className="hover:text-white transition-colors flex items-center gap-2 group"><span className="w-1 h-1 bg-slate-600 rounded-full group-hover:bg-[--color-brand-primary] transition-colors"></span>Kalkulatory Medyczne</a></li>
-                <li><a href="#" className="hover:text-white transition-colors flex items-center gap-2 group"><span className="w-1 h-1 bg-slate-600 rounded-full group-hover:bg-[--color-brand-primary] transition-colors"></span>Webinary</a></li>
-              </ul>
-            </div>
-            
-            <div className="col-span-1">
-              <h4 className="font-bold text-white uppercase tracking-wider mb-8 text-xs flex items-center gap-3 opacity-80">
-                <span className="w-8 h-[1px] bg-slate-700"></span>
-                Wydawnictwo
-              </h4>
-              <ul className="space-y-4 text-sm text-slate-400 font-medium">
-                <li><a href="#" className="hover:text-white transition-colors flex items-center gap-2 group"><span className="w-1 h-1 bg-slate-600 rounded-full group-hover:bg-[--color-brand-primary] transition-colors"></span>O nas</a></li>
-                <li><a href="#" className="hover:text-white transition-colors flex items-center gap-2 group"><span className="w-1 h-1 bg-slate-600 rounded-full group-hover:bg-[--color-brand-primary] transition-colors"></span>Redakcja</a></li>
-                <li><a href="#" className="hover:text-white transition-colors flex items-center gap-2 group"><span className="w-1 h-1 bg-slate-600 rounded-full group-hover:bg-[--color-brand-primary] transition-colors"></span>Reklama</a></li>
-                <li><a href="#" className="hover:text-white transition-colors flex items-center gap-2 group"><span className="w-1 h-1 bg-slate-600 rounded-full group-hover:bg-[--color-brand-primary] transition-colors"></span>Kontakt</a></li>
-              </ul>
-            </div>
-            
-            <div className="col-span-1">
-              <h4 className="font-bold text-white uppercase tracking-wider mb-8 text-xs flex items-center gap-3 opacity-80">
-                <span className="w-8 h-[1px] bg-slate-700"></span>
-                Newsletter
-              </h4>
-              <p className="text-xs text-slate-400 mb-6 leading-relaxed font-medium">
-                Dołącz do 20,000 lekarzy. Przegląd prasy medycznej codziennie o 7:00.
-              </p>
-              <div className="flex gap-2 p-1 bg-white/5 rounded-xl border border-white/10 focus-within:border-white/30 transition-colors">
-                <input 
-                  type="email" 
-                  placeholder="Twój e-mail" 
-                  className="bg-transparent px-3 py-2 text-sm text-white placeholder:text-slate-500 w-full focus:outline-none font-medium"
-                />
-                <button className="bg-[--color-brand-primary] text-white px-5 py-2 text-xs font-bold uppercase rounded-lg hover:bg-[--color-brand-light] transition-colors shadow-lg shadow-rose-900/20">
-                  OK
-                </button>
-              </div>
-            </div>
-         </div>
-         
-         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-            <div className="flex gap-6 text-xs text-slate-500 font-medium">
-               <a href="#" className="hover:text-white transition-colors">Polityka Prywatności</a>
-               <a href="#" className="hover:text-white transition-colors">Regulamin</a>
-               <a href="#" className="hover:text-white transition-colors">Zgody RODO</a>
-            </div>
-            <div className="flex gap-4">
-               {/* Social Icons Placeholder */}
-               <div className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 transition-colors flex items-center justify-center cursor-pointer"></div>
-               <div className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 transition-colors flex items-center justify-center cursor-pointer"></div>
-               <div className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 transition-colors flex items-center justify-center cursor-pointer"></div>
-            </div>
-         </div>
-       </div>
-    </footer>
-  );
-}
+// Footer component moved to client/src/components/Footer.tsx
