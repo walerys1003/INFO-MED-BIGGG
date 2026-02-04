@@ -118,91 +118,121 @@ export default function Home() {
            </div>
         </section>
 
-        {/* SPECIALIZATION SECTIONS (3 Columns) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
-          {/* Column 1 */}
-          <div className="flex flex-col gap-12">
-            <section>
-              <SectionHeader title={specializations[0].name} colorVar={specializations[0].colorVar} />
-              <div className="flex flex-col gap-6">
-                <NewsCard article={articles[1]} variant="standard" />
-                <NewsCard article={articles[3]} variant="list" />
+        {/* MASONRY SPECIALIZATION SECTION - "Broken Grid" 2026 Style */}
+        <div className="mb-16">
+           <h2 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-8 text-center flex items-center justify-center gap-4">
+              <span className="w-8 h-px bg-slate-300"></span>
+              Przegląd Specjalizacji
+              <span className="w-8 h-px bg-slate-300"></span>
+           </h2>
+           
+           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-min">
+              {/* Row 1: Featured Large (Oncology) + Stacked List (Neurology) */}
+              <div className="md:col-span-8 flex flex-col">
+                <SectionHeader title={specializations[0].name} colorVar={specializations[0].colorVar} />
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 h-full">
+                   <NewsCard article={articles[1]} variant="standard" className="h-full" />
+                   <div className="flex flex-col gap-4">
+                      <NewsCard article={articles[3]} variant="list" className="bg-white shadow-sm p-4 rounded-2xl border border-slate-100" />
+                      {placeholderNews(specializations[0]).map(a => (
+                         <NewsCard key={a.id} article={a} variant="list" className="bg-white shadow-sm p-4 rounded-2xl border border-slate-100" />
+                      ))}
+                   </div>
+                </div>
               </div>
-            </section>
-            
-            <section>
-              <SectionHeader title={specializations[3].name} colorVar={specializations[3].colorVar} />
-              <div className="flex flex-col gap-6">
-                 {placeholderNews(specializations[3]).map(a => (
-                   <NewsCard key={a.id} article={a} variant={a.id.includes("1") ? "standard" : "list"} />
-                 ))}
+              
+              <div className="md:col-span-4 flex flex-col">
+                 <SectionHeader title={specializations[3].name} colorVar={specializations[3].colorVar} />
+                 <div className="flex flex-col gap-4 bg-slate-50 p-6 rounded-3xl h-full border border-slate-100">
+                    {placeholderNews(specializations[3]).map(a => (
+                      <NewsCard key={a.id} article={a} variant="list" className="bg-white p-3 rounded-xl shadow-sm border-0" />
+                    ))}
+                    <div className="mt-auto pt-4 border-t border-slate-200">
+                      <NewsCard article={{...articles[0], title: "Nowe standardy w neurologii", category: specializations[3]}} variant="compact" />
+                    </div>
+                 </div>
               </div>
-            </section>
-          </div>
+              
+              {/* Row 2: 3-Col Equal (Cardio, Rheuma, Gastro) */}
+              <div className="md:col-span-4 mt-8">
+                 <SectionHeader title={specializations[1].name} colorVar={specializations[1].colorVar} />
+                 <NewsCard article={articles[0]} variant="standard" />
+              </div>
+              <div className="md:col-span-4 mt-8">
+                 <SectionHeader title={specializations[4].name} colorVar={specializations[4].colorVar} />
+                 <div className="flex flex-col gap-3">
+                    {placeholderNews(specializations[4]).map(a => (
+                       <NewsCard key={a.id} article={a} variant="list" />
+                    ))}
+                 </div>
+              </div>
+              <div className="md:col-span-4 mt-8">
+                 <SectionHeader title={specializations[6].name} colorVar={specializations[6].colorVar} />
+                 <NewsCard article={{...articles[2], category: specializations[6]}} variant="standard" />
+              </div>
 
-          {/* Column 2 */}
-          <div className="flex flex-col gap-12">
-             <section>
-              <SectionHeader title={specializations[1].name} colorVar={specializations[1].colorVar} />
-              <div className="flex flex-col gap-6">
-                <NewsCard article={articles[0]} variant="standard" />
-                 <NewsCard article={{...listNews[0], category: specializations[1]}} variant="list" />
+              {/* Row 3: Full Width Split (Diabetology & Pulmonology) */}
+              <div className="md:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-8 mt-12 bg-white rounded-[2.5rem] p-8 shadow-xl shadow-slate-200/40 border border-slate-100">
+                  <div className="md:pr-8 md:border-r border-slate-100">
+                     <SectionHeader title={specializations[2].name} colorVar={specializations[2].colorVar} />
+                     <div className="flex gap-6 items-start">
+                        <div className="w-1/3 shrink-0">
+                           <img src="/images/news-diabetes.jpg" className="w-full aspect-square object-cover rounded-2xl shadow-md rotate-[-2deg]" alt="Diabetes" />
+                        </div>
+                        <div className="flex-1">
+                           <NewsCard article={articles[5]} variant="list" className="border-0 p-0 mb-4" />
+                           <NewsCard article={{...listNews[1], category: specializations[2]}} variant="list" className="border-0 p-0" />
+                        </div>
+                     </div>
+                  </div>
+                  <div className="md:pl-8">
+                     <SectionHeader title={specializations[5].name} colorVar={specializations[5].colorVar} />
+                     <div className="grid grid-cols-2 gap-4">
+                        <NewsCard article={{...articles[2], category: specializations[5]}} variant="compact" />
+                        <NewsCard article={{...articles[7], category: specializations[5]}} variant="compact" />
+                     </div>
+                  </div>
               </div>
-            </section>
-            
-            <section>
-              <SectionHeader title={specializations[4].name} colorVar={specializations[4].colorVar} />
-              <div className="flex flex-col gap-6">
-                 {placeholderNews(specializations[4]).map(a => (
-                   <NewsCard key={a.id} article={a} variant={a.id.includes("1") ? "standard" : "list"} />
-                 ))}
-              </div>
-            </section>
-          </div>
-
-          {/* Column 3 */}
-          <div className="flex flex-col gap-12">
-             <section>
-              <SectionHeader title={specializations[2].name} colorVar={specializations[2].colorVar} />
-              <div className="flex flex-col gap-6">
-                <NewsCard article={articles[5]} variant="standard" />
-                 <NewsCard article={{...listNews[1], category: specializations[2]}} variant="list" />
-              </div>
-            </section>
-            
-            <section>
-              <SectionHeader title={specializations[5].name} colorVar={specializations[5].colorVar} />
-              <div className="flex flex-col gap-6">
-                 {placeholderNews(specializations[5]).map(a => (
-                   <NewsCard key={a.id} article={a} variant={a.id.includes("1") ? "standard" : "list"} />
-                 ))}
-              </div>
-            </section>
-          </div>
+           </div>
         </div>
         
-        {/* Full Width Banner */}
-         <div className="my-16 bg-gradient-to-r from-[--color-brand-primary] to-[--color-brand-dark] py-12 px-6 text-center text-white relative overflow-hidden">
-            <div className="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('https://www.transparenttextures.com/patterns/medical-icons.png')]"></div>
-            <div className="relative z-10 max-w-2xl mx-auto">
-              <h2 className="text-3xl font-black mb-4">DOŁĄCZ DO 20,000 LEKARZY</h2>
-              <p className="text-lg opacity-90 mb-8 font-serif">Otrzymuj spersonalizowany przegląd prasy medycznej z Twojej specjalizacji codziennie rano.</p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                 <input type="email" placeholder="Adres e-mail" className="px-6 py-3 rounded text-[--color-text-primary] w-full sm:w-80" />
-                 <button className="bg-[--color-text-primary] text-white font-bold uppercase px-8 py-3 rounded hover:bg-black transition-colors">Zapisz się</button>
+        {/* Full Width Banner - Modernized */}
+         <div className="my-20 relative overflow-hidden rounded-[3rem] bg-slate-900 text-white p-12 lg:p-16 text-center shadow-2xl shadow-rose-900/20 isolate">
+            <div className="absolute inset-0 bg-gradient-to-br from-rose-600 via-rose-900 to-slate-900 opacity-90 -z-10"></div>
+            <div className="absolute -top-24 -left-24 w-64 h-64 bg-rose-500 rounded-full blur-[100px] opacity-40"></div>
+            <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-600 rounded-full blur-[120px] opacity-30"></div>
+            
+            <div className="relative z-10 max-w-3xl mx-auto flex flex-col items-center">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-black uppercase tracking-[0.2em] mb-6">Społeczność</span>
+              <h2 className="text-4xl md:text-6xl font-black mb-6 tracking-tight leading-[0.9]">
+                DOŁĄCZ DO ELITY<br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-white/50">20,000 LEKARZY</span>
+              </h2>
+              <p className="text-xl text-slate-300 mb-10 font-serif max-w-xl">
+                Otrzymuj spersonalizowany przegląd prasy medycznej z Twojej specjalizacji codziennie rano prosto na maila.
+              </p>
+              
+              <div className="w-full max-w-md bg-white/5 p-1.5 rounded-full border border-white/10 backdrop-blur-sm flex">
+                 <input 
+                   type="email" 
+                   placeholder="Twój adres e-mail" 
+                   className="flex-1 bg-transparent border-0 px-6 text-white placeholder:text-slate-400 focus:ring-0 focus:outline-none" 
+                 />
+                 <button className="px-8 py-3 rounded-full bg-white text-slate-900 font-black uppercase text-xs tracking-widest hover:bg-rose-50 transition-colors">
+                   Dołącz
+                 </button>
               </div>
             </div>
          </div>
 
-        {/* Remaining Sections Grid */}
-         <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-            {specializations.slice(6, 14).map(spec => (
-              <div key={spec.id} className="border-t-4 pt-4" style={{ borderColor: `var(${spec.colorVar})` }}>
-                 <h4 className="font-bold text-sm uppercase mb-3" style={{ color: `var(${spec.colorVar})` }}>{spec.name}</h4>
-                 <div className="flex flex-col gap-3">
-                    <NewsCard article={{...articles[2], title: `Nowoczesna diagnostyka w ${spec.name.toLowerCase()}`, category: spec}} variant="list" className="border-0 p-0" />
-                    <NewsCard article={{...articles[0], title: `Wytyczne 2026: ${spec.name}`, category: spec}} variant="list" className="border-0 p-0" />
+        {/* Remaining Sections Grid - Minimal */}
+         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+            {specializations.slice(6, 12).map(spec => (
+              <div key={spec.id} className="group bg-white p-6 rounded-3xl border border-slate-100 hover:border-slate-200 hover:shadow-lg transition-all text-center flex flex-col items-center justify-center min-h-[180px]">
+                 <div className="w-12 h-12 rounded-2xl mb-4 flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform" style={{ backgroundColor: `var(${spec.colorVar})` }}>
+                    <span className="font-serif text-2xl italic font-bold">{spec.name[0]}</span>
                  </div>
+                 <h4 className="font-black text-xs uppercase tracking-wider text-slate-900 mb-2">{spec.name}</h4>
+                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest group-hover:text-[--color-brand-primary] transition-colors">3 nowe art.</span>
               </div>
             ))}
          </div>
