@@ -34,6 +34,8 @@ export const specializations: Specialization[] = [
   { id: "ginekologia", name: "GINEKOLOGIA", colorVar: "--color-spec-ginekologia", lightColorVar: "--color-spec-ginekologia-light", slug: "ginekologia" },
   { id: "ortopedia", name: "ORTOPEDIA", colorVar: "--color-spec-ortopedia", lightColorVar: "--color-spec-ortopedia-light", slug: "ortopedia" },
   { id: "laryngologia", name: "LARYNGOLOGIA", colorVar: "--color-spec-laryngologia", lightColorVar: "--color-spec-laryngologia-light", slug: "laryngologia" },
+  { id: "chirurgia", name: "CHIRURGIA", colorVar: "--color-spec-chirurgia", lightColorVar: "--color-spec-chirurgia-light", slug: "chirurgia" },
+  { id: "radiologia", name: "RADIOLOGIA", colorVar: "--color-spec-radiologia", lightColorVar: "--color-spec-radiologia-light", slug: "radiologia" },
 ];
 
 export interface Article {
