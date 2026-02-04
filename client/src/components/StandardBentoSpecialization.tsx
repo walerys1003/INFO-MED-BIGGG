@@ -12,8 +12,8 @@ interface BentoProps {
 export function PulmonologyBento({ specialization, articles, heroImage }: BentoProps) {
   const color = `var(${specialization.colorVar})`;
   const mainArticle = articles[0];
-  const sideArticles = articles.slice(1, 3);
-  const bottomArticles = articles.slice(3, 7);
+  const rightArticles = articles.slice(1, 4);
+  const bottomArticles = articles.slice(4, 7);
 
   return (
     <div className="flex flex-col gap-4 group/section">
@@ -27,60 +27,54 @@ export function PulmonologyBento({ specialization, articles, heroImage }: BentoP
         </button>
       </div>
 
-      <div className="flex flex-col gap-4">
-         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 h-auto lg:h-[320px]">
-            {/* Main L-Shape Hero */}
-            <div className="lg:col-span-2 relative rounded-2xl overflow-hidden group shadow-sm hover:shadow-md transition-all border border-slate-100 bg-white">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+         {/* Left Column (2/3): Hero + Bottom Row */}
+         <div className="lg:col-span-2 flex flex-col gap-4">
+            {/* Hero */}
+            <div className="relative rounded-2xl overflow-hidden group shadow-sm hover:shadow-md transition-all border border-slate-100 bg-white h-[240px]">
                <div className="absolute top-4 left-4 z-10">
                   <span className="bg-white/90 backdrop-blur px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-widest text-slate-900 shadow-sm">
                     {specialization.name}
                   </span>
                </div>
-               <div className="flex flex-col h-full">
-                  <div className="h-[60%] overflow-hidden relative">
+               <div className="flex h-full">
+                  <div className="w-1/2 overflow-hidden relative">
                      <img src={heroImage} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                     <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-60"></div>
                   </div>
-                  <div className="p-5 flex-1 flex flex-col justify-center">
-                     <h3 className="text-lg md:text-xl font-bold text-slate-900 leading-tight mb-2 group-hover:text-[--color-brand-primary] transition-colors line-clamp-2">
+                  <div className="w-1/2 p-5 flex flex-col justify-center">
+                     <h3 className="text-lg md:text-xl font-bold text-slate-900 leading-tight mb-2 group-hover:text-[--color-brand-primary] transition-colors line-clamp-3">
                         {mainArticle.title}
                      </h3>
-                     <p className="text-slate-500 text-xs line-clamp-2">{mainArticle.excerpt}</p>
-                     <span className="text-[9px] text-slate-400 font-bold uppercase mt-3">3 godz. temu</span>
+                     <p className="text-slate-500 text-xs line-clamp-3 mb-4">{mainArticle.excerpt}</p>
+                     <span className="text-[9px] text-slate-400 font-bold uppercase">3 godz. temu</span>
                   </div>
                </div>
             </div>
 
-            {/* Side Column */}
-            <div className="flex flex-col gap-4">
-               {sideArticles.map((article, idx) => (
-                  <div key={idx} className="flex-1 bg-white p-4 rounded-2xl border border-slate-100 hover:border-slate-200 transition-all flex flex-col justify-center group/card">
-                     <div className="flex items-start gap-3">
-                        <div className="w-12 h-12 rounded-lg bg-slate-100 shrink-0 overflow-hidden">
-                           <img src={`https://source.unsplash.com/random/100x100?lungs,${idx}`} className="w-full h-full object-cover" />
-                        </div>
-                        <div>
-                           <h4 className="text-xs font-bold text-slate-900 leading-snug line-clamp-2 group-hover/card:text-[--color-brand-primary] transition-colors mb-1">
-                              {article.title}
-                           </h4>
-                           <span className="text-[9px] text-slate-400 font-medium">{idx === 0 ? "2h" : "5h"}</span>
-                        </div>
-                     </div>
+            {/* Bottom Strip of 3 */}
+            <div className="grid grid-cols-3 gap-3">
+               {bottomArticles.map((article, idx) => (
+                  <div key={idx} className="bg-slate-50 p-3 rounded-xl border border-slate-100 hover:bg-white transition-colors group/mini">
+                     <h5 className="text-[10px] font-bold text-slate-700 leading-snug line-clamp-2 mb-1 group-hover/mini:text-slate-900">
+                        {article.title}
+                     </h5>
+                     <span className="text-[8px] text-slate-400 uppercase tracking-wider block">
+                        {idx === 0 ? "1d" : idx === 1 ? "2d" : "3d"}
+                     </span>
                   </div>
                ))}
             </div>
          </div>
 
-         {/* Bottom Strip */}
-         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-            {bottomArticles.map((article, idx) => (
-               <div key={idx} className="bg-slate-50 p-3 rounded-xl border border-slate-100 hover:bg-white transition-colors group/mini">
-                  <h5 className="text-[10px] font-bold text-slate-700 leading-snug line-clamp-2 mb-1 group-hover/mini:text-slate-900">
+         {/* Right Column (1/3): Stack of 3 */}
+         <div className="flex flex-col gap-3 h-full">
+            {rightArticles.map((article, idx) => (
+               <div key={idx} className="flex-1 bg-white p-4 rounded-2xl border border-slate-100 hover:border-slate-200 transition-all flex flex-col justify-center group/card">
+                  <h4 className="text-xs font-bold text-slate-900 leading-snug line-clamp-2 group-hover/card:text-[--color-brand-primary] transition-colors mb-1">
                      {article.title}
-                  </h5>
-                  <span className="text-[8px] text-slate-400 uppercase tracking-wider block">
-                     {idx === 0 ? "1d" : idx === 1 ? "2d" : idx === 2 ? "3d" : "1 tydzień"}
-                  </span>
+                  </h4>
+                  <p className="text-[10px] text-slate-500 line-clamp-1 mb-2">{article.excerpt}</p>
+                  <span className="text-[9px] text-slate-400 font-medium">{idx === 0 ? "2h" : idx === 1 ? "4h" : "6h"}</span>
                </div>
             ))}
          </div>

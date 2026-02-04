@@ -242,7 +242,8 @@ export function NeurologyBento({ specialization, articles, heroImage }: BentoPro
 // --- CARDIOLOGY: "FEATURED + GRID" ---
 export function CardiologyBento({ specialization, articles, heroImage }: BentoProps) {
   const color = `var(${specialization.colorVar})`;
-  const gridArticles = articles.slice(0, 5);
+  const gridArticles = articles.slice(0, 3);
+  const stackArticles = articles.slice(3, 5);
 
   return (
     <div className="flex flex-col gap-6">
@@ -276,11 +277,12 @@ export function CardiologyBento({ specialization, articles, heroImage }: BentoPr
          </div>
       </div>
 
-      {/* Grid of Articles */}
-      <div className="grid grid-cols-2 lg:grid-cols-5 gap-4">
+      {/* Grid of Articles (4 Columns: 3 Normal + 1 Stacked) */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+         {/* First 3 Cards */}
          {gridArticles.map((article, idx) => (
-            <div key={idx} className={`bg-white p-4 rounded-2xl border border-slate-100 hover:border-red-100 hover:shadow-md transition-all group/card ${idx === 3 ? 'row-span-2' : ''}`}>
-               <div className={`rounded-lg bg-slate-100 overflow-hidden mb-3 ${idx === 3 ? 'aspect-[4/5]' : 'aspect-video'}`}>
+            <div key={idx} className="bg-white p-4 rounded-2xl border border-slate-100 hover:border-red-100 hover:shadow-md transition-all group/card">
+               <div className="rounded-lg bg-slate-100 overflow-hidden mb-3 aspect-video">
                   <img src={`https://source.unsplash.com/random/200x200?heart,${idx}`} className="w-full h-full object-cover" />
                </div>
                <h4 className="text-xs md:text-sm font-bold text-slate-900 leading-snug line-clamp-3 group-hover/card:text-red-700 transition-colors">
@@ -291,6 +293,22 @@ export function CardiologyBento({ specialization, articles, heroImage }: BentoPr
                </span>
             </div>
          ))}
+
+         {/* Stacked Column (2 Items) */}
+         <div className="flex flex-col gap-4">
+            {stackArticles.map((article, idx) => (
+               <div key={idx} className="flex-1 bg-white p-3 rounded-2xl border border-slate-100 hover:border-red-100 hover:shadow-sm transition-all flex items-center gap-3 group/stack">
+                  <div className="w-12 h-12 rounded-lg bg-slate-100 shrink-0 overflow-hidden">
+                     <img src={`https://source.unsplash.com/random/100x100?ekg,${idx}`} className="w-full h-full object-cover" />
+                  </div>
+                  <div>
+                     <h4 className="text-[10px] font-bold text-slate-900 leading-tight line-clamp-2 group-hover/stack:text-red-700 transition-colors">
+                        {article.title}
+                     </h4>
+                  </div>
+               </div>
+            ))}
+         </div>
       </div>
 
       {/* Bottom Modules */}
