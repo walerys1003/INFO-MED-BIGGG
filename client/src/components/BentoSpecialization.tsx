@@ -254,206 +254,230 @@ export function NeurologyBento({ specialization, articles, heroImage }: BentoPro
   );
 }
 
-// --- CARDIOLOGY: "FEATURED + GRID" ---
+// --- CARDIOLOGY: "CLINICAL MOSAIC" ---
 export function CardiologyBento({ specialization, articles, heroImage }: BentoProps) {
   const color = `var(${specialization.colorVar})`;
-  const gridArticles = articles.slice(0, 3);
-  const stackArticles = articles.slice(3, 5);
+  const mainArticle = articles[0];
+  const sideArticles = articles.slice(1, 4); // 3 articles for side stack
+  const bottomArticles = articles.slice(4, 7); // 3 articles for bottom
 
   return (
-    <div className="flex flex-col gap-6">
-       <div className="flex items-center justify-between border-b border-slate-200 pb-4">
-        <h2 className="text-2xl font-black uppercase tracking-tight text-slate-900 flex items-center gap-3">
+    <div className="flex flex-col gap-5 h-full">
+       <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h2 className="text-xl font-black uppercase tracking-tight text-slate-900 flex items-center gap-3">
            <span className="w-3 h-3 rounded-full" style={{ backgroundColor: color }}></span>
            Info Med {specialization.name}
         </h2>
-        <button className="text-xs font-bold uppercase tracking-widest text-slate-500 hover:text-slate-900 flex items-center gap-2 group">
-          Wszystkie <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
+        <button className="text-[10px] font-bold uppercase tracking-widest text-slate-500 hover:text-slate-900 flex items-center gap-2 group transition-colors hover:text-[--color-brand-primary]">
+          Zobacz wszystkie <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
         </button>
       </div>
 
-      {/* Featured Video - Full Width */}
-      <div className="relative w-full aspect-[21/9] md:aspect-[24/9] rounded-3xl overflow-hidden group cursor-pointer shadow-lg">
-         <img src={heroImage} className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" />
-         <div className="absolute inset-0 bg-black/60 group-hover:bg-black/50 transition-colors"></div>
-         <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-16 h-16 md:w-20 md:h-20 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center border border-white/50 text-white shadow-2xl group-hover:scale-110 transition-transform duration-300">
-               <Play className="w-6 h-6 md:w-8 md:h-8 fill-current ml-1" />
-            </div>
-         </div>
-         <div className="absolute bottom-6 left-6 md:left-10 right-6">
-            <span className="bg-red-600 text-white text-[9px] font-black uppercase tracking-widest px-2 py-1 rounded mb-2 inline-block">
-               Wideo
-            </span>
-            <h3 className="text-xl md:text-3xl font-bold text-white leading-tight">
-               Konferencja Biomechanika Przyszłości - Nowe Metody Ablacji | Łódź 2026
-            </h3>
-            <span className="text-xs text-white/70 font-mono mt-2 block">Czas trwania: 45 min</span>
-         </div>
-      </div>
-
-      {/* Grid of Articles (4 Columns: 3 Normal + 1 Stacked) */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-         {/* First 3 Cards */}
-         {gridArticles.map((article, idx) => (
-            <div key={idx} className="bg-white p-4 rounded-2xl border border-slate-100 hover:border-red-100 hover:shadow-md transition-all group/card">
-               <div className="rounded-lg bg-slate-100 overflow-hidden mb-3 aspect-video">
-                  <img src={`https://source.unsplash.com/random/200x200?heart,${idx}`} className="w-full h-full object-cover" />
+      <div className="flex-1 flex flex-col gap-5">
+         
+         {/* Top Section: Hero Split */}
+         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            
+            {/* Left: Main Hero Card */}
+            <div className="relative rounded-2xl overflow-hidden group shadow-md min-h-[300px] md:min-h-[380px]">
+               <img src={heroImage} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+               <div className="absolute inset-0 bg-gradient-to-t from-red-900/90 via-red-900/20 to-transparent mix-blend-multiply"></div>
+               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+               
+               <div className="absolute top-4 left-4">
+                   <div className="flex items-center gap-2">
+                       <span className="bg-red-600 text-white text-[9px] font-black uppercase tracking-widest px-2 py-1 rounded shadow-sm flex items-center gap-1.5">
+                         <Activity className="w-3 h-3" /> Raport
+                       </span>
+                       <span className="bg-black/30 backdrop-blur text-white text-[9px] font-bold uppercase tracking-widest px-2 py-1 rounded border border-white/20">
+                         3 min czytania
+                       </span>
+                   </div>
                </div>
-               <h4 className="text-xs md:text-sm font-bold text-slate-900 leading-snug line-clamp-3 group-hover/card:text-red-700 transition-colors">
-                  {article.title}
-               </h4>
-               <span className="text-[9px] text-slate-400 uppercase tracking-wider mt-2 block">
-                  {idx === 0 ? "2h" : idx === 1 ? "5h" : "1d"}
-               </span>
-            </div>
-         ))}
 
-         {/* Stacked Column (2 Items) */}
-         <div className="flex flex-col gap-4">
-            {stackArticles.map((article, idx) => (
-               <div key={idx} className="flex-1 bg-white p-3 rounded-2xl border border-slate-100 hover:border-red-100 hover:shadow-sm transition-all flex items-center gap-3 group/stack">
-                  <div className="w-12 h-12 rounded-lg bg-slate-100 shrink-0 overflow-hidden">
-                     <img src={`https://source.unsplash.com/random/100x100?ekg,${idx}`} className="w-full h-full object-cover" />
+               <div className="absolute bottom-0 left-0 p-5 w-full">
+                  <h3 className="text-xl font-black text-white leading-tight mb-2 drop-shadow-md">
+                    {mainArticle.title}
+                  </h3>
+                  <p className="text-red-100 text-xs font-medium line-clamp-2 mb-4 opacity-90">
+                    {mainArticle.excerpt}
+                  </p>
+                  
+                  {/* Author / Interactive Element */}
+                  <div className="flex items-center justify-between border-t border-white/10 pt-3">
+                      <div className="flex items-center gap-2">
+                          <div className="w-6 h-6 rounded-full bg-white/20 backdrop-blur flex items-center justify-center">
+                              <HeartPulse className="w-3 h-3 text-white" />
+                          </div>
+                          <span className="text-[9px] font-bold text-white uppercase tracking-wider">Kardio-Panel</span>
+                      </div>
+                      <button className="bg-white text-red-900 rounded-full w-8 h-8 flex items-center justify-center hover:scale-110 transition-transform">
+                          <ArrowRight className="w-4 h-4" />
+                      </button>
                   </div>
-                  <div>
-                     <h4 className="text-[10px] font-bold text-slate-900 leading-tight line-clamp-2 group-hover/stack:text-red-700 transition-colors">
-                        {article.title}
+               </div>
+            </div>
+
+            {/* Right: Dense Side Stack */}
+            <div className="flex flex-col gap-3">
+               
+               {/* Video Module (Compact) */}
+               <div className="bg-slate-900 rounded-xl p-3 flex items-center gap-4 relative overflow-hidden group/video cursor-pointer h-20">
+                   <div className="absolute inset-0 opacity-20">
+                       <img src="https://source.unsplash.com/random/200x100?surgery" className="w-full h-full object-cover grayscale" />
+                   </div>
+                   <div className="w-10 h-10 rounded-full bg-red-600 flex items-center justify-center shrink-0 relative z-10 group-hover/video:scale-110 transition-transform">
+                       <Play className="w-4 h-4 text-white fill-current ml-0.5" />
+                   </div>
+                   <div className="relative z-10">
+                       <span className="text-[8px] font-black uppercase tracking-widest text-red-400 block mb-0.5">Wideo Chirurgia</span>
+                       <h4 className="text-[10px] font-bold text-white leading-tight line-clamp-2">Nowa metoda ablacji hybrydowej (4 min)</h4>
+                   </div>
+               </div>
+
+               {/* List of 3 Articles */}
+               <div className="flex-1 bg-white rounded-xl border border-slate-100 overflow-hidden flex flex-col">
+                   {sideArticles.map((article, idx) => (
+                       <div key={idx} className="flex-1 p-3 border-b border-slate-50 last:border-0 hover:bg-slate-50 transition-colors cursor-pointer group/item flex items-start gap-3">
+                           <div className="w-16 h-12 rounded bg-slate-100 shrink-0 overflow-hidden">
+                               <img src={`https://source.unsplash.com/random/100x100?heart,${idx}`} className="w-full h-full object-cover group-hover/item:scale-110 transition-transform" />
+                           </div>
+                           <div className="min-w-0">
+                               <h5 className="text-[10px] font-bold text-slate-800 leading-snug line-clamp-2 group-hover/item:text-red-700 transition-colors mb-1">
+                                   {article.title}
+                               </h5>
+                               <span className="text-[8px] text-slate-400 font-medium flex items-center gap-1">
+                                   <Clock className="w-2.5 h-2.5" /> {idx === 0 ? "2h" : idx === 1 ? "4h" : "1d"}
+                               </span>
+                           </div>
+                       </div>
+                   ))}
+               </div>
+
+            </div>
+         </div>
+
+         {/* Bottom Section: 3-Col Grid */}
+         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+             {bottomArticles.map((article, idx) => (
+                 <div key={idx} className="bg-white p-3 rounded-xl border border-slate-100 hover:shadow-md hover:border-red-100 transition-all group/mini">
+                     <div className="flex items-center gap-2 mb-2">
+                         <span className={`w-1.5 h-1.5 rounded-full ${idx === 0 ? 'bg-red-500' : 'bg-slate-300'}`}></span>
+                         <span className="text-[8px] font-bold text-slate-400 uppercase tracking-widest">
+                             {idx === 0 ? "Wytyczne" : idx === 1 ? "Farmakologia" : "Konferencja"}
+                         </span>
+                     </div>
+                     <h4 className="text-[10px] font-bold text-slate-900 leading-snug line-clamp-2 group-hover/mini:text-red-700 transition-colors">
+                         {article.title}
                      </h4>
-                  </div>
-               </div>
-            ))}
-         </div>
-      </div>
-
-      {/* Bottom Modules */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-         <div className="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex items-center gap-6">
-            <div className="shrink-0">
-               <div className="w-16 h-16 rounded-full border-4 border-slate-200 border-t-red-500 border-r-red-500 flex items-center justify-center text-xs font-black text-slate-900">
-                  78%
-               </div>
-            </div>
-            <div>
-               <h4 className="font-bold text-slate-900 uppercase text-xs tracking-wider mb-1">Statystyka Tygodnia</h4>
-               <p className="text-sm text-slate-600 font-medium">Skuteczność ablacji FA w nowym protokole</p>
-            </div>
+                 </div>
+             ))}
          </div>
 
-         <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm flex flex-col justify-center">
-            <h4 className="font-bold text-slate-900 uppercase text-xs tracking-wider mb-3 flex items-center gap-2">
-               <ClipboardList className="w-4 h-4 text-red-500" /> Wytyczne ESC 2026 Update
-            </h4>
-            <ul className="text-xs text-slate-600 space-y-1.5 font-medium mb-4">
-               <li>• Niewydolność serca (HFpEF)</li>
-               <li>• Nadciśnienie tętnicze oporne</li>
-               <li>• Migotanie przedsionków</li>
-            </ul>
-            <button className="text-[10px] font-black uppercase tracking-widest text-red-600 hover:text-red-700 text-left">
-               Pobierz PDF →
-            </button>
-         </div>
       </div>
     </div>
   );
 }
 
-// --- DIABETOLOGY: "MAGAZINE SPREAD" ---
+// --- DIABETOLOGY: "DATA DENSE GRID" ---
 export function DiabetologyBento({ specialization, articles, heroImage }: BentoProps) {
   const color = `var(${specialization.colorVar})`;
-  const coverStory = articles[0];
-  const dominantText = articles[1];
-  const miniGrid = articles.slice(2, 7);
+  const mainFeature = articles[0];
+  const listItems = articles.slice(1, 5); // 4 items for dense list
+  const statItem = articles[5];
 
   return (
-    <div className="flex flex-col gap-6">
-       <div className="flex items-center justify-between border-b border-slate-200 pb-4">
-        <h2 className="text-2xl font-black uppercase tracking-tight text-slate-900 flex items-center gap-3">
+    <div className="flex flex-col gap-5 h-full">
+       <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+        <h2 className="text-xl font-black uppercase tracking-tight text-slate-900 flex items-center gap-3">
            <span className="w-3 h-3 rounded-full" style={{ backgroundColor: color }}></span>
            Info Med {specialization.name}
         </h2>
-        <button className="text-xs font-bold uppercase tracking-widest text-slate-500 hover:text-slate-900 flex items-center gap-2 group">
-          Wszystkie <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
+        <button className="text-[10px] font-bold uppercase tracking-widest text-slate-500 hover:text-slate-900 flex items-center gap-2 group transition-colors hover:text-[--color-brand-primary]">
+          Zobacz wszystkie <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
         </button>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-         {/* Cover Story */}
-         <div className="flex flex-col gap-4 group cursor-pointer">
-            <div className="aspect-square w-full rounded-3xl overflow-hidden relative shadow-lg">
-               <img src={heroImage} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-               <div className="absolute top-6 left-6">
-                  <span className="bg-orange-500 text-white px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-widest shadow-sm">
-                    Diabetologia
-                  </span>
-               </div>
-            </div>
-            <div>
-               <h3 className="text-2xl md:text-3xl font-black text-slate-900 leading-tight mb-3 group-hover:text-orange-600 transition-colors">
-                 {coverStory.title}
-               </h3>
-               <p className="text-slate-500 text-base leading-relaxed line-clamp-3 mb-4">
-                 {coverStory.excerpt}
-               </p>
-               <div className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-slate-900">
-                  Czytaj Więcej <ArrowRight className="w-3 h-3" />
-               </div>
-            </div>
+      <div className="flex-1 flex flex-col gap-4">
+         
+         {/* Top Row: Hero (2/3) + Stat Card (1/3) */}
+         <div className="flex flex-col md:flex-row gap-4">
+             {/* Main Hero - Horizontal */}
+             <div className="md:w-2/3 bg-orange-50 rounded-2xl p-4 flex flex-col justify-between border border-orange-100 group cursor-pointer hover:bg-orange-100/50 transition-colors relative overflow-hidden">
+                 <div className="absolute top-0 right-0 w-32 h-32 bg-orange-200/20 rounded-full blur-2xl -mr-10 -mt-10"></div>
+                 
+                 <div className="flex items-start justify-between mb-3 relative z-10">
+                     <span className="inline-block px-2 py-1 bg-white/80 backdrop-blur text-orange-600 text-[9px] font-black uppercase tracking-widest rounded-md shadow-sm">
+                        Technologie
+                     </span>
+                     <ArrowRight className="w-4 h-4 text-orange-400 group-hover:text-orange-600 transition-colors" />
+                 </div>
+                 
+                 <div className="flex gap-4 items-center relative z-10">
+                     <div className="w-20 h-20 rounded-xl bg-white shadow-sm shrink-0 overflow-hidden p-1">
+                        <img src={heroImage} className="w-full h-full object-cover rounded-lg" />
+                     </div>
+                     <div>
+                        <h3 className="text-sm font-black text-slate-900 leading-snug mb-1 group-hover:text-orange-700 transition-colors">
+                          {mainFeature.title}
+                        </h3>
+                        <p className="text-[10px] text-slate-600 leading-relaxed line-clamp-2">
+                          {mainFeature.excerpt}
+                        </p>
+                     </div>
+                 </div>
+             </div>
+
+             {/* Stat/Data Module */}
+             <div className="md:w-1/3 bg-slate-900 rounded-2xl p-4 flex flex-col justify-between text-white relative overflow-hidden group/stat">
+                 <div className="absolute inset-0 bg-gradient-to-br from-orange-500/20 to-transparent"></div>
+                 <div>
+                    <div className="flex items-center gap-1.5 text-orange-400 mb-1">
+                       <TrendingUp className="w-3 h-3" />
+                       <span className="text-[8px] font-black uppercase tracking-widest">Refundacja</span>
+                    </div>
+                    <div className="text-2xl font-black mb-0.5">75%</div>
+                    <p className="text-[9px] text-slate-400 leading-tight">Zniżki na pompy insulinowe nowej generacji od 1 marca.</p>
+                 </div>
+                 <div className="h-1 w-full bg-slate-800 rounded-full mt-2 overflow-hidden">
+                    <div className="h-full bg-orange-500 w-3/4"></div>
+                 </div>
+             </div>
          </div>
 
-         {/* Text Dominant Column */}
-         <div className="flex flex-col h-full">
-            <div className="bg-orange-50/50 p-8 rounded-3xl border border-orange-100 h-full flex flex-col justify-between group cursor-pointer hover:bg-orange-50 transition-colors">
-               <div>
-                  <span className="text-[10px] font-black uppercase tracking-widest text-orange-600 mb-4 block">
-                    Raport Kliniczny
-                  </span>
-                  <h3 className="text-xl md:text-2xl font-bold text-slate-900 leading-tight mb-4">
-                    {dominantText.title}
-                  </h3>
-                  <p className="text-slate-600 text-sm leading-relaxed mb-6">
-                    Szczegółowa analiza skuteczności nowych agonistów GLP-1 w prewencji powikłań sercowo-naczyniowych u pacjentów z wieloletnią cukrzycą typu 2. Wyniki 5-letniej obserwacji.
-                  </p>
-               </div>
-               
-               <div className="mt-auto">
-                  <div className="rounded-xl overflow-hidden aspect-video w-full mb-4 bg-white shadow-sm border border-orange-100">
-                     <img src="/images/news-diabetes.jpg" className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all" />
-                  </div>
-                  <span className="text-xs text-slate-400 font-bold uppercase">2 godziny temu</span>
-               </div>
-            </div>
+         {/* Middle Section: Dense Grid of 4 */}
+         <div className="grid grid-cols-2 gap-3">
+             {listItems.map((article, idx) => (
+                 <div key={idx} className="bg-white p-3 rounded-xl border border-slate-100 hover:shadow-sm hover:border-orange-100 transition-all group/grid h-24 flex flex-col justify-between">
+                     <div className="flex justify-between items-start">
+                         <span className="text-[8px] font-bold text-slate-400 uppercase tracking-wider block">
+                            {idx % 2 === 0 ? "Badania" : "Dieta"}
+                         </span>
+                         {idx === 0 && <span className="w-1.5 h-1.5 rounded-full bg-orange-500"></span>}
+                     </div>
+                     <h4 className="text-[10px] font-bold text-slate-900 leading-snug line-clamp-2 group-hover/grid:text-orange-600 transition-colors">
+                        {article.title}
+                     </h4>
+                 </div>
+             ))}
          </div>
-      </div>
 
-      {/* Mini Strip */}
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-3 border-t border-b border-slate-100 py-6">
-         {miniGrid.map((article, idx) => (
-            <div key={idx} className="group/mini cursor-pointer p-2 rounded-lg hover:bg-slate-50 transition-colors">
-               <h5 className="text-xs font-bold text-slate-700 leading-snug line-clamp-2 mb-2 group-hover/mini:text-orange-600 transition-colors">
-                 {article.title}
-               </h5>
-               <span className="text-[9px] text-slate-400 uppercase tracking-widest">
-                 {idx === 0 ? "3h" : idx === 1 ? "6h" : idx === 2 ? "1d" : idx === 3 ? "2d" : "4d"}
-               </span>
-            </div>
-         ))}
-      </div>
-
-      {/* Refund List Module */}
-      <div className="bg-slate-900 text-white rounded-2xl p-6 md:px-10 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl shadow-slate-200">
-         <div className="flex items-center gap-4">
-            <div className="p-3 bg-white/10 rounded-full text-orange-400">
-               <FileText className="w-6 h-6" />
-            </div>
-            <div>
-               <h4 className="font-bold uppercase tracking-wider text-sm mb-1">Nowe leki w refundacji (Luty 2026)</h4>
-               <p className="text-xs text-slate-400 font-mono">Tirzepatyd 5mg │ Semaglutyd 14mg │ Empagliflozyna 25mg</p>
-            </div>
+         {/* Bottom Footer Strip */}
+         <div className="bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-4">
+             <div className="flex items-center gap-3 overflow-hidden">
+                 <div className="w-8 h-8 rounded-lg bg-orange-50 text-orange-600 flex items-center justify-center shrink-0">
+                    <ClipboardList className="w-4 h-4" />
+                 </div>
+                 <div className="min-w-0">
+                    <h4 className="text-[10px] font-bold text-slate-900 truncate">Nowe wytyczne PTD 2026</h4>
+                    <p className="text-[8px] text-slate-500 truncate">Aktualizacja standardów leczenia stopy cukrzycowej</p>
+                 </div>
+             </div>
+             <button className="text-[9px] font-black uppercase tracking-widest text-slate-400 hover:text-orange-600 transition-colors whitespace-nowrap">
+                Pobierz PDF
+             </button>
          </div>
-         <button className="bg-orange-500 text-white px-5 py-2 rounded-lg text-xs font-bold uppercase tracking-widest hover:bg-orange-600 transition-colors shadow-lg shadow-orange-900/20 whitespace-nowrap">
-            Sprawdź Listę
-         </button>
+
       </div>
     </div>
   );
