@@ -184,7 +184,7 @@ export default function Home() {
         <div className="h-px w-full bg-gradient-to-r from-transparent via-slate-200 to-transparent mb-16"></div>
 
         {/* LEVEL 3: COMPACT MODULES (4 per row - TVM24 STYLE) */}
-        <section className="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-100 mb-24">
+        <section className="mb-24">
            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
              
              {/* Row 1 */}
