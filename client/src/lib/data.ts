@@ -9,16 +9,21 @@ export interface Specialization {
 }
 
 export const specializations: Specialization[] = [
+  // Premium - Level 1
   { id: "onkologia", name: "ONKOLOGIA", colorVar: "--color-spec-onkologia", lightColorVar: "--color-spec-onkologia-light", slug: "onkologia" },
   { id: "kardiologia", name: "KARDIOLOGIA", colorVar: "--color-spec-kardiologia", lightColorVar: "--color-spec-kardiologia-light", slug: "kardiologia" },
-  { id: "diabetologia", name: "DIABETOLOGIA", colorVar: "--color-spec-diabetologia", lightColorVar: "--color-spec-diabetologia-light", slug: "diabetologia" },
   { id: "neurologia", name: "NEUROLOGIA", colorVar: "--color-spec-neurologia", lightColorVar: "--color-spec-neurologia-light", slug: "neurologia" },
+  { id: "diabetologia", name: "DIABETOLOGIA", colorVar: "--color-spec-diabetologia", lightColorVar: "--color-spec-diabetologia-light", slug: "diabetologia" },
+  
+  // Standard - Level 2
   { id: "pulmonologia", name: "PULMONOLOGIA", colorVar: "--color-spec-pulmonologia", lightColorVar: "--color-spec-pulmonologia-light", slug: "pulmonologia" },
   { id: "reumatologia", name: "REUMATOLOGIA", colorVar: "--color-spec-reumatologia", lightColorVar: "--color-spec-reumatologia-light", slug: "reumatologia" },
   { id: "gastroenterologia", name: "GASTROENTEROLOGIA", colorVar: "--color-spec-gastroenterologia", lightColorVar: "--color-spec-gastroenterologia-light", slug: "gastroenterologia" },
   { id: "dermatologia", name: "DERMATOLOGIA", colorVar: "--color-spec-dermatologia", lightColorVar: "--color-spec-dermatologia-light", slug: "dermatologia" },
   { id: "psychiatria", name: "PSYCHIATRIA", colorVar: "--color-spec-psychiatria", lightColorVar: "--color-spec-psychiatria-light", slug: "psychiatria" },
   { id: "endokrynologia", name: "ENDOKRYNOLOGIA", colorVar: "--color-spec-endokrynologia", lightColorVar: "--color-spec-endokrynologia-light", slug: "endokrynologia" },
+  
+  // Compact - Level 3
   { id: "infekcjologia", name: "INFEKCJOLOGIA", colorVar: "--color-spec-infekcjologia", lightColorVar: "--color-spec-infekcjologia-light", slug: "infekcjologia" },
   { id: "hematologia", name: "HEMATOLOGIA", colorVar: "--color-spec-hematologia", lightColorVar: "--color-spec-hematologia-light", slug: "hematologia" },
   { id: "nefrologia", name: "NEFROLOGIA", colorVar: "--color-spec-nefrologia", lightColorVar: "--color-spec-nefrologia-light", slug: "nefrologia" },
@@ -103,7 +108,7 @@ export const articles: Article[] = [
     id: "6",
     title: "Nowe wytyczne w leczeniu cukrzycy typu 2 u młodzieży",
     excerpt: "Zaktualizowane standardy Polskiego Towarzystwa Diabetologicznego kładą nacisk na wczesną interwencję farmakologiczną.",
-    category: specializations[2], // Diabetologia
+    category: specializations[3], // Diabetologia
     date: "10 min temu",
     type: "article",
     image: "/images/news-diabetes.jpg"

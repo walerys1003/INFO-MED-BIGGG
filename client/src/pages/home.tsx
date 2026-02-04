@@ -3,6 +3,7 @@ import { Footer } from "@/components/Footer";
 import { NewsCard } from "@/components/NewsCard";
 import { SectionHeader } from "@/components/SectionHeader";
 import { articles, specializations } from "@/lib/data";
+import { SpecializationModule } from "@/components/SpecializationModule";
 
 export default function Home() {
   // Helpers to get data
@@ -120,85 +121,52 @@ export default function Home() {
            </div>
         </section>
 
-        {/* MASONRY SPECIALIZATION SECTION - "Broken Grid" 2026 Style */}
-        <div className="mb-16">
-           <h2 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-8 text-center flex items-center justify-center gap-4">
-              <span className="w-8 h-px bg-slate-300"></span>
-              Przegląd Specjalizacji
-              <span className="w-8 h-px bg-slate-300"></span>
-           </h2>
+        {/* --- RESTRUCTURED SPECIALIZATION GRID (Requested Layout) --- */}
+        <div className="space-y-16 mb-20">
            
-           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 auto-rows-min">
-              {/* Row 1: Featured Large (Oncology) + Stacked List (Neurology) */}
-              <div className="md:col-span-8 flex flex-col">
-                <SectionHeader title={specializations[0].name} colorVar={specializations[0].colorVar} />
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 h-full">
-                   <NewsCard article={articles[1]} variant="standard" className="h-full" />
-                   <div className="flex flex-col gap-4">
-                      <NewsCard article={articles[3]} variant="list" className="bg-white shadow-sm p-4 rounded-2xl border border-slate-100" />
-                      {placeholderNews(specializations[0]).map(a => (
-                         <NewsCard key={a.id} article={a} variant="list" className="bg-white shadow-sm p-4 rounded-2xl border border-slate-100" />
-                      ))}
-                   </div>
-                </div>
-              </div>
-              
-              <div className="md:col-span-4 flex flex-col">
-                 <SectionHeader title={specializations[3].name} colorVar={specializations[3].colorVar} />
-                 <div className="flex flex-col gap-4 bg-slate-50 p-6 rounded-3xl h-full border border-slate-100">
-                    {placeholderNews(specializations[3]).map(a => (
-                      <NewsCard key={a.id} article={a} variant="list" className="bg-white p-3 rounded-xl shadow-sm border-0" />
-                    ))}
-                    <div className="mt-auto pt-4 border-t border-slate-200">
-                      <NewsCard article={{...articles[0], title: "Nowe standardy w neurologii", category: specializations[3]}} variant="compact" />
-                    </div>
-                 </div>
-              </div>
-              
-              {/* Row 2: 3-Col Equal (Cardio, Rheuma, Gastro) */}
-              <div className="md:col-span-4 mt-8">
-                 <SectionHeader title={specializations[1].name} colorVar={specializations[1].colorVar} />
-                 <NewsCard article={articles[0]} variant="standard" />
-              </div>
-              <div className="md:col-span-4 mt-8">
-                 <SectionHeader title={specializations[4].name} colorVar={specializations[4].colorVar} />
-                 <div className="flex flex-col gap-3">
-                    {placeholderNews(specializations[4]).map(a => (
-                       <NewsCard key={a.id} article={a} variant="list" />
-                    ))}
-                 </div>
-              </div>
-              <div className="md:col-span-4 mt-8">
-                 <SectionHeader title={specializations[6].name} colorVar={specializations[6].colorVar} />
-                 <NewsCard article={{...articles[2], category: specializations[6]}} variant="standard" />
-              </div>
-
-              {/* Row 3: Full Width Split (Diabetology & Pulmonology) */}
-              <div className="md:col-span-12 grid grid-cols-1 md:grid-cols-2 gap-8 mt-12 bg-white rounded-[2.5rem] p-8 shadow-xl shadow-slate-200/40 border border-slate-100">
-                  <div className="md:pr-8 md:border-r border-slate-100">
-                     <SectionHeader title={specializations[2].name} colorVar={specializations[2].colorVar} />
-                     <div className="flex gap-6 items-start">
-                        <div className="w-1/3 shrink-0">
-                           <img src="/images/news-diabetes.jpg" className="w-full aspect-square object-cover rounded-2xl shadow-md rotate-[-2deg]" alt="Diabetes" />
-                        </div>
-                        <div className="flex-1">
-                           <NewsCard article={articles[5]} variant="list" className="border-0 p-0 mb-4" />
-                           <NewsCard article={{...listNews[1], category: specializations[2]}} variant="list" className="border-0 p-0" />
-                        </div>
-                     </div>
-                  </div>
-                  <div className="md:pl-8">
-                     <SectionHeader title={specializations[5].name} colorVar={specializations[5].colorVar} />
-                     <div className="grid grid-cols-2 gap-4">
-                        <NewsCard article={{...articles[2], category: specializations[5]}} variant="compact" />
-                        <NewsCard article={{...articles[7], category: specializations[5]}} variant="compact" />
-                     </div>
-                  </div>
-              </div>
+           <div className="flex items-center justify-center gap-4 mb-8">
+              <span className="w-8 h-px bg-slate-300"></span>
+              <h2 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Przegląd Specjalizacji</h2>
+              <span className="w-8 h-px bg-slate-300"></span>
            </div>
-        </div>
-        
 
+           {/* LEVEL 1: PREMIUM MODULES (2 per row) */}
+           <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <SpecializationModule specialization={specializations[0]} variant="premium" image="/images/hero-oncology.jpg" />
+              <SpecializationModule specialization={specializations[2]} variant="premium" image="/images/hero-neurology.jpg" />
+              <SpecializationModule specialization={specializations[1]} variant="premium" image="/images/hero-cardiology.jpg" />
+              <SpecializationModule specialization={specializations[3]} variant="premium" image="/images/hero-diabetology.jpg" />
+           </section>
+
+           <div className="h-px w-full bg-gradient-to-r from-transparent via-slate-200 to-transparent"></div>
+
+           {/* LEVEL 2: STANDARD MODULES (3 per row) */}
+           <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <SpecializationModule specialization={specializations[4]} variant="standard" image="/images/hero-pulmonology.jpg" />
+              <SpecializationModule specialization={specializations[5]} variant="standard" image="/images/hero-rheumatology.jpg" />
+              <SpecializationModule specialization={specializations[6]} variant="standard" image="/images/hero-gastroenterology.jpg" />
+              <SpecializationModule specialization={specializations[7]} variant="standard" image="/images/hero-dermatology.jpg" />
+              <SpecializationModule specialization={specializations[8]} variant="standard" image="/images/hero-psychiatry.jpg" />
+              <SpecializationModule specialization={specializations[9]} variant="standard" image="/images/hero-endocrinology.jpg" />
+           </section>
+
+           <div className="h-px w-full bg-gradient-to-r from-transparent via-slate-200 to-transparent"></div>
+
+           {/* LEVEL 3: COMPACT MODULES (5 per row) */}
+           <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+              <SpecializationModule specialization={specializations[10]} variant="compact" image="/images/hero-infectious.jpg" />
+              <SpecializationModule specialization={specializations[11]} variant="compact" image="/images/hero-hematology.jpg" />
+              <SpecializationModule specialization={specializations[12]} variant="compact" image="/images/hero-nephrology.jpg" />
+              <SpecializationModule specialization={specializations[13]} variant="compact" image="/images/hero-anesthesiology.jpg" />
+              <SpecializationModule specialization={specializations[14]} variant="compact" image="/images/hero-allergology.jpg" />
+              <SpecializationModule specialization={specializations[15]} variant="compact" image="/images/hero-urology.jpg" />
+              <SpecializationModule specialization={specializations[16]} variant="compact" image="/images/hero-ophthalmology.jpg" />
+              <SpecializationModule specialization={specializations[17]} variant="compact" image="/images/hero-gynecology.jpg" />
+              <SpecializationModule specialization={specializations[18]} variant="compact" image="/images/hero-orthopedics.jpg" />
+              <SpecializationModule specialization={specializations[19]} variant="compact" image="/images/hero-laryngology.jpg" />
+           </section>
+
+        </div>
 
       </main>
 

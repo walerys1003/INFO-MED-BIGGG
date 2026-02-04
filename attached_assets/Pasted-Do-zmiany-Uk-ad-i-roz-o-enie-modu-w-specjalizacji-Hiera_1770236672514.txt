@@ -1,0 +1,289 @@
+Do zmiany:
+
+    Układ i rozłożenie modułów specjalizacji
+    Hierarchia wizualna 20 specjalizacji
+    Proporcje i siatka grid
+    Dynamika prezentacji treści
+
+📐 HIERARCHICZNA STRUKTURA MODUŁÓW (3 POZIOMY)
+POZIOM 1: MODUŁY PREMIUM (4 specjalizacje) - Największa ekspozycja
+
+Onkologia, Kardiologia, Neurologia, Diabetologia
+
+Layout pojedynczego modułu Premium:
+
+┌─────────────────────────────────────────────────────────────────┐
+│  [ETYKIETA SPECJALIZACJI - kolor kategorii]                     │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  ┌──────────────────────────┐  ┌─────────────────────────────┐  │
+│  │                          │  │ ● Tytuł artykułu #1         │  │
+│  │    GŁÓWNE ZDJĘCIE        │  │   [miniatura] Lorem ipsum   │  │
+│  │    (aspect ratio 16:10)  │  ├─────────────────────────────┤  │
+│  │                          │  │ ● Tytuł artykułu #2         │  │
+│  │    Tytuł artykułu        │  │   [miniatura] Lorem ipsum   │  │
+│  │    głównego na zdjęciu   │  ├─────────────────────────────┤  │
+│  │                          │  │ ● Tytuł artykułu #3         │  │
+│  │    [CZYTAJ →]            │  │   [miniatura] Lorem ipsum   │  │
+│  └──────────────────────────┘  └─────────────────────────────┘  │
+│                                                                 │
+│  [WSZYSTKIE →]                                                  │
+└─────────────────────────────────────────────────────────────────┘
+
+Specyfikacja:
+
+    Szerokość: 50% viewport (2 moduły w rzędzie na desktop)
+    Główne zdjęcie: 55% szerokości modułu
+    Lista artykułów: 45% szerokości modułu (3 pozycje z miniaturami 60x60px)
+    Wysokość modułu: ~400px
+    Miniatury artykułów: kwadratowe, zaokrąglone rogi 8px
+
+Rozmieszczenie Poziomu 1:
+
+┌────────────────────────────┬────────────────────────────┐
+│       ONKOLOGIA            │        NEUROLOGIA          │
+│       (Premium)            │        (Premium)           │
+├────────────────────────────┼────────────────────────────┤
+│       KARDIOLOGIA          │        DIABETOLOGIA        │
+│       (Premium)            │        (Premium)           │
+└────────────────────────────┴────────────────────────────┘
+
+POZIOM 2: MODUŁY STANDARD (6 specjalizacji) - Średnia ekspozycja
+
+Pulmonologia, Reumatologia, Gastroenterologia, Dermatologia, Psychiatria, Endokrynologia
+
+Layout pojedynczego modułu Standard:
+
+┌────────────────────────────────────┐
+│  [ETYKIETA SPECJALIZACJI]          │
+├────────────────────────────────────┤
+│  ┌──────────────────────────────┐  │
+│  │      ZDJĘCIE GŁÓWNE          │  │
+│  │      (aspect ratio 16:9)     │  │
+│  │                              │  │
+│  │      Tytuł na overlay        │  │
+│  └──────────────────────────────┘  │
+│                                    │
+│  ● Tytuł artykułu #1 [→]          │
+│  ● Tytuł artykułu #2 [→]          │
+│                                    │
+│  [WSZYSTKIE →]                     │
+└────────────────────────────────────┘
+
+Specyfikacja:
+
+    Szerokość: 33.33% viewport (3 moduły w rzędzie)
+    Główne zdjęcie: 100% szerokości modułu
+    Lista: 2 artykuły tekstowe (bez miniatur)
+    Wysokość modułu: ~320px
+
+Rozmieszczenie Poziomu 2:
+
+┌──────────────────┬──────────────────┬──────────────────┐
+│   PULMONOLOGIA   │   REUMATOLOGIA   │ GASTROENTEROLOGIA│
+│    (Standard)    │    (Standard)    │    (Standard)    │
+├──────────────────┼──────────────────┼──────────────────┤
+│   DERMATOLOGIA   │   PSYCHIATRIA    │  ENDOKRYNOLOGIA  │
+│    (Standard)    │    (Standard)    │    (Standard)    │
+└──────────────────┴──────────────────┴──────────────────┘
+
+POZIOM 3: MODUŁY COMPACT (10 specjalizacji) - Zwięzła ekspozycja
+
+Infekcjologia, Hematologia, Nefrologia, Anestezjologia, Alergologia, Urologia, Oftalmologia, Ginekologia, Ortopedia, Laryngologia
+
+Layout modułu Compact - WARIANT A (5 specjalizacji w rzędzie):
+
+┌──────────────────────────┐
+│ [ETYKIETA SPECJALIZACJI] │
+├──────────────────────────┤
+│  ┌────────────────────┐  │
+│  │  ZDJĘCIE (1:1)     │  │
+│  │  aspect ratio      │  │
+│  └────────────────────┘  │
+│                          │
+│  Tytuł artykułu #1       │
+│  [data] [→]              │
+│                          │
+│  Tytuł artykułu #2       │
+│  [data] [→]              │
+│                          │
+│  Tytuł artykułu #3       │
+│  [data] [→]              │
+│                          │
+│  [WSZYSTKIE →]           │
+└──────────────────────────┘
+
+Specyfikacja:
+
+    Szerokość: 20% viewport (5 modułów w rzędzie)
+    Zdjęcie: kwadratowe 1:1, ~150px
+    Lista: 3 tytuły tekstowe z datą
+    Wysokość modułu: ~350px
+
+Rozmieszczenie Poziomu 3:
+
+┌────────────┬────────────┬────────────┬────────────┬────────────┐
+│INFEKCJOLOGIA│ HEMATOLOGIA│ NEFROLOGIA │ANESTEZJOLOG│ ALERGOLOGIA│
+│  (Compact) │  (Compact) │  (Compact) │  (Compact) │  (Compact) │
+├────────────┼────────────┼────────────┼────────────┼────────────┤
+│  UROLOGIA  │OFTALMOLOGIA│ GINEKOLOGIA│  ORTOPEDIA │LARYNGOLOGIA│
+│  (Compact) │  (Compact) │  (Compact) │  (Compact) │  (Compact) │
+└────────────┴────────────┴────────────┴────────────┴────────────┘
+
+🖼️ PEŁNA MAPA STRONY GŁÓWNEJ (od góry do dołu)
+
+╔══════════════════════════════════════════════════════════════════╗
+║  [HEADER: Logo TVM24 Medical + Aktualizacja + Menu + Strefa]    ║
+╠══════════════════════════════════════════════════════════════════╣
+║  [SUBMENU: HOME | ONKOLOGIA | KARDIOLOGIA | ... | INFEKCJOLOGIA] ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  ░░░░░░░░░░░░░░░░░░░ SEKCJA HERO ░░░░░░░░░░░░░░░░░░░░░░░░░░░    ║
+║  ░░░ "PRZEGLĄD SPECJALIZACJI" - Tytuł sekcji ░░░░░░░░░░░░░░░    ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  ┌─────────────────────────┬─────────────────────────┐          ║
+║  │ INFO MED ONKOLOGIA      │ INFO MED NEUROLOGIA     │          ║
+║  │ [PREMIUM MODULE]        │ [PREMIUM MODULE]        │          ║
+║  │ • Zdjęcie + 3 artykuły  │ • Zdjęcie + 3 artykuły  │          ║
+║  └─────────────────────────┴─────────────────────────┘          ║
+║                                                                  ║
+║  ┌─────────────────────────┬─────────────────────────┐          ║
+║  │ INFO MED KARDIOLOGIA    │ INFO MED DIABETOLOGIA   │          ║
+║  │ [PREMIUM MODULE]        │ [PREMIUM MODULE]        │          ║
+║  │ • Zdjęcie + 3 artykuły  │ • Zdjęcie + 3 artykuły  │          ║
+║  └─────────────────────────┴─────────────────────────┘          ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║  [DIVIDER: Subtelna linia lub gradient]                         ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  ┌────────────────┬────────────────┬────────────────┐           ║
+║  │ PULMONOLOGIA   │ REUMATOLOGIA   │GASTROENTEROLOG │           ║
+║  │ [STANDARD]     │ [STANDARD]     │ [STANDARD]     │           ║
+║  └────────────────┴────────────────┴────────────────┘           ║
+║                                                                  ║
+║  ┌────────────────┬────────────────┬────────────────┐           ║
+║  │ DERMATOLOGIA   │ PSYCHIATRIA    │ ENDOKRYNOLOGIA │           ║
+║  │ [STANDARD]     │ [STANDARD]     │ [STANDARD]     │           ║
+║  └────────────────┴────────────────┴────────────────┘           ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║  [DIVIDER: "WIĘCEJ SPECJALIZACJI" - tytuł sekcji]               ║
+╠══════════════════════════════════════════════════════════════════╣
+║                                                                  ║
+║  ┌──────┬──────┬──────┬──────┬──────┐                           ║
+║  │INFEKC│HEMATO│NEFRO │ANESTE│ALERG │                           ║
+║  │[COMP]│[COMP]│[COMP]│[COMP]│[COMP]│                           ║
+║  └──────┴──────┴──────┴──────┴──────┘                           ║
+║                                                                  ║
+║  ┌──────┬──────┬──────┬──────┬──────┐                           ║
+║  │UROLOG│OFTAL │GINEKO│ORTOPE│LARYNG│                           ║
+║  │[COMP]│[COMP]│[COMP]│[COMP]│[COMP]│                           ║
+║  └──────┴──────┴──────┴──────┴──────┘                           ║
+║                                                                  ║
+╠══════════════════════════════════════════════════════════════════╣
+║  [NEWSLETTER SECTION: "Medycyna oparta na wiedzy i zaufaniu"]   ║
+║  [Email input + CTA "Dołącz do 20,000 lekarzy"]                 ║
+╠══════════════════════════════════════════════════════════════════╣
+║  [FOOTER: Logo + Linki + Copyright]                              ║
+╚══════════════════════════════════════════════════════════════════╝
+
+🎨 SZCZEGÓŁY WIZUALNE MODUŁÓW
+Kolorystyka etykiet specjalizacji (zachować obecną):
+Specjalizacja 	Kolor etykiety 	HEX (przybliżony)
+Onkologia 	Bordowy/Burgundowy 	#8B2E4F
+Neurologia 	Fioletowy 	#6B4C9A
+Kardiologia 	Ciemny róż 	#9E3A5C
+Diabetologia 	Niebieski 	#2C5AA0
+Pulmonologia 	Turkusowy 	#1E8A8A
+Reumatologia 	Magenta 	#A0458A
+Gastroenterologia 	Zielony 	#2A7A5A
+Dermatologia 	Pomarańczowy 	#D4742C
+Psychiatria 	Granatowy 	#3A4A6A
+Endokrynologia 	Złoty 	#B8860B
+Infekcjologia 	Czerwony 	#C13B3B
+Hematologia 	Rubinowy 	#9B2D30
+Nefrologia 	Ciemny turkus 	#1A5F5A
+Anestezjologia 	Stalowy 	#4A5568
+Alergologia 	Różowy 	#DB7093
+Urologia 	Błękitny 	#4682B4
+Oftalmologia 	Zielono-niebieski 	#3A8B8B
+Ginekologia 	Fioletowo-różowy 	#AA5585
+Ortopedia 	Ciemny niebieski 	#2C3E6E
+Laryngologia 	Jasny fiolet 	#7B68EE
+📱 RESPONSYWNOŚĆ (BREAKPOINTS)
+Desktop (>1200px):
+
+    Premium: 2 kolumny
+    Standard: 3 kolumny
+    Compact: 5 kolumn
+
+Tablet (768px - 1200px):
+
+    Premium: 1 kolumna (pełna szerokość)
+    Standard: 2 kolumny
+    Compact: 3 kolumny
+
+Mobile (<768px):
+
+    Premium: 1 kolumna (stacked)
+    Standard: 1 kolumna
+    Compact: 2 kolumny (mniejsze karty)
+
+✨ TRENDY UX 2026 DO ZASTOSOWANIA
+
+    Micro-interactions: Subtelne animacje przy hover na kartach (uniesienie + cień)
+
+    Progressive Disclosure: Przycisk "WSZYSTKIE →" przy każdym module kieruje do dedykowanej podstrony specjalizacji
+
+    Skeleton Loading: Placeholder animacje podczas ładowania treści
+
+    Sticky Category Navigation: Submenu specjalizacji przyklejone podczas scrollowania
+
+    Visual Hierarchy przez rozmiar: Wyraźna różnica wielkości między Premium > Standard > Compact
+
+    Whitespace: Odpowiednie odstępy między modułami (24px między poziomami, 16px wewnątrz)
+
+    Subtle Gradients: Delikatne gradienty na overlay zdjęć (od przezroczystego do ciemnego na dole dla czytelności tytułów)
+
+🔧 TECHNICZNE WYTYCZNE CSS GRID
+
+/* Premium Grid (Poziom 1) */
+.premium-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+/* Standard Grid (Poziom 2) */
+.standard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+/* Compact Grid (Poziom 3) */
+.compact-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+/* Wewnętrzny layout modułu Premium */
+.premium-module {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  gap: 16px;
+}
+
+📊 PODSUMOWANIE STRUKTURY
+Poziom 	Ilość specjalizacji 	Kolumny 	Elementy w module 	Wysokość
+Premium 	4 	2 	Duże zdjęcie + 3 artykuły z miniaturami 	~400px
+Standard 	6 	3 	Średnie zdjęcie + 2 artykuły tekstowe 	~320px
+Compact 	10 	5 	Małe zdjęcie + 3 tytuły 	~350px
+
+TOTAL: 20 specjalizacji medycznych w hierarchicznym, dynamicznym układzie
+
+Ta specyfikacja daje zespołowi Replit.com pełny obraz struktury do wdrożenia przy zachowaniu istniejącej identyfikacji wizualnej TVM24 Medical, jednocześnie stosując najnowsze trendy layoutu portalowych na 2026 rok z podejściem mobile-first i modularnym gridem hierarchicznym.
