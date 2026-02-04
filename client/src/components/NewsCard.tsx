@@ -176,7 +176,7 @@ export function NewsCard({ article, variant = "standard", className }: NewsCardP
       <div className={cn("group flex flex-col bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 h-full border border-slate-100", className)}>
          {/* Optional Image */}
          {article.image && (
-            <div className="relative aspect-[16/9] w-full overflow-hidden">
+            <div className="relative aspect-square w-full overflow-hidden">
                <img src={article.image} alt={article.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                {article.type === "video" && (
                   <div className="absolute inset-0 flex items-center justify-center pointer-events-none">

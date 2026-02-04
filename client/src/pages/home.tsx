@@ -11,7 +11,8 @@ import { EditorialClassicBento, NewsWireBento, MediaLightBento, OpinionColumnBen
 export default function Home() {
   // Helpers to get data
   const breakingNews = articles.find(a => a.id === "1") || articles[0];
-  const secondaryNews = [articles[1], articles[2]];
+  // Select 4 articles for the side grid, skipping the opinion piece (id: 5)
+  const secondaryNews = [articles[1], articles[2], articles[3], articles[5]];
   const opinionNews = articles.find(a => a.type === "opinion") || articles[4];
   const listNews = articles.slice(5, 8);
   
