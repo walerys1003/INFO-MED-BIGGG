@@ -78,7 +78,7 @@ export function Header() {
              <button className="p-2.5 hover:bg-white text-slate-500 hover:text-slate-900 rounded-full transition-all duration-300 hover:shadow-md border border-transparent hover:border-slate-100">
                <Search className="w-5 h-5" />
              </button>
-             <button className="flex items-center gap-2 px-6 py-2.5 bg-slate-900 text-white rounded-full text-xs font-bold hover:bg-slate-800 transition-all shadow-[0_4px_14px_0_rgba(15,23,42,0.39)] hover:shadow-[0_6px_20px_rgba(15,23,42,0.23)] hover:-translate-y-0.5 active:translate-y-0 active:scale-95 uppercase tracking-wide border border-slate-800 ml-2 group overflow-hidden relative">
+             <button className="flex items-center gap-2 px-6 py-2.5 bg-slate-900 text-white rounded-full text-xs font-bold hover:bg-slate-800 transition-all shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-95 uppercase tracking-wide ml-2 group overflow-hidden relative border border-slate-800">
                <span className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out"></span>
                <User className="w-3.5 h-3.5" />
                Strefa Lekarza
