@@ -1,0 +1,140 @@
+🟢 SEKCJA COMPACT - 10 SPECJALIZACJI W 5 WARIANTACH BENTO
+
+Aby uniknąć monotonii, moduły Compact mają 5 różnych wariantów (każdy wariant powtarza się 2 razy):
+WARIANT A - "MINI HERO" (Infekcjologia, Urologia)
+
+┌─────────────────────────┐
+│ INFO MED [SPECJALIZACJA]│
+├─────────────────────────┤
+│ ┌─────────────────────┐ │
+│ │    ZDJĘCIE HERO     │ │
+│ │    aspect 16:9      │ │
+│ │    ┌─────────────┐  │ │
+│ │    │Tytuł art.#1 │  │ │
+│ │    └─────────────┘  │ │
+│ └─────────────────────┘ │
+│                         │
+│ ● Art.#2 tytuł [2h]     │
+│ ● Art.#3 tytuł [5h]     │
+│ ● Art.#4 tytuł [1d]     │
+│ ● Art.#5 tytuł [2d]     │
+│ ● Art.#6 tytuł [3d]     │
+│                         │
+│ ┌─────────────────────┐ │
+│ │ 📌 RAPORT TYGODNIA  │ │
+│ │ "Tytuł raportu"     │ │
+│ │ [PDF →]             │ │
+│ └─────────────────────┘ │
+│ 📊 7 elementów          │
+└─────────────────────────┘
+
+WARIANT B - "STACKED LIST" (Hematologia, Oftalmologia)
+
+┌─────────────────────────┐
+│ INFO MED [SPECJALIZACJA]│
+├─────────────────────────┤
+│ ┌───────┐ Art.#1 tytuł  │
+│ │ MINI  │ na 2 linijki  │
+│ │ 1:1   │ Lead... [2h]  │
+│ └───────┘               │
+│ ─────────────────────── │
+│ ┌───────┐ Art.#2 tytuł  │
+│ │ MINI  │ na 2 linijki  │
+│ │ 1:1   │ Lead... [4h]  │
+│ └───────┘               │
+│ ─────────────────────── │
+│ ┌───────┐ Art.#3 tytuł  │
+│ │ MINI  │ na 2 linijki  │
+│ │ 1:1   │ Lead... [1d]  │
+│ └───────┘               │
+│ ─────────────────────── │
+│ ● Art.#4 tytuł [2d]     │
+│ ● Art.#5 tytuł [3d]     │
+│ ● Art.#6 tytuł [5d]     │
+│                         │
+│ [WSZYSTKIE →]           │
+│ 📊 6 elementów          │
+└─────────────────────────┘
+
+WARIANT C - "FEATURED + PILLS" (Nefrologia, Ginekologia)
+
+┌─────────────────────────┐
+│ INFO MED [SPECJALIZACJA]│
+├─────────────────────────┤
+│ ┌─────────────────────┐ │
+│ │                     │ │
+│ │   ZDJĘCIE GŁÓWNE    │ │
+│ │   4:3 aspect        │ │
+│ │                     │ │
+│ └─────────────────────┘ │
+│ Tytuł art.#1 na 2 linie │
+│ Lead na 2 linijki...    │
+│ [● KATEGORIA] [2h]      │
+│                         │
+│ ┌─────┐┌─────┐┌───────┐ │
+│ │Art.2││Art.3││ Art.4 │ │
+│ │tytuł││tytuł││ tytuł │ │
+│ │[3h] ││[6h] ││ [1d]  │ │
+│ └─────┘└─────┘└───────┘ │
+│                         │
+│ ● Art.#5 [2d]           │
+│ ● Art.#6 [4d]           │
+│                         │
+│ 📊 6 elementów          │
+└─────────────────────────┘
+
+WARIANT D - "QUOTE + LIST" (Anestezjologia, Ortopedia)
+
+┌─────────────────────────┐
+│ INFO MED [SPECJALIZACJA]│
+├─────────────────────────┤
+│                         │
+│ 💬 "Cytat eksperta      │
+│    związany z dziedziną │
+│    medycyny..."         │
+│         — Dr. Nazwisko  │
+│                         │
+│ ─────────────────────── │
+│ ● Art.#1 tytuł [● KAT]  │
+│   Lead na 2 linie [2h]  │
+│ ─────────────────────── │
+│ ● Art.#2 tytuł [● KAT]  │
+│   Lead na 2 linie [5h]  │
+│ ─────────────────────── │
+│ ● Art.#3 tytuł [● KAT]  │
+│   Lead na 2 linie [1d]  │
+│ ─────────────────────── │
+│ ● Art.#4 tytuł [2d]     │
+│ ● Art.#5 tytuł [3d]     │
+│ ● Art.#6 tytuł [5d]     │
+│                         │
+│ 📊 6 elementów + cytat  │
+└─────────────────────────┘
+
+WARIANT E - "GRID MICRO" (Alergologia, Laryngologia)
+
+┌─────────────────────────┐
+│ INFO MED [SPECJALIZACJA]│
+├─────────────────────────┤
+│ ┌──────────┐┌──────────┐│
+│ │ ART. #1  ││ ART. #2  ││
+│ │ [MINI]   ││ [MINI]   ││
+│ │ Tytuł    ││ Tytuł    ││
+│ │ [2h]     ││ [4h]     ││
+│ └──────────┘└──────────┘│
+│ ┌──────────┐┌──────────┐│
+│ │ ART. #3  ││ ART. #4  ││
+│ │ [MINI]   ││ [MINI]   ││
+│ │ Tytuł    ││ Tytuł    ││
+│ │ [1d]     ││ [2d]     ││
+│ └──────────┘└──────────┘│
+│                         │
+│ ● Art.#5 tytuł [3d]     │
+│ ● Art.#6 tytuł [5d]     │
+│                         │
+│ ┌─────────────────────┐ │
+│ │🔬 BADANIE: Tytuł    │ │
+│ │[SZCZEGÓŁY →]        │ │
+│ └─────────────────────┘ │
+│ 📊 6 art. + badanie     │
+└─────────────────────────┘

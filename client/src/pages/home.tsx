@@ -5,6 +5,7 @@ import { SectionHeader } from "@/components/SectionHeader";
 import { articles, specializations } from "@/lib/data";
 import { SpecializationModule } from "@/components/SpecializationModule";
 import { OncologyBento, NeurologyBento, CardiologyBento, DiabetologyBento } from "@/components/BentoSpecialization";
+import { PulmonologyBento, RheumatologyBento, GastroenterologyBento, DermatologyBento, PsychiatryBento, EndocrinologyBento } from "@/components/StandardBentoSpecialization";
 
 export default function Home() {
   // Helpers to get data
@@ -168,13 +169,13 @@ export default function Home() {
         {/* LEVEL 2: STANDARD MODULES (3 per row) */}
         <div className="mb-20">
            <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-8 ml-2">Pozostałe Specjalizacje</h3>
-           <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <SpecializationModule specialization={specializations[4]} variant="standard" image="/images/hero-pulmonology.jpg" />
-              <SpecializationModule specialization={specializations[5]} variant="standard" image="/images/hero-rheumatology.jpg" />
-              <SpecializationModule specialization={specializations[6]} variant="standard" image="/images/hero-gastroenterology.jpg" />
-              <SpecializationModule specialization={specializations[7]} variant="standard" image="/images/hero-dermatology.jpg" />
-              <SpecializationModule specialization={specializations[8]} variant="standard" image="/images/hero-psychiatry.jpg" />
-              <SpecializationModule specialization={specializations[9]} variant="standard" image="/images/hero-endocrinology.jpg" />
+           <section className="grid grid-cols-1 md:grid-cols-3 gap-x-6 gap-y-12">
+              <PulmonologyBento specialization={specializations[4]} articles={getBentoArticles(specializations[4], 7)} heroImage="/images/bento-pulmonology.jpg" />
+              <RheumatologyBento specialization={specializations[5]} articles={getBentoArticles(specializations[5], 7)} heroImage="/images/bento-rheumatology.jpg" />
+              <GastroenterologyBento specialization={specializations[6]} articles={getBentoArticles(specializations[6], 7)} heroImage="/images/bento-gastroenterology.jpg" />
+              <DermatologyBento specialization={specializations[7]} articles={getBentoArticles(specializations[7], 5)} heroImage="/images/bento-dermatology.jpg" />
+              <PsychiatryBento specialization={specializations[8]} articles={getBentoArticles(specializations[8], 7)} heroImage="/images/bento-psychiatry.jpg" />
+              <EndocrinologyBento specialization={specializations[9]} articles={getBentoArticles(specializations[9], 6)} heroImage="/images/bento-endocrinology.jpg" />
            </section>
         </div>
 
