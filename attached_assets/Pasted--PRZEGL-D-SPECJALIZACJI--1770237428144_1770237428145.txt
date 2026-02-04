@@ -1,0 +1,143 @@
+░░░░░░░░░░░░░░░░░░░ PRZEGLĄD SPECJALIZACJI ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░   ║
+║                                                                                  ║
+╠══════════════════════════════════════════════════════════════════════════════════╣
+║                                                                                  ║
+║   🔴 PREMIUM BENTO (4 moduły - każdy INNY układ!)                                ║
+║                                                                                  ║
+║  ┌────────────────────────────────────┬────────────────────────────────────────┐ ║
+║  │                                    │                                        │ ║
+║  │  ONKOLOGIA                         │  NEUROLOGIA                            │ ║
+║  │  ════════════                      │  ═══════════                           │ ║
+║  │  Układ: "DOMINANT HERO"            │  Układ: "MOSAIC TILES"                 │ ║
+║  │                                    │                                        │ ║
+║  │  ┌──────────────────┐ ┌──────┐     │  ┌───────┐ ┌────────────────────────┐  │ ║
+║  │  │                  │ │ mini │     │  │ TALL  │ │     WIDE CARD          │  │ ║
+║  │  │   MEGA HERO      │ │ list │     │  │ CARD  │ ├────────┬───────┬──────┤  │ ║
+║  │  │   3×2 span       │ │      │     │  │       │ │ small  │ small │small │  │ ║
+║  │  │                  │ │      │     │  │       │ ├────────┴───────┴──────┤  │ ║
+║  │  └──────────────────┘ └──────┘     │  │       │ │      QUIZ CARD        │  │ ║
+║  │  ┌────┐┌────┐┌────┐┌────┐          │  └───────┘ └────────────────────────┘  │ ║
+║  │  │tiny││tiny││tiny││tiny│          │  ┌─────────────────────────────────┐   │ ║
+║  │  └────┘└────┘└────┘└────┘          │  │     TEXT LIST HORIZONTAL        │   │ ║
+║  │  ┌───────────────┐┌──────────────┐ │  └─────────────────────────────────┘   │ ║
+║  │  │RAPORT         ││BADANIE       │ │                                        │ ║
+║  │  └───────────────┘└──────────────┘ │                                        │ ║
+║  │  📊 11 elementów                   │  📊 9 elementów                        │ ║
+║  └────────────────────────────────────┴────────────────────────────────────────┘ ║
+║                                                                                  ║
+║  ┌────────────────────────────────────┬────────────────────────────────────────┐ ║
+║  │                                    │                                        │ ║
+║  │  KARDIOLOGIA                       │  DIABETOLOGIA                          │ ║
+║  │  ════════════                      │  ═════════════                         │ ║
+║  │  Układ: "FEATURED VIDEO"           │  Układ: "MAGAZINE SPREAD"              │ ║
+║  │                                    │                                        │ ║
+║  │  ┌────────────────────────────┐    │  ┌─────────────────┐ ┌───────────────┐ │ ║
+║  │  │  🎬 VIDEO FULL WIDTH       │    │  │                 │ │               │ │ ║
+║  │  │     ▶ PLAY                 │    │  │  COVER STORY    │ │  TEXT HEAVY   │ │ ║
+║  │  └────────────────────────────┘    │  │  (square img)   │ │  CARD         │ │ ║
+║  │  ┌──────┐┌──────┐┌──────┐┌───────┐ │  │                 │ │               │ │ ║
+║  │  │ card ││ card ││ card ││stacked│ │  │                 │ │  (small img   │ │ ║
+║  │  │      ││      ││      ││  ×2   │ │  │                 │ │   at bottom)  │ │ ║
+║  │  └──────┘└──────┘└──────┘└───────┘ │  └─────────────────┘ └───────────────┘ │ ║
+║  │  ┌────────────┐┌──────────────────┐│  ┌───┐┌───┐┌───┐┌───┐┌───┐            │ ║
+║  │  │STATYSTYKA  ││ WYTYCZNE ESC     ││  │ 5 ││ 6 ││ 7 ││ 8 ││ 9 │ mini cards │ ║
+║  │  │z wykresem  ││ lista guidelines ││  └───┘└───┘└───┘└───┘└───┘            │ ║
+║  │  └────────────┘└──────────────────┘│  ┌─────────────────────────────────┐   │ ║
+║  │                                    │  │ 💊 LISTA LEKÓW REFUNDOWANYCH    │   │ ║
+║  │  📊 9 elementów                    │  └─────────────────────────────────┘   │ ║
+║  │                                    │  📊 10 elementów                       │ ║
+║  └────────────────────────────────────┴────────────────────────────────────────┘ ║
+║                                                                                  ║
+╠══════════════════════════════════════════════════════════════════════════════════╣
+║                                                                                  ║
+║   🟡 STANDARD BENTO (6 modułów - każdy INNY układ!)                              ║
+║                                                                                  ║
+║  ┌─────────────────────┬─────────────────────┬─────────────────────┐            ║
+║  │                     │                     │                     │            ║
+║  │  PULMONOLOGIA       │  REUMATOLOGIA       │  GASTROENTEROLOGIA  │            ║
+║  │  Układ: "L-SHAPE"   │  Układ: "STACKED"   │  Układ: "DIAGONAL"  │            ║
+║  │                     │                     │                     │            ║
+║  │  ┌─────────┐┌────┐  │  ┌───────────────┐  │  ┌────┐┌──────────┐ │            ║
+║  │  │  HERO   ││list│  │  │ FULL BANNER   │  │  │TALL││ stacked  │ │            ║
+║  │  │  L-kształt    │  │  ├───────┬───────┤  │  │    ││ 3 cards  │ │            ║
+║  │  ├────┬────┬────┐│  │  │ card  │ text  │  │  │    ││          │ │            ║
+║  │  │tiny│tiny│tiny││  │  │       │ heavy │  │  │    ││          │ │            ║
+║  │  └────┴────┴────┘│  │  ├───┬───┬───┬───┤  │  └────┘└──────────┘ │            ║
+║  │                  │  │  │ 4 │ 5 │ 6 │ 7 │  │  ┌────────────────┐ │            ║
+║  │  📊 7 elem.      │  │  └───┴───┴───┴───┘  │  │ TEXT LIST      │ │            ║
+║  │                  │  │  📊 7 elem.         │  └────────────────┘ │            ║
+║  │                  │  │                     │  📊 7 elem.         │            ║
+║  └─────────────────────┴─────────────────────┴─────────────────────┘            ║
+║                                                                                  ║
+║  ┌─────────────────────┬─────────────────────┬─────────────────────┐            ║
+║  │                     │                     │                     │            ║
+║  │  DERMATOLOGIA       │  PSYCHIATRIA        │  ENDOKRYNOLOGIA     │            ║
+║  │  Układ: "GALLERY"   │  Układ: "QUOTE"     │  Układ: "DASHBOARD" │            ║
+║  │                     │                     │                     │            ║
+║  │  ┌────┐┌────┐┌────┐ │  ┌───────────────┐  │  ┌──────┐┌────────┐ │            ║
+║  │  │ 1:1││ 1:1││TALL│ │  │ 💬 QUOTE BOX  │  │  │CHART ││  HERO  │ │            ║
+║  │  ├────┼────┤│    │ │  ├───────┬───────┤  │  │      ││  CARD  │ │            ║
+║  │  │ 1:1││ 1:1││    │ │  │ card  │ card  │  │  │ trend││        │ │            ║
+║  │  └────┴────┘└────┘ │  ├───┬───┼───────┤  │  └──────┘└────────┘ │            ║
+║  │  ┌───────────────┐ │  │ 3 │ 4 │SKALA  │  │  ┌──┐┌──┐┌──┐┌────┐ │            ║
+║  │  │🖼️ GALERIA     │ │  ├───┴───┴───────┤  │  │  ││  ││  ││stack│ │            ║
+║  │  └───────────────┘ │  │  TEXT LIST     │  │  └──┘└──┘└──┘└────┘ │            ║
+║  │  📊 5 + galeria    │  └───────────────────┘│  📊 6 + chart      │            ║
+║  │                     │  📊 7 + cytat + skala│                     │            ║
+║  └─────────────────────┴─────────────────────┴─────────────────────┘            ║
+║                                                                                  ║
+╠══════════════════════════════════════════════════════════════════════════════════╣
+║                                                                                  ║
+║   🟢 COMPACT BENTO (10 modułów - 5 wariantów × 2)                                ║
+║                                                                                  ║
+║  ┌──────────┬──────────┬──────────┬──────────┬──────────┐                       ║
+║  │          │          │          │          │          │                       ║
+║  │INFEKCJOL │HEMATOLOG │NEFROLOGIA│ANESTEZJO │ALERGOLOG │                       ║
+║  │          │          │          │          │          │                       ║
+║  │ Wariant  │ Wariant  │ Wariant  │ Wariant  │ Wariant  │                       ║
+║  │ A: HERO  │ B: LIST  │ C: FEAT  │ D: QUOTE │ E: GRID  │                       ║
+║  │          │          │          │          │          │                       ║
+║  │┌───────┐ │┌───┐text │┌───────┐ │💬 cytat  │┌──┐┌──┐  │                       ║
+║  ││ hero  │ │├───┤     ││ feat  │ │─────────│││  ││  │  │                       ║
+║  │└───────┘ │├───┤     ││ image │ │● list   │├──┼──┤  │                       ║
+║  │● list    │├───┤     │├─┬─┬─┤ │● list   ││  ││  │  │                       ║
+║  │● list    │● text    ││ │ │ │ │● list   │└──┴──┘  │                       ║
+║  │┌───────┐ │● text    │├─┴─┴─┤ │● list   │● text    │                       ║
+║  ││raport │ │          ││list  │ │         │┌──────┐  │                       ║
+║  │└───────┘ │          │└─────┘ │         ││badanie│  │                       ║
+║  │          │          │         │         │└──────┘  │                       ║
+║  └──────────┴──────────┴──────────┴──────────┴──────────┘                       ║
+║                                                                                  ║
+║  ┌──────────┬──────────┬──────────┬──────────┬──────────┐                       ║
+║  │          │          │          │          │          │                       ║
+║  │ UROLOGIA │OFTALMOLO │GINEKOLOG │ ORTOPEDI │LARYNGOLO │                       ║
+║  │          │          │          │          │          │                       ║
+║  │ Wariant  │ Wariant  │ Wariant  │ Wariant  │ Wariant  │                       ║
+║  │ A: HERO  │ B: LIST  │ C: FEAT  │ D: QUOTE │ E: GRID  │                       ║
+║  │          │          │          │          │          │                       ║
+║  │(identycz-│(identycz-│(identycz-│(identycz-│(identycz-│                       ║
+║  │ny układ  │ny układ  │ny układ  │ny układ  │ny układ  │                       ║
+║  │jak wyżej)│jak wyżej)│jak wyżej)│jak wyżej)│jak wyżej)│                       ║
+║  │          │          │          │          │          │                       ║
+║  └──────────┴──────────┴──────────┴──────────┴──────────┘                       ║
+║                                                                                  ║
+╠══════════════════════════════════════════════════════════════════════════════════╣
+║  [NEWSLETTER + FOOTER - bez zmian]                                               ║
+╚══════════════════════════════════════════════════════════════════════════════════╝
+
+📊 PODSUMOWANIE RÓŻNORODNOŚCI LAYOUTÓW
+Sekcja 	Ilość modułów 	Unikalne układy 	Nazwy układów
+PREMIUM 	4 	4 (każdy inny!) 	Dominant Hero, Mosaic Tiles, Featured Video, Magazine Spread
+STANDARD 	6 	6 (każdy inny!) 	L-Shape, Stacked Cards, Split Diagonal, Gallery Masonry, Quote Highlight, Data Dashboard
+COMPACT 	10 	5 (×2 powtórzenia) 	Mini Hero, Stacked List, Featured+Pills, Quote+List, Grid Micro
+TOTAL 	20 	15 unikalnych 	—
+🎨 KLUCZOWE RÓŻNICE MIĘDZY MODUŁAMI
+Cecha 	Moduły się różnią przez:
+Proporcje zdjęć 	16:9, 21:9, 1:1, 3:4, 4:3, 4:5
+Span w gridzie 	1×1, 2×1, 3×1, 1×2, 2×2, 3×2
+Elementy specjalne 	Video, Wykres, Cytat, Quiz, Galeria, Raport PDF, Kalkulator
+Rozmieszczenie 	Hero góra/lewo, Lista prawa/dół, Mozaika, L-kształt
+Orientacja zdjęć 	Poziome wide, Pionowe tall, Kwadratowe
+Gęstość treści 	Od 5 do 11 elementów na moduł
+
+Ta specyfikacja daje PRAWDZIWIE DYNAMICZNY layout Bento Grid, gdzie każdy moduł wygląda inaczej, oko użytkownika podróżuje po różnorodnych formach, a strona jest wizualnie ekscytująca i nowoczesna zgodnie z trendami 2026!

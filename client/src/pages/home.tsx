@@ -6,6 +6,7 @@ import { articles, specializations } from "@/lib/data";
 import { SpecializationModule } from "@/components/SpecializationModule";
 import { OncologyBento, NeurologyBento, CardiologyBento, DiabetologyBento } from "@/components/BentoSpecialization";
 import { PulmonologyBento, RheumatologyBento, GastroenterologyBento, DermatologyBento, PsychiatryBento, EndocrinologyBento } from "@/components/StandardBentoSpecialization";
+import { MiniHeroBento, StackedListBento, FeaturedPillsBento, QuoteListBento, GridMicroBento } from "@/components/CompactBentoSpecialization";
 
 export default function Home() {
   // Helpers to get data
@@ -182,17 +183,36 @@ export default function Home() {
         <div className="h-px w-full bg-gradient-to-r from-transparent via-slate-200 to-transparent mb-16"></div>
 
         {/* LEVEL 3: COMPACT MODULES (5 per row) */}
-        <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-           <SpecializationModule specialization={specializations[10]} variant="compact" image="/images/hero-infectious.jpg" />
-           <SpecializationModule specialization={specializations[11]} variant="compact" image="/images/hero-hematology.jpg" />
-           <SpecializationModule specialization={specializations[12]} variant="compact" image="/images/hero-nephrology.jpg" />
-           <SpecializationModule specialization={specializations[13]} variant="compact" image="/images/hero-anesthesiology.jpg" />
-           <SpecializationModule specialization={specializations[14]} variant="compact" image="/images/hero-allergology.jpg" />
-           <SpecializationModule specialization={specializations[15]} variant="compact" image="/images/hero-urology.jpg" />
-           <SpecializationModule specialization={specializations[16]} variant="compact" image="/images/hero-ophthalmology.jpg" />
-           <SpecializationModule specialization={specializations[17]} variant="compact" image="/images/hero-gynecology.jpg" />
-           <SpecializationModule specialization={specializations[18]} variant="compact" image="/images/hero-orthopedics.jpg" />
-           <SpecializationModule specialization={specializations[19]} variant="compact" image="/images/hero-laryngology.jpg" />
+        <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-20">
+           {/* Variant A: Mini Hero */}
+           <MiniHeroBento specialization={specializations[10]} articles={getBentoArticles(specializations[10], 6)} heroImage="/images/bento-infectious.jpg" />
+           
+           {/* Variant B: Stacked List */}
+           <StackedListBento specialization={specializations[11]} articles={getBentoArticles(specializations[11], 6)} heroImage="/images/bento-hematology.jpg" />
+           
+           {/* Variant C: Featured + Pills */}
+           <FeaturedPillsBento specialization={specializations[12]} articles={getBentoArticles(specializations[12], 6)} heroImage="/images/bento-nephrology.jpg" />
+           
+           {/* Variant D: Quote + List */}
+           <QuoteListBento specialization={specializations[13]} articles={getBentoArticles(specializations[13], 6)} heroImage="/images/bento-anesthesiology.jpg" />
+           
+           {/* Variant E: Grid Micro */}
+           <GridMicroBento specialization={specializations[14]} articles={getBentoArticles(specializations[14], 6)} heroImage="/images/bento-allergology.jpg" />
+           
+           {/* Variant A: Mini Hero */}
+           <MiniHeroBento specialization={specializations[15]} articles={getBentoArticles(specializations[15], 6)} heroImage="/images/bento-urology.jpg" />
+           
+           {/* Variant B: Stacked List */}
+           <StackedListBento specialization={specializations[16]} articles={getBentoArticles(specializations[16], 6)} heroImage="/images/bento-ophthalmology.jpg" />
+           
+           {/* Variant C: Featured + Pills */}
+           <FeaturedPillsBento specialization={specializations[17]} articles={getBentoArticles(specializations[17], 6)} heroImage="/images/bento-gynecology.jpg" />
+           
+           {/* Variant D: Quote + List */}
+           <QuoteListBento specialization={specializations[18]} articles={getBentoArticles(specializations[18], 6)} heroImage="/images/bento-orthopedics.jpg" />
+           
+           {/* Variant E: Grid Micro */}
+           <GridMicroBento specialization={specializations[19]} articles={getBentoArticles(specializations[19], 6)} heroImage="/images/bento-laryngology.jpg" />
         </section>
 
       </main>
