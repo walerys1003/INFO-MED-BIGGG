@@ -177,7 +177,7 @@ export function NewsCard({ article, variant = "standard", className }: NewsCardP
   if (variant === "list") {
     return (
       <div className={cn("group flex items-start gap-4 py-4 border-b border-slate-100 last:border-0 hover:bg-slate-50 transition-colors px-3 rounded-xl -mx-3", className)}>
-         <div className="mt-2 h-2 w-2 rounded-full shrink-0 shadow-sm group-hover:ring-2 ring-offset-2 ring-offset-white transition-all duration-300" style={{ backgroundColor: categoryColor, ringColor: categoryColor }} />
+         <div className="mt-2 h-2 w-2 rounded-full shrink-0 shadow-sm group-hover:ring-2 ring-offset-2 ring-offset-white transition-all duration-300" style={{ backgroundColor: categoryColor, '--tw-ring-color': categoryColor } as React.CSSProperties} />
          <div className="flex flex-col">
             <span className="text-[10px] uppercase font-bold text-[--color-text-muted] mb-1 group-hover:text-[--color-text-primary] transition-colors flex items-center gap-1.5">
               {article.category.name}
