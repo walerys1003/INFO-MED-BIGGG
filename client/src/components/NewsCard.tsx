@@ -101,63 +101,55 @@ export function NewsCard({ article, variant = "standard", className }: NewsCardP
 
   if (variant === "standard") {
     return (
-      <div className={cn("group flex flex-col bg-white rounded-xl overflow-hidden shadow-sm shadow-slate-200/50 border border-slate-100/80 transition-all duration-300 hover:shadow-xl hover:shadow-slate-200/60 hover:-translate-y-1 h-full", className)}>
+      <div className={cn("group flex flex-col bg-white rounded-[2rem] overflow-hidden shadow-[0_2px_20px_-5px_rgba(0,0,0,0.05)] border border-slate-100/50 transition-all duration-500 hover:shadow-[0_8px_30px_-5px_rgba(0,0,0,0.1)] hover:-translate-y-1 h-full", className)}>
         {article.image && (
-          <div className="relative aspect-[16/10] w-full overflow-hidden">
-             {article.type === "video" && (
-                <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full bg-white/30 backdrop-blur-sm text-white shadow-lg group-hover:scale-110 transition-transform border border-white/50">
-                    <Play className="ml-0.5 h-5 w-5 fill-current" />
+          <div className="relative aspect-[4/3] w-full overflow-hidden p-3 pb-0">
+             <div className="relative h-full w-full rounded-3xl overflow-hidden">
+               {article.type === "video" && (
+                  <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
+                    <div className="flex h-14 w-14 items-center justify-center rounded-full bg-white/20 backdrop-blur-md text-white shadow-xl ring-1 ring-white/40 group-hover:scale-110 transition-transform duration-500">
+                      <Play className="ml-1 h-6 w-6 fill-current" />
+                    </div>
                   </div>
-                </div>
-              )}
-            <img 
-              src={article.image} 
-              alt={article.title}
-              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-            />
-            <div className="absolute top-3 left-3">
-              <span 
-                className="inline-block px-2.5 py-1 text-[9px] font-bold uppercase tracking-widest rounded-full bg-white/95 backdrop-blur-sm shadow-sm border border-slate-100"
-                style={{ color: categoryColor }}
-              >
-                {article.category.name}
-              </span>
-            </div>
-            
-            {/* Share overlay on hover */}
-            <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-               <button className="p-2 bg-white/90 backdrop-blur text-slate-700 rounded-full hover:bg-white hover:text-[--color-brand-primary] shadow-sm transition-colors">
-                 <Share2 className="w-3.5 h-3.5" />
-               </button>
-            </div>
+                )}
+              <img 
+                src={article.image} 
+                alt={article.title}
+                className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+              />
+              <div className="absolute top-3 left-3">
+                <span 
+                  className="inline-block px-3 py-1 text-[10px] font-black uppercase tracking-widest rounded-full bg-white/90 backdrop-blur-md shadow-sm"
+                  style={{ color: categoryColor }}
+                >
+                  {article.category.name}
+                </span>
+              </div>
+             </div>
           </div>
         )}
         
-        <div className="flex flex-col p-6 flex-1 relative">
-          {/* Subtle gradient highlight on hover */}
-          <div className="absolute inset-0 bg-gradient-to-br from-transparent to-slate-50/50 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-          
+        <div className="flex flex-col p-6 pt-5 flex-1 relative">
           <div className="relative z-10">
-            <div className="flex items-center justify-between mb-3">
-               <span className="text-[10px] font-bold text-[--color-text-tertiary] uppercase tracking-wide flex items-center bg-slate-100/50 px-2 py-0.5 rounded-full">
-                 <span className="w-1.5 h-1.5 rounded-full mr-2 transition-colors duration-300" style={{ backgroundColor: categoryColor }}></span>
-                 {article.type === "video" ? "Wideo" : "Artykuł"}
-               </span>
-               <span className="text-[10px] font-medium text-[--color-text-muted]">{article.date}</span>
-            </div>
+             <div className="flex items-center gap-2 mb-3">
+                <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: categoryColor }}></span>
+                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                  {article.type === "video" ? "Wideo" : "Artykuł"}
+                </span>
+                <span className="text-slate-300">•</span>
+                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">{article.date}</span>
+             </div>
             
-            <h3 className="text-xl font-bold leading-tight text-[--color-text-primary] mb-3 group-hover:text-[--color-brand-primary] transition-colors font-sans tracking-tight">
+            <h3 className="text-xl md:text-2xl font-black leading-[1.1] text-slate-900 mb-3 group-hover:text-[--color-brand-primary] transition-colors font-sans tracking-tight">
               {article.title}
             </h3>
             
-            <p className="text-[--color-text-secondary] font-serif text-[15px] leading-relaxed line-clamp-3 mb-4">
+            <p className="text-slate-500 font-serif text-[15px] leading-relaxed line-clamp-3 mb-5">
               {article.excerpt}
             </p>
             
-            <div className="flex items-center text-xs font-bold text-[--color-text-muted] group-hover:text-[--color-brand-primary] transition-colors mt-auto pt-2 border-t border-slate-50">
-               <span className="uppercase tracking-wider">Czytaj</span>
-               <ArrowUpRight className="w-3.5 h-3.5 ml-1 opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300" />
+            <div className="flex items-center text-[10px] font-black uppercase tracking-widest text-slate-400 group-hover:text-[--color-brand-primary] transition-colors mt-auto">
+               CZYTAJ DALEJ <ArrowUpRight className="w-3.5 h-3.5 ml-1 opacity-50 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" />
             </div>
           </div>
         </div>

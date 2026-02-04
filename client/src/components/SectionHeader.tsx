@@ -12,22 +12,32 @@ export function SectionHeader({ title, colorVar, className, href = "#" }: Sectio
   const color = `var(${colorVar})`;
   
   return (
-    <div className={cn("flex items-end justify-between border-b mb-8 pb-4 relative", className)} style={{ borderColor: `color-mix(in srgb, ${color}, transparent 80%)` }}>
-      {/* Decorative gradient underline */}
-      <div className="absolute bottom-[-1px] left-0 h-[3px] w-12 rounded-full" style={{ backgroundColor: color }} />
-      
-      <div className="flex items-center gap-3">
-        <div className="w-1.5 h-6 rounded-sm shadow-sm" style={{ backgroundColor: color }} />
-        <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight text-[--color-text-primary] font-sans flex items-center gap-2">
-          INFO MED <span style={{ color: color }} className="opacity-90">{title}</span>
-        </h2>
+    <div className={cn("flex items-end justify-between mb-8 relative group", className)}>
+      <div className="flex items-center gap-4">
+        {/* Modern decorative vertical pill */}
+        <div className="w-1.5 h-10 rounded-full bg-slate-900" />
+        
+        <div className="flex flex-col leading-none">
+          <span className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-0.5 ml-0.5">
+            INFO MED
+          </span>
+          <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tighter text-[--color-text-primary] font-sans flex items-center gap-2">
+            <span style={{ color: color }} className="relative">
+              {title}
+              {/* Abstract underline decoration */}
+              <svg className="absolute -bottom-2 left-0 w-full h-2 opacity-30" viewBox="0 0 100 10" preserveAspectRatio="none">
+                <path d="M0 5 Q 50 10 100 5" fill="none" stroke={color} strokeWidth="2" />
+              </svg>
+            </span>
+          </h2>
+        </div>
       </div>
       
       <a 
         href={href}
-        className="group flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-sm hover:shadow-md hover:border-slate-300 transition-all text-xs font-bold uppercase tracking-wider text-[--color-text-secondary] hover:text-[--color-text-primary]"
+        className="hidden md:flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-100 shadow-sm hover:shadow-md hover:border-slate-200 transition-all text-[10px] font-black uppercase tracking-widest text-[--color-text-tertiary] hover:text-[--color-text-primary] group-hover:-translate-x-1"
       >
-        wszystkie <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" style={{ color: color }} />
+        WSZYSTKIE <div className="w-5 h-5 rounded-full flex items-center justify-center bg-slate-50 border border-slate-100"><ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-0.5" style={{ color: color }} /></div>
       </a>
     </div>
   );
