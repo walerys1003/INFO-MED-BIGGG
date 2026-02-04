@@ -199,18 +199,6 @@ export default function Home() {
         </div>
         
 
-        {/* Remaining Sections Grid - Minimal */}
-         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
-            {specializations.slice(6, 12).map(spec => (
-              <div key={spec.id} className="group bg-white p-6 rounded-3xl border border-slate-100 hover:border-slate-200 hover:shadow-lg transition-all text-center flex flex-col items-center justify-center min-h-[180px]">
-                 <div className="w-12 h-12 rounded-2xl mb-4 flex items-center justify-center text-white shadow-lg group-hover:scale-110 transition-transform" style={{ backgroundColor: `var(${spec.colorVar})` }}>
-                    <span className="font-serif text-2xl italic font-bold">{spec.name[0]}</span>
-                 </div>
-                 <h4 className="font-black text-xs uppercase tracking-wider text-slate-900 mb-2">{spec.name}</h4>
-                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest group-hover:text-[--color-brand-primary] transition-colors">3 nowe art.</span>
-              </div>
-            ))}
-         </div>
 
       </main>
 
