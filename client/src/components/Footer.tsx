@@ -16,7 +16,7 @@ export function Footer() {
             </div>
             
             {/* Links Grid */}
-            <div className="flex-1 grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-12">
+            <div className="flex-1 grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-12">
                {/* Column 1: Produkt */}
                <div className="flex flex-col gap-6">
                   <div className="flex flex-col gap-2">
@@ -32,21 +32,35 @@ export function Footer() {
                   </ul>
                </div>
 
-               {/* Column 2: Firma */}
+               {/* Column 2: Dla Lekarzy */}
                <div className="flex flex-col gap-6">
                   <div className="flex flex-col gap-2">
-                     <h4 className="font-bold text-white text-sm">Firma</h4>
+                     <h4 className="font-bold text-white text-sm">Dla Lekarzy</h4>
+                     <div className="h-px w-full bg-slate-800"></div>
+                  </div>
+                  <ul className="flex flex-col gap-3 text-sm text-slate-400 font-medium">
+                     <li><a href="#" className="hover:text-white transition-colors">Baza Wiedzy</a></li>
+                     <li><a href="#" className="hover:text-white transition-colors">Standardy 2026</a></li>
+                     <li><a href="#" className="hover:text-white transition-colors">Kalkulatory Medyczne</a></li>
+                     <li><a href="#" className="hover:text-white transition-colors">Webinary</a></li>
+                  </ul>
+               </div>
+
+               {/* Column 3: Wydawnictwo */}
+               <div className="flex flex-col gap-6">
+                  <div className="flex flex-col gap-2">
+                     <h4 className="font-bold text-white text-sm">Wydawnictwo</h4>
                      <div className="h-px w-full bg-slate-800"></div>
                   </div>
                   <ul className="flex flex-col gap-3 text-sm text-slate-400 font-medium">
                      <li><a href="#" className="hover:text-white transition-colors">O nas</a></li>
-                     <li><a href="#" className="hover:text-white transition-colors">Kariera</a></li>
-                     <li><a href="#" className="hover:text-white transition-colors">Blog</a></li>
+                     <li><a href="#" className="hover:text-white transition-colors">Redakcja</a></li>
+                     <li><a href="#" className="hover:text-white transition-colors">Reklama</a></li>
                      <li><a href="#" className="hover:text-white transition-colors">Kontakt</a></li>
                   </ul>
                </div>
 
-               {/* Column 3: Prawne */}
+               {/* Column 4: Prawne */}
                <div className="flex flex-col gap-6">
                   <div className="flex flex-col gap-2">
                      <h4 className="font-bold text-white text-sm">Prawne</h4>
