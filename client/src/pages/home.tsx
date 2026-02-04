@@ -89,6 +89,7 @@ export default function Home() {
              <div className="flex flex-col gap-4">
                <NewsCard article={opinionNews} variant="opinion" />
                <NewsCard article={{...opinionNews, id: "op2", author: {name: "dr hab. Jerzy Nowak", title: "Kardiolog", avatar: "/images/doctor-2.png"}, title: "System ukazuje nam efekt myślenia danego"}} variant="opinion" />
+               <NewsCard article={{...opinionNews, id: "op3", author: {name: "prof. Anna Wiśniewska", title: "Onkolog", avatar: "/images/doctor-1.png"}, title: "Przyszłość terapii celowanych w Polsce"}} variant="opinion" />
              </div>
            </div>
            
