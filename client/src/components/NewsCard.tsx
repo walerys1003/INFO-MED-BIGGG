@@ -16,10 +16,59 @@ export function NewsCard({ article, variant = "standard", className }: NewsCardP
   if (variant === "hero") {
     return (
       <div 
-        className={cn("group relative grid grid-cols-1 overflow-hidden rounded-2xl bg-white shadow-xl shadow-slate-200/40 transition-all duration-500 hover:shadow-2xl hover:shadow-slate-300/50 h-full border border-white/50", className)}
+        className={cn("group relative grid grid-cols-1 md:grid-cols-12 overflow-hidden rounded-3xl bg-white shadow-2xl shadow-slate-200/50 transition-all duration-500 hover:shadow-3xl hover:shadow-rose-900/10 h-full border border-slate-100", className)}
         data-testid={`card-hero-${article.id}`}
       >
-        <div className="relative h-full w-full overflow-hidden">
+        {/* Content Side - 5 Cols */}
+        <div className="md:col-span-5 relative flex flex-col justify-between p-8 md:p-10 bg-white z-20 order-2 md:order-1">
+           {/* Subtle texture for text area */}
+           <div className="absolute inset-0 bg-[radial-gradient(#e5e7eb_1px,transparent_1px)] [background-size:16px_16px] opacity-20" />
+           
+           <div className="relative space-y-6">
+             <div className="flex items-center flex-wrap gap-3">
+               {article.isBreaking && (
+                  <span className="flex items-center gap-1.5 bg-rose-600 text-white text-[10px] font-black px-3 py-1 uppercase tracking-wider rounded-full shadow-lg shadow-rose-500/30 animate-pulse">
+                    <span className="w-1.5 h-1.5 rounded-full bg-white"></span>
+                    Na żywo
+                  </span>
+               )}
+               <span 
+                  className="inline-flex items-center px-3 py-1 text-[10px] font-black uppercase tracking-widest rounded-full border shadow-sm transition-colors"
+                  style={{ 
+                    backgroundColor: `color-mix(in srgb, ${categoryColor}, white 95%)`, 
+                    color: categoryColor,
+                    borderColor: `color-mix(in srgb, ${categoryColor}, white 80%)`
+                  }}
+                >
+                  {article.category.name}
+                </span>
+             </div>
+
+             <h2 className="text-3xl md:text-4xl lg:text-5xl font-black leading-[1.05] text-slate-900 font-sans tracking-tight group-hover:text-[--color-brand-primary] transition-colors duration-300">
+               {article.title}
+             </h2>
+             
+             <p className="text-slate-500 font-serif text-lg leading-relaxed line-clamp-3 border-l-2 border-slate-200 pl-4">
+               {article.excerpt}
+             </p>
+           </div>
+
+           <div className="relative mt-8 flex items-center gap-4">
+              <span className="text-xs text-slate-400 flex items-center font-bold uppercase tracking-wide">
+                 <Clock className="w-3.5 h-3.5 mr-1.5 text-slate-300" /> {article.date}
+               </span>
+               <div className="h-px flex-1 bg-slate-100"></div>
+               <button className="flex items-center gap-2 text-xs font-black uppercase tracking-widest text-[--color-brand-primary] group/btn">
+                 Czytaj dalej <ArrowUpRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+               </button>
+           </div>
+        </div>
+
+        {/* Media Side - 7 Cols */}
+        <div className="md:col-span-7 relative h-64 md:h-full overflow-hidden order-1 md:order-2">
+           {/* Angled Divider */}
+           <div className="absolute top-0 bottom-0 -left-12 w-24 bg-white transform -skew-x-12 z-10 hidden md:block border-r border-slate-50"></div>
+           
            {article.type === "video" && (
             <div className="absolute inset-0 z-20 flex items-center justify-center pointer-events-none">
               <div className="flex h-20 w-20 items-center justify-center rounded-full bg-white/10 backdrop-blur-md border border-white/40 text-white shadow-2xl transform transition-all duration-500 group-hover:scale-110 group-hover:bg-[--color-brand-primary] group-hover:border-[--color-brand-primary]">
@@ -32,41 +81,8 @@ export function NewsCard({ article, variant = "standard", className }: NewsCardP
             alt={article.title}
             className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105"
           />
-          
-          {/* Advanced Gradient Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/40 to-transparent z-10" />
-          
-          <div className="absolute top-5 left-5 z-20">
-             <span 
-              className="inline-flex items-center px-3 py-1 text-[10px] font-black text-white uppercase tracking-widest rounded-full backdrop-blur-md border border-white/20 shadow-sm"
-              style={{ backgroundColor: 'rgba(255,255,255,0.1)', borderColor: 'rgba(255,255,255,0.2)' }}
-            >
-              <span className="w-1.5 h-1.5 rounded-full mr-2" style={{ backgroundColor: categoryColor }}></span>
-              {article.category.name}
-            </span>
-          </div>
-
-          <div className="absolute bottom-0 left-0 p-8 w-full z-20">
-             <div className="flex items-center space-x-3 mb-4">
-               {article.isBreaking && (
-                  <span className="flex items-center gap-1.5 bg-red-600/90 backdrop-blur-md text-white text-[10px] font-black px-2.5 py-1 uppercase tracking-wide rounded-full shadow-lg shadow-red-900/40 animate-pulse">
-                    <span className="w-1.5 h-1.5 rounded-full bg-white"></span>
-                    Na żywo
-                  </span>
-               )}
-               <span className="text-xs text-slate-200 flex items-center font-medium px-2 py-0.5 rounded-full border border-white/10 bg-black/20 backdrop-blur-sm">
-                 <Clock className="w-3.5 h-3.5 mr-1.5" /> {article.date}
-               </span>
-             </div>
-             
-             <h2 className="text-3xl md:text-5xl font-extrabold leading-[1.05] text-white mb-5 font-sans tracking-tight drop-shadow-md group-hover:text-red-50 transition-colors">
-               {article.title}
-             </h2>
-             
-             <p className="text-slate-200/90 font-serif text-lg md:text-xl leading-relaxed line-clamp-2 max-w-4xl drop-shadow-sm border-l-2 border-white/30 pl-4">
-               {article.excerpt}
-             </p>
-          </div>
+          {/* Gradient Overlay for Text Visibility on Mobile if needed, or just style */}
+          <div className="absolute inset-0 bg-gradient-to-t from-slate-900/20 to-transparent pointer-events-none" />
         </div>
       </div>
     );
