@@ -174,19 +174,38 @@ export function NewsCard({ article, variant = "standard", className }: NewsCardP
   if (variant === "compact") {
     return (
       <div className={cn("group flex flex-col bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 h-full border border-slate-100", className)}>
+         {/* Optional Image */}
+         {article.image && (
+            <div className="relative aspect-[16/9] w-full overflow-hidden">
+               <img src={article.image} alt={article.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+               {article.type === "video" && (
+                  <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                     <div className="w-8 h-8 bg-white/20 backdrop-blur rounded-full flex items-center justify-center">
+                        <Play className="w-4 h-4 text-white fill-current" />
+                     </div>
+                  </div>
+               )}
+            </div>
+         )}
+
          <div className="flex flex-col p-4 relative h-full">
             <div className="flex items-center gap-2 mb-2">
-              <span className="w-1 h-1 rounded-full" style={{ backgroundColor: categoryColor }}></span>
-              <span className="text-[8px] font-black text-slate-400 uppercase tracking-wider">{article.category.name}</span>
+              <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: categoryColor }}></span>
+              <span className="text-[9px] font-black text-slate-400 uppercase tracking-wider">{article.category.name}</span>
             </div>
             
             <h3 className="text-sm font-bold leading-snug text-slate-900 mb-2 group-hover:text-[--color-brand-primary] transition-colors font-sans line-clamp-2">
               {article.title}
             </h3>
+
+            {/* Added Excerpt */}
+            <p className="text-xs text-slate-500 line-clamp-3 mb-3 leading-relaxed opacity-90">
+               {article.excerpt}
+            </p>
             
             <div className="mt-auto pt-2 flex items-center justify-between border-t border-slate-50">
-               <span className="text-[9px] text-slate-400 font-medium">{article.date}</span>
-               <ArrowUpRight className="w-3 h-3 text-slate-300 group-hover:text-[--color-brand-primary]" />
+               <span className="text-[9px] text-slate-400 font-bold uppercase tracking-wider">{article.date}</span>
+               <ArrowUpRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-[--color-brand-primary] transition-colors" />
             </div>
          </div>
       </div>
