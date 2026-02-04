@@ -1,4 +1,5 @@
-import { Header, Footer } from "@/components/Layout";
+import { Header } from "@/components/Layout";
+import { Footer } from "@/components/Footer";
 import { NewsCard } from "@/components/NewsCard";
 import { SectionHeader } from "@/components/SectionHeader";
 import { articles, specializations } from "@/lib/data";
