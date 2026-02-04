@@ -127,41 +127,41 @@ export default function Home() {
         </section>
 
         {/* --- PREMIUM BENTO GRID SPECIALIZATIONS (Level 1) --- */}
-        <div className="space-y-24 mb-24">
+        <div className="space-y-12 mb-24">
            
-           <div className="flex items-center justify-center gap-4 mb-12">
+           <div className="flex items-center justify-center gap-4 mb-8">
               <span className="w-8 h-px bg-slate-300"></span>
               <h2 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400">Przegląd Specjalizacji Premium</h2>
               <span className="w-8 h-px bg-slate-300"></span>
            </div>
 
-           {/* 1. ONCOLOGY - Dominant Hero */}
-           <OncologyBento 
-             specialization={specializations[0]} 
-             articles={getBentoArticles(specializations[0], 7)} 
-             heroImage="/images/hero-oncology.jpg" 
-           />
-
-           {/* 2. NEUROLOGY - Mosaic Tiles */}
-           <NeurologyBento 
-             specialization={specializations[2]} 
-             articles={getBentoArticles(specializations[2], 8)} 
-             heroImage="/images/hero-neurology.jpg" 
-           />
+           {/* ROW 1: Oncology + Neurology */}
+           <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 lg:gap-12">
+             <OncologyBento 
+               specialization={specializations[0]} 
+               articles={getBentoArticles(specializations[0], 7)} 
+               heroImage="/images/hero-oncology.jpg" 
+             />
+             <NeurologyBento 
+               specialization={specializations[2]} 
+               articles={getBentoArticles(specializations[2], 8)} 
+               heroImage="/images/hero-neurology.jpg" 
+             />
+           </div>
            
-           {/* 3. CARDIOLOGY - Featured + Grid */}
-           <CardiologyBento 
-             specialization={specializations[1]} 
-             articles={getBentoArticles(specializations[1], 5)} 
-             heroImage="/images/hero-cardiology.jpg" 
-           />
-
-           {/* 4. DIABETOLOGY - Magazine Spread */}
-           <DiabetologyBento 
-             specialization={specializations[3]} 
-             articles={getBentoArticles(specializations[3], 7)} 
-             heroImage="/images/hero-diabetology.jpg" 
-           />
+           {/* ROW 2: Cardiology + Diabetology */}
+           <div className="grid grid-cols-1 xl:grid-cols-2 gap-8 lg:gap-12">
+             <CardiologyBento 
+               specialization={specializations[1]} 
+               articles={getBentoArticles(specializations[1], 5)} 
+               heroImage="/images/hero-cardiology.jpg" 
+             />
+             <DiabetologyBento 
+               specialization={specializations[3]} 
+               articles={getBentoArticles(specializations[3], 7)} 
+               heroImage="/images/hero-diabetology.jpg" 
+             />
+           </div>
 
         </div>
 
