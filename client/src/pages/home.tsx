@@ -6,20 +6,7 @@ import { articles, specializations } from "@/lib/data";
 import { SpecializationModule } from "@/components/SpecializationModule";
 import { OncologyBento, NeurologyBento, CardiologyBento, DiabetologyBento } from "@/components/BentoSpecialization";
 import { PulmonologyBento, RheumatologyBento, GastroenterologyBento, DermatologyBento, PsychiatryBento, EndocrinologyBento } from "@/components/StandardBentoSpecialization";
-import { 
-  EditorialClassicBento, 
-  NewsWireBento, 
-  MediaFocusBento, 
-  OpinionColumnBento,
-  StatFocusBento,
-  ProfileCardBento,
-  TimelineBento,
-  GalleryGridBento,
-  QuoteBigBento,
-  DownloadResourceBento,
-  LiveFeedBento,
-  EventCalendarBento
-} from "@/components/CompactBentoSpecialization";
+import { EditorialClassicBento, NewsWireBento, MediaLightBento, OpinionColumnBento } from "@/components/CompactBentoSpecialization";
 
 export default function Home() {
   // Helpers to get data
@@ -195,97 +182,75 @@ export default function Home() {
 
         <div className="h-px w-full bg-gradient-to-r from-transparent via-slate-200 to-transparent mb-16"></div>
 
-        {/* LEVEL 3: COMPACT MODULES (4 per row - MAX DIVERSITY) */}
-        <div className="mb-24">
-           <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-6 ml-2">Strefa Specjalistyczna</h3>
-           <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* LEVEL 3: COMPACT MODULES (4 per row - TVM24 STYLE) */}
+        <section className="bg-white p-6 md:p-8 rounded-xl shadow-sm border border-slate-100 mb-24">
+           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
              
-             {/* 1. INFEKCJOLOGIA - Editorial Classic */}
+             {/* Row 1 */}
              <EditorialClassicBento 
                specialization={specializations[10]} 
                articles={getBentoArticles(specializations[10], 4)} 
                heroImage="/images/bento-infectious.jpg" 
              />
              
-             {/* 2. HEMATOLOGIA - News Wire */}
              <NewsWireBento 
                specialization={specializations[11]} 
                articles={getBentoArticles(specializations[11], 5)} 
-               heroImage="" 
+               heroImage="/images/bento-hematology.jpg" 
              />
              
-             {/* 3. NEFROLOGIA - Media Focus */}
-             <MediaFocusBento 
+             <MediaLightBento 
                specialization={specializations[12]} 
                articles={getBentoArticles(specializations[12], 4)} 
                heroImage="/images/bento-nephrology.jpg" 
              />
              
-             {/* 4. ANESTEZJOLOGIA - Opinion Column */}
              <OpinionColumnBento 
                specialization={specializations[13]} 
                articles={getBentoArticles(specializations[13], 4)} 
-               heroImage="" 
+               heroImage="/images/bento-anesthesiology.jpg" 
              />
              
-             {/* 5. ALERGOLOGIA - Stat Focus */}
-             <StatFocusBento 
+             {/* Row 2 */}
+             <MediaLightBento 
                specialization={specializations[14]} 
                articles={getBentoArticles(specializations[14], 4)} 
-               heroImage="" 
+               heroImage="/images/bento-allergology.jpg" 
              />
              
-             {/* 6. UROLOGIA - Profile Card */}
-             <ProfileCardBento 
+             <EditorialClassicBento 
                specialization={specializations[15]} 
                articles={getBentoArticles(specializations[15], 4)} 
-               heroImage="" 
+               heroImage="/images/bento-urology.jpg" 
              />
              
-             {/* 7. OFTALMOLOGIA - Timeline */}
-             <TimelineBento 
+             <OpinionColumnBento 
                specialization={specializations[16]} 
                articles={getBentoArticles(specializations[16], 4)} 
-               heroImage="" 
+               heroImage="/images/bento-ophthalmology.jpg" 
              />
              
-             {/* 8. GINEKOLOGIA - Gallery Grid */}
-             <GalleryGridBento 
+             <NewsWireBento 
                specialization={specializations[17]} 
                articles={getBentoArticles(specializations[17], 5)} 
-               heroImage="" 
+               heroImage="/images/bento-gynecology.jpg" 
              />
              
-             {/* 9. ORTOPEDIA - Quote Big */}
-             <QuoteBigBento 
+             {/* Row 3 (Partial - 2 items) */}
+             <NewsWireBento 
                specialization={specializations[18]} 
                articles={getBentoArticles(specializations[18], 5)} 
-               heroImage="" 
+               heroImage="/images/bento-orthopedics.jpg" 
              />
              
-             {/* 10. LARYNGOLOGIA - Download Resource */}
-             <DownloadResourceBento 
+             <EditorialClassicBento 
                specialization={specializations[19]} 
                articles={getBentoArticles(specializations[19], 4)} 
-               heroImage="" 
+               heroImage="/images/bento-laryngology.jpg" 
              />
 
-             {/* 11. CHIRURGIA - Live Feed (New) */}
-             <LiveFeedBento 
-               specialization={specializations[20]} 
-               articles={getBentoArticles(specializations[20], 4)} 
-               heroImage="" 
-             />
-
-             {/* 12. RADIOLOGIA - Event Calendar (New) */}
-             <EventCalendarBento 
-               specialization={specializations[21]} 
-               articles={getBentoArticles(specializations[21], 4)} 
-               heroImage="" 
-             />
-
-           </section>
-        </div>
+           </div>
+        </section>
 
       </main>
 
