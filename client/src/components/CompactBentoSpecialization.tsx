@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronRight, Play, Quote, Activity, TrendingUp, Calendar, FileText, User, Star } from "lucide-react";
+import { ArrowRight, Play, FileText, TrendingUp, Calendar, MessageSquare, ChevronRight, Clock } from "lucide-react";
 import { Specialization, Article } from "@/lib/data";
 
 interface BentoProps {
@@ -7,45 +7,44 @@ interface BentoProps {
   heroImage: string;
 }
 
-// VARIANT 1: "GRAPHIC HERO" - Bold Image Focus
-export function GraphicHeroBento({ specialization, articles, heroImage }: BentoProps) {
-  const color = `var(${specialization.colorVar})`;
+// VARIANT 1: "EDITORIAL CLASSIC" - Clean, white, newspaper style
+// Replaces GraphicHero for a more sophisticated, light look
+export function EditorialClassicBento({ specialization, articles, heroImage }: BentoProps) {
   const mainArticle = articles[0];
-  const subArticles = articles.slice(1, 3);
+  const listArticles = articles.slice(1, 4);
 
   return (
-    <div className="flex flex-col h-full bg-white rounded-2xl overflow-hidden border border-slate-100 hover:shadow-xl transition-all duration-300 group">
-      {/* Header */}
-      <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
-         <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: color }}></span>
-            <h3 className="text-[10px] font-black uppercase tracking-widest text-slate-900">{specialization.name}</h3>
-         </div>
-         <ArrowRight className="w-3 h-3 text-slate-400 group-hover:text-slate-900 transition-colors" />
+    <div className="flex flex-col h-full bg-white border-r border-slate-100 last:border-r-0 pr-4 group">
+      {/* Header - Minimalist */}
+      <div className="flex items-center gap-2 mb-3 pb-2 border-b border-slate-100">
+         <span className="w-2 h-2 rounded-full bg-rose-600"></span>
+         <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-900">{specialization.name}</h3>
       </div>
 
-      {/* Hero Image Area */}
-      <div className="relative h-48 overflow-hidden">
-         <img src={heroImage} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent"></div>
-         <div className="absolute bottom-0 left-0 p-4">
-            <span className="inline-block px-2 py-0.5 rounded-md bg-white/20 backdrop-blur text-white text-[8px] font-black uppercase tracking-widest mb-2 border border-white/10">
-               Breaking
-            </span>
-            <h4 className="text-sm font-black text-white leading-snug line-clamp-3 mb-1">
-               {mainArticle.title}
-            </h4>
+      {/* Main Story */}
+      <div className="mb-4 group-hover:opacity-90 transition-opacity cursor-pointer">
+         <div className="aspect-[3/2] w-full overflow-hidden mb-3 relative">
+            <img src={heroImage} className="w-full h-full object-cover" />
+            <div className="absolute bottom-0 left-0 bg-rose-600 text-white text-[8px] font-bold px-1.5 py-0.5 uppercase tracking-widest">
+               Raport
+            </div>
          </div>
+         <h4 className="text-sm font-bold text-slate-900 leading-tight mb-2 group-hover:text-rose-700 transition-colors font-serif">
+            {mainArticle.title}
+         </h4>
+         <p className="text-[10px] text-slate-500 line-clamp-2 leading-relaxed">
+            {mainArticle.excerpt}
+         </p>
       </div>
 
-      {/* List Area */}
-      <div className="p-2 flex-1 flex flex-col gap-1 bg-slate-50/30">
-         {subArticles.map((article, idx) => (
-            <div key={idx} className="flex items-start gap-2 p-2 hover:bg-white rounded-lg transition-colors cursor-pointer group/item">
-               <span className="text-[8px] font-bold text-slate-300 mt-0.5 min-w-[12px]">{idx + 1}.</span>
-               <p className="text-[9px] font-bold text-slate-700 leading-snug line-clamp-2 group-hover/item:text-[--color-brand-primary]">
+      {/* Clean List */}
+      <div className="mt-auto space-y-3 pt-3 border-t border-slate-100">
+         {listArticles.map((article, idx) => (
+            <div key={idx} className="flex items-start gap-2 group/item cursor-pointer">
+               <span className="text-[10px] text-rose-500 font-bold mt-0.5">›</span>
+               <h5 className="text-[10px] font-medium text-slate-700 leading-snug group-hover/item:text-slate-900 group-hover/item:underline decoration-slate-300 underline-offset-2">
                   {article.title}
-               </p>
+               </h5>
             </div>
          ))}
       </div>
@@ -53,141 +52,121 @@ export function GraphicHeroBento({ specialization, articles, heroImage }: BentoP
   );
 }
 
-// VARIANT 2: "DATA STACK" - Information Dense
-export function DataStackBento({ specialization, articles }: BentoProps) {
-  const color = `var(${specialization.colorVar})`;
-  const list = articles.slice(0, 4);
+// VARIANT 2: "NEWS WIRE" - Dense text list with timestamps
+// Replaces DataStack for a cleaner, wire-service feel
+export function NewsWireBento({ specialization, articles }: BentoProps) {
+  const list = articles.slice(0, 5);
 
   return (
-    <div className="flex flex-col h-full bg-white rounded-2xl overflow-hidden border border-slate-100 hover:shadow-xl transition-all duration-300 group">
-      {/* Header */}
-      <div className="px-4 py-3 border-b border-slate-100 flex items-center justify-between">
-         <div className="flex items-center gap-2">
-            <div className="w-2 h-2 rounded-full" style={{ backgroundColor: color }}></div>
-            <h3 className="text-[10px] font-black uppercase tracking-widest text-slate-900">{specialization.name}</h3>
-         </div>
-         <div className="text-[8px] font-bold text-slate-400 bg-slate-100 px-1.5 py-0.5 rounded">LIVE</div>
+    <div className="flex flex-col h-full bg-white border-r border-slate-100 last:border-r-0 pr-4 group">
+      <div className="flex items-center gap-2 mb-3 pb-2 border-b border-slate-100">
+         <span className="w-2 h-2 rounded-full bg-slate-300 group-hover:bg-rose-600 transition-colors"></span>
+         <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-900">{specialization.name}</h3>
+         <span className="ml-auto text-[8px] font-bold text-slate-400 uppercase">24h</span>
       </div>
 
-      {/* Content */}
-      <div className="flex-1 p-1">
+      <div className="flex flex-col gap-0">
          {list.map((article, idx) => (
-            <div key={idx} className="p-3 border-b border-slate-50 last:border-0 hover:bg-slate-50 rounded-xl transition-colors cursor-pointer group/item flex gap-3">
-               <div className="flex flex-col items-center justify-center w-8 h-8 rounded-lg bg-slate-100 shrink-0 text-slate-400 group-hover/item:bg-white group-hover/item:shadow-sm transition-all">
-                  <FileText className="w-3.5 h-3.5" />
+            <div key={idx} className="py-2.5 border-b border-slate-50 last:border-0 group/item cursor-pointer hover:bg-slate-50/50 -mx-2 px-2 rounded-md transition-colors">
+               <div className="flex items-center gap-2 mb-1">
+                  <span className="text-[8px] font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1">
+                     <Clock className="w-2.5 h-2.5" />
+                     {idx === 0 ? "14:30" : idx === 1 ? "12:15" : "Wczoraj"}
+                  </span>
+                  {idx === 0 && <span className="text-[7px] font-black text-rose-600 bg-rose-50 px-1 rounded uppercase">Pilne</span>}
                </div>
-               <div className="min-w-0">
-                  <h4 className="text-[10px] font-bold text-slate-900 leading-snug line-clamp-2 mb-1 group-hover/item:text-[--color-brand-primary]">
-                     {article.title}
-                  </h4>
-                  <div className="flex items-center gap-2">
-                     <span className="text-[8px] font-medium text-slate-400 uppercase">{idx === 0 ? "2h" : "1d"} temu</span>
-                     {idx === 0 && <span className="w-1 h-1 rounded-full bg-red-500 animate-pulse"></span>}
-                  </div>
-               </div>
+               <h4 className="text-[11px] font-bold text-slate-900 leading-snug group-hover/item:text-rose-700 transition-colors">
+                  {article.title}
+               </h4>
             </div>
          ))}
       </div>
 
-      {/* Footer Action */}
-      <div className="p-3 bg-slate-50 border-t border-slate-100">
-         <button className="w-full py-1.5 rounded-lg border border-slate-200 bg-white text-[9px] font-black uppercase tracking-widest text-slate-500 hover:text-slate-900 hover:border-slate-300 transition-colors flex items-center justify-center gap-2">
-            Więcej Raportów <ArrowRight className="w-3 h-3" />
-         </button>
-      </div>
+      <button className="mt-auto pt-3 text-left text-[9px] font-black uppercase tracking-widest text-slate-400 hover:text-rose-600 transition-colors flex items-center gap-1 group/btn">
+         Więcej informacji <ChevronRight className="w-3 h-3 group-hover/btn:translate-x-1 transition-transform" />
+      </button>
     </div>
   );
 }
 
-// VARIANT 3: "VISUAL TYPO" - Typography & Gradient Focus
-export function VisualTypoBento({ specialization, articles, heroImage }: BentoProps) {
-  const color = `var(${specialization.colorVar})`;
+// VARIANT 3: "MEDIA LIGHT" - Video/Image focus, light theme
+// Replaces VisualTypo (the dark one) with a white/light version
+export function MediaLightBento({ specialization, articles, heroImage }: BentoProps) {
   const mainArticle = articles[0];
   const subList = articles.slice(1, 3);
 
   return (
-    <div className="flex flex-col h-full bg-slate-900 rounded-2xl overflow-hidden relative group hover:shadow-2xl hover:shadow-[--color-brand-primary]/20 transition-all duration-300">
-       <div className="absolute inset-0">
-          <img src={heroImage} className="w-full h-full object-cover opacity-20 mix-blend-overlay grayscale group-hover:grayscale-0 transition-all duration-700" />
-          <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-900/90 to-slate-900/60"></div>
-       </div>
+    <div className="flex flex-col h-full bg-white border-r border-slate-100 last:border-r-0 pr-4 group">
+       <div className="flex items-center gap-2 mb-3 pb-2 border-b border-slate-100">
+         <span className="w-2 h-2 rounded-full bg-slate-300 group-hover:bg-rose-600 transition-colors"></span>
+         <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-900">{specialization.name}</h3>
+      </div>
        
-       <div className="relative z-10 flex flex-col h-full p-5">
-          <div className="flex items-center justify-between mb-6">
-             <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-white/50 border-b border-white/10 pb-1">
-                {specialization.name}
-             </h3>
-             <Activity className="w-3 h-3 text-[--color-brand-primary]" />
+       <div className="relative aspect-video w-full overflow-hidden mb-4 group/img cursor-pointer">
+          <img src={heroImage} className="w-full h-full object-cover transition-transform duration-700 group-hover/img:scale-105" />
+          <div className="absolute inset-0 bg-black/10 group-hover/img:bg-transparent transition-colors"></div>
+          <div className="absolute bottom-2 right-2 w-8 h-8 bg-white/90 backdrop-blur rounded flex items-center justify-center shadow-sm group-hover/img:scale-110 transition-transform">
+             <Play className="w-4 h-4 text-rose-600 fill-current ml-0.5" />
           </div>
+       </div>
 
-          <div className="mb-auto">
-             <span className="text-[8px] font-black text-[--color-brand-primary] uppercase tracking-widest mb-2 block">Temat Dnia</span>
-             <h4 className="text-lg font-black text-white leading-tight mb-3 group-hover:underline decoration-[--color-brand-primary] underline-offset-4 decoration-2">
-                {mainArticle.title}
-             </h4>
-             <p className="text-[10px] text-slate-400 line-clamp-2 leading-relaxed">
-                {mainArticle.excerpt}
-             </p>
-          </div>
+       <div className="mb-4">
+          <h4 className="text-sm font-bold text-slate-900 leading-tight mb-2 group-hover:text-rose-700 transition-colors">
+             {mainArticle.title}
+          </h4>
+       </div>
 
-          <div className="mt-6 pt-4 border-t border-white/10 space-y-3">
-             {subList.map((article, idx) => (
-                <div key={idx} className="flex items-center justify-between group/row cursor-pointer">
-                   <p className="text-[9px] font-bold text-slate-300 truncate pr-2 group-hover/row:text-white transition-colors">
-                      {article.title}
-                   </p>
-                   <ArrowRight className="w-3 h-3 text-slate-600 group-hover/row:text-white transition-colors shrink-0" />
+       <div className="mt-auto space-y-2 pt-2 border-t border-slate-100">
+          {subList.map((article, idx) => (
+             <div key={idx} className="flex items-center gap-3 group/row cursor-pointer py-1">
+                <div className="w-10 h-8 bg-slate-100 rounded overflow-hidden shrink-0 grayscale group-hover/row:grayscale-0 transition-all">
+                   <img src={`https://source.unsplash.com/random/100x100?medical,${idx}`} className="w-full h-full object-cover" />
                 </div>
-             ))}
-          </div>
+                <p className="text-[10px] font-medium text-slate-600 leading-tight line-clamp-2 group-hover/row:text-slate-900">
+                   {article.title}
+                </p>
+             </div>
+          ))}
        </div>
     </div>
   );
 }
 
-// VARIANT 4: "SPLIT DOSE" - 50/50 Image & Content
-export function SplitDoseBento({ specialization, articles, heroImage }: BentoProps) {
-  const color = `var(${specialization.colorVar})`;
-  const topArticle = articles[0];
-  const bottomArticle = articles[1];
+// VARIANT 4: "OPINION COLUMN" - Clean typography focus
+// Replaces SplitDose for a more editorial look
+export function OpinionColumnBento({ specialization, articles }: BentoProps) {
+  const mainArticle = articles[0];
+  const list = articles.slice(1, 4);
 
   return (
-    <div className="flex flex-col h-full bg-white rounded-2xl overflow-hidden border border-slate-100 hover:shadow-xl transition-all duration-300 group">
-       {/* Top Half - Image */}
-       <div className="h-1/2 relative overflow-hidden bg-slate-100 group cursor-pointer">
-          <img src={heroImage} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-          <div className="absolute top-3 left-3">
-             <span className="px-2 py-1 bg-white text-slate-900 text-[8px] font-black uppercase tracking-widest rounded shadow-sm">
-               {specialization.name}
-             </span>
-          </div>
-          <div className="absolute bottom-3 left-3 right-3">
-             <h4 className="text-xs font-black text-white leading-tight line-clamp-2">
-                {topArticle.title}
-             </h4>
+    <div className="flex flex-col h-full bg-white border-r border-slate-100 last:border-r-0 pr-4 group">
+       <div className="flex items-center gap-2 mb-3 pb-2 border-b border-slate-100">
+         <span className="w-2 h-2 rounded-full bg-slate-300 group-hover:bg-rose-600 transition-colors"></span>
+         <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-slate-900">{specialization.name}</h3>
+      </div>
+
+       <div className="bg-slate-50 p-4 rounded-none border-l-2 border-rose-500 mb-4 cursor-pointer hover:bg-slate-100 transition-colors">
+          <span className="text-[8px] font-black uppercase tracking-widest text-rose-600 mb-1 block">Analiza Eksperta</span>
+          <h4 className="text-xs font-bold text-slate-900 leading-snug mb-2 font-serif">
+             "{mainArticle.title}"
+          </h4>
+          <div className="flex items-center gap-2 mt-2">
+             <div className="w-6 h-6 rounded-full bg-slate-200 overflow-hidden">
+                <img src="https://source.unsplash.com/random/100x100?doctor" className="w-full h-full object-cover" />
+             </div>
+             <span className="text-[9px] font-medium text-slate-500">Dr hab. Medyk</span>
           </div>
        </div>
 
-       {/* Bottom Half - Clean List */}
-       <div className="h-1/2 p-4 flex flex-col justify-between bg-white">
-          <div className="mb-2">
-             <span className="text-[8px] font-bold text-slate-400 uppercase tracking-widest mb-1 block">Wkrótce</span>
-             <h4 className="text-xs font-bold text-slate-900 leading-tight line-clamp-3 group-hover:text-[--color-brand-primary] transition-colors cursor-pointer">
-                {bottomArticle.title}
-             </h4>
-          </div>
-          
-          <div className="flex items-center gap-2 mt-auto">
-             <div className="flex -space-x-1">
-                {[1,2,3].map(i => (
-                   <div key={i} className="w-5 h-5 rounded-full bg-slate-100 border border-white flex items-center justify-center text-[8px] font-bold text-slate-400">
-                      {i}
-                   </div>
-                ))}
+       <div className="flex flex-col gap-2 mt-auto">
+          {list.map((article, idx) => (
+             <div key={idx} className="group/item cursor-pointer border-b border-slate-50 pb-2 last:border-0 last:pb-0">
+                <h5 className="text-[10px] font-bold text-slate-800 leading-snug group-hover/item:text-rose-700 transition-colors mb-0.5">
+                   {article.title}
+                </h5>
+                <span className="text-[8px] text-slate-400">Komentarz • {idx === 0 ? "2h temu" : "1d temu"}</span>
              </div>
-             <span className="text-[8px] font-bold text-slate-400">+12 Art.</span>
-          </div>
+          ))}
        </div>
     </div>
   );
