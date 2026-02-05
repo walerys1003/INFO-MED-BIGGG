@@ -141,16 +141,6 @@ export function MultimediaHub() {
           ))}
         </div>
 
-        <div className="p-4 pt-0">
-            <div className="bg-slate-900 rounded-xl p-4 relative overflow-hidden group border border-slate-800">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-[--color-brand-primary] blur-3xl opacity-20 group-hover:opacity-30 transition-opacity"></div>
-            <p className="text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1 relative z-10">Premium</p>
-            <h4 className="text-[12px] font-black text-white leading-tight relative z-10">Dostęp do bazy ponad 5000+ materiałów wideo</h4>
-            <button className="mt-3 w-full bg-white text-slate-900 text-[9px] font-black py-2 rounded-lg hover:bg-slate-50 transition-colors uppercase tracking-wider relative z-10">
-              Odblokuj dostęp
-            </button>
-          </div>
-        </div>
       </div>
     </div>
   );
