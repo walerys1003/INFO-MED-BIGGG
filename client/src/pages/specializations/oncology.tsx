@@ -15,6 +15,7 @@ import { OncologyCaseStudies } from "@/components/oncology/OncologyCaseStudies";
 import { OncologyMedicalInsights } from "@/components/oncology/OncologyMedicalInsights";
 import { OncologyVideoHub } from "@/components/oncology/OncologyVideoHub";
 import { OncologyInfographics } from "@/components/oncology/OncologyInfographics";
+import { OncologyPartnerZones } from "@/components/oncology/OncologyPartnerZones";
 import { OncologySubscription } from "@/components/oncology/OncologySubscription";
 
 // Data for Oncology Page (Hero Section)
@@ -274,7 +275,10 @@ export default function OncologyPage() {
         {/* 9. INFOGRAPHICS (NEW) */}
         <OncologyInfographics />
 
-        {/* 10. SUBSCRIPTION (NEW) */}
+        {/* 10. PARTNER ZONES (NEW) */}
+        <OncologyPartnerZones />
+
+        {/* 11. SUBSCRIPTION (NEW) */}
         <OncologySubscription />
 
       </main>

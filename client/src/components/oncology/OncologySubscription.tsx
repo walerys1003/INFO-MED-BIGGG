@@ -49,6 +49,55 @@ export function OncologySubscription() {
                   </div>
                </div>
 
+               {/* Advanced Options */}
+               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                 {/* Frequency */}
+                 <div>
+                    <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 block">Częstotliwość</label>
+                    <div className="space-y-2">
+                       {['Natychmiast (ważne)', 'Codziennie o 7:00', 'Raz w tygodniu (Poniedziałek)', 'Raz w miesiącu'].map((freq, idx) => (
+                          <label key={idx} className="flex items-center gap-2 cursor-pointer group">
+                             <input type="radio" name="freq" defaultChecked={idx === 1} className="accent-[#C41E3A] w-4 h-4" />
+                             <span className="text-xs font-bold text-slate-600 group-hover:text-slate-900 transition-colors">{freq}</span>
+                          </label>
+                       ))}
+                    </div>
+                 </div>
+
+                 {/* Channels & Format */}
+                 <div className="space-y-6">
+                    <div>
+                       <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 block">Kanały</label>
+                       <div className="flex flex-wrap gap-4">
+                          <label className="flex items-center gap-2 cursor-pointer group">
+                             <input type="checkbox" defaultChecked className="accent-[#C41E3A] w-4 h-4 rounded" />
+                             <span className="text-xs font-bold text-slate-600 group-hover:text-slate-900">Email</span>
+                          </label>
+                          <label className="flex items-center gap-2 cursor-pointer group">
+                             <input type="checkbox" className="accent-[#C41E3A] w-4 h-4 rounded" />
+                             <span className="text-xs font-bold text-slate-600 group-hover:text-slate-900">Push</span>
+                          </label>
+                          <label className="flex items-center gap-2 cursor-pointer group">
+                             <input type="checkbox" className="accent-[#C41E3A] w-4 h-4 rounded" />
+                             <span className="text-xs font-bold text-slate-600 group-hover:text-slate-900">SMS (pilne)</span>
+                          </label>
+                       </div>
+                    </div>
+
+                    <div>
+                       <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 block">Format Treści</label>
+                       <div className="flex flex-wrap gap-3">
+                          {['Artykuły', 'Video', 'Podcast', 'Raporty', 'Case Study'].map((format) => (
+                             <label key={format} className="flex items-center gap-2 cursor-pointer group">
+                                <input type="checkbox" defaultChecked className="accent-[#C41E3A] w-4 h-4 rounded" />
+                                <span className="text-xs font-bold text-slate-600 group-hover:text-slate-900">{format}</span>
+                             </label>
+                          ))}
+                       </div>
+                    </div>
+                 </div>
+               </div>
+
                <div className="pt-4 flex flex-col md:flex-row items-center gap-6">
                   <button type="button" className="w-full md:w-auto bg-[#C41E3A] hover:bg-[#8B0000] text-white px-8 py-4 rounded-xl text-xs font-black uppercase tracking-widest transition-colors shadow-lg shadow-red-900/20 flex items-center justify-center gap-2">
                      <Mail className="w-4 h-4" /> Zapisz się bezpłatnie
