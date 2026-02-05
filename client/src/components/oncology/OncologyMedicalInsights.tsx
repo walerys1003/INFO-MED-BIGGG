@@ -1,125 +1,160 @@
 import { useState } from "react";
-import { Activity, ArrowRight, BarChart, Settings, Share2 } from "lucide-react";
+import { Activity, ArrowRight, BarChart, Settings, Share2, Info, ChevronDown } from "lucide-react";
 
 export function OncologyMedicalInsights() {
   const [activeTab, setActiveTab] = useState("simulator");
 
   return (
-    <section className="py-20 bg-slate-900 text-white relative overflow-hidden">
+    <section className="py-20 bg-[#0F172A] text-white relative overflow-hidden">
       <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')] opacity-10"></div>
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#C41E3A] rounded-full blur-[150px] opacity-20 translate-x-1/2 -translate-y-1/2"></div>
       
       <div className="max-w-[1400px] mx-auto px-4 md:px-6 relative z-10">
-        <div className="flex flex-col md:flex-row items-end justify-between mb-12 gap-6">
+        <div className="flex flex-col md:flex-row items-end justify-between mb-12 gap-6 border-b border-white/10 pb-8">
           <div>
             <span className="text-[#C41E3A] font-bold uppercase tracking-widest text-xs mb-2 block flex items-center gap-2">
-              <Activity className="w-4 h-4" /> AI-Driven Analytics
+              <Activity className="w-4 h-4" /> AI Analytics
             </span>
-            <h2 className="text-3xl md:text-4xl font-black text-white">Medical Insights & Reports</h2>
+            <h2 className="text-3xl md:text-4xl font-black text-white">Medical Insights & Simulator</h2>
           </div>
-          <p className="text-slate-400 text-sm max-w-md md:text-right">
-            Narzędzia wspomagające decyzje kliniczne oparte o analizę Big Data z najnowszych badań klinicznych (2024-2026).
-          </p>
+          <div className="flex gap-4">
+             <button className="text-xs font-bold uppercase tracking-widest text-white border-b-2 border-[#C41E3A] pb-1">Symulator</button>
+             <button className="text-xs font-bold uppercase tracking-widest text-slate-500 hover:text-white pb-1 transition-colors">Raporty 2026</button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           
           {/* Simulator Form (4 cols) */}
-          <div className="lg:col-span-4 bg-white/5 backdrop-blur-md border border-white/10 rounded-3xl p-6">
-             <div className="flex items-center gap-3 mb-6">
-                <div className="w-10 h-10 rounded-full bg-[#C41E3A] flex items-center justify-center shadow-lg shadow-red-900/40">
-                   <Settings className="w-5 h-5 text-white" />
+          <div className="lg:col-span-4 bg-white/5 backdrop-blur-md border border-white/10 rounded-none p-8 relative">
+             <div className="absolute top-0 left-0 w-1 h-full bg-[#C41E3A]"></div>
+             
+             <div className="flex items-center gap-3 mb-8">
+                <div className="w-8 h-8 rounded bg-[#C41E3A] flex items-center justify-center shadow-lg shadow-red-900/40">
+                   <Settings className="w-4 h-4 text-white" />
                 </div>
-                <h3 className="text-xl font-bold">Symulator Terapii</h3>
+                <h3 className="text-lg font-bold">Symulacja Wyników</h3>
              </div>
              
-             <div className="space-y-4 mb-8">
+             <div className="space-y-5 mb-8">
                 <div>
                    <label className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2 block">Typ nowotworu</label>
-                   <select className="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#C41E3A] appearance-none">
-                      <option>Niedrobnokomórkowy rak płuca (NSCLC)</option>
-                      <option>Rak piersi (Breast Cancer)</option>
-                      <option>Czerniak (Melanoma)</option>
-                   </select>
+                   <div className="relative">
+                      <select className="w-full bg-black/40 border border-white/10 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#C41E3A] appearance-none rounded-none font-medium">
+                         <option>Niedrobnokomórkowy rak płuca (NSCLC)</option>
+                         <option>Rak piersi (Breast Cancer)</option>
+                         <option>Czerniak (Melanoma)</option>
+                      </select>
+                      <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                   </div>
                 </div>
+                
                 <div>
                    <label className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2 block">Mutacja wiodąca</label>
-                   <select className="w-full bg-black/20 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-[#C41E3A] appearance-none">
-                      <option>KRAS G12C</option>
-                      <option>EGFR L858R</option>
-                      <option>ALK rearrangement</option>
-                      <option>BRAF V600E</option>
-                   </select>
+                   <div className="relative">
+                      <select className="w-full bg-black/40 border border-white/10 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#C41E3A] appearance-none rounded-none font-medium">
+                         <option>KRAS G12C</option>
+                         <option>EGFR L858R</option>
+                         <option>ALK rearrangement</option>
+                         <option>BRAF V600E</option>
+                      </select>
+                      <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                   </div>
                 </div>
-                <div>
-                   <label className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2 block">Linia leczenia</label>
-                   <div className="grid grid-cols-3 gap-2">
-                      <button className="bg-[#C41E3A] text-white py-2 rounded-lg text-xs font-bold">1. linia</button>
-                      <button className="bg-white/10 hover:bg-white/20 text-slate-300 py-2 rounded-lg text-xs font-bold transition-colors">2. linia</button>
-                      <button className="bg-white/10 hover:bg-white/20 text-slate-300 py-2 rounded-lg text-xs font-bold transition-colors">3.+</button>
+
+                <div className="grid grid-cols-2 gap-4">
+                   <div>
+                      <label className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2 block">Wiek Pacjenta</label>
+                      <input type="number" placeholder="65" className="w-full bg-black/40 border border-white/10 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#C41E3A] rounded-none font-medium" />
+                   </div>
+                   <div>
+                      <label className="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2 block">ECOG</label>
+                      <select className="w-full bg-black/40 border border-white/10 px-4 py-3 text-sm text-white focus:outline-none focus:border-[#C41E3A] appearance-none rounded-none font-medium">
+                         <option>0</option>
+                         <option>1</option>
+                         <option>2+</option>
+                      </select>
                    </div>
                 </div>
              </div>
 
-             <button className="w-full bg-white text-slate-900 hover:bg-slate-200 py-3 rounded-xl text-xs font-black uppercase tracking-widest transition-colors shadow-lg">
-                Generuj Raport AI
+             <button className="w-full bg-[#C41E3A] text-white hover:bg-[#a01830] py-4 text-xs font-black uppercase tracking-widest transition-colors shadow-lg flex items-center justify-center gap-2">
+                Generuj Raport AI <Activity className="w-4 h-4" />
              </button>
           </div>
 
           {/* Results / Chart (8 cols) */}
-          <div className="lg:col-span-8 bg-black/20 backdrop-blur-sm border border-white/5 rounded-3xl p-8 relative overflow-hidden flex flex-col justify-center items-center text-center">
-             <div className="absolute inset-0 bg-gradient-to-br from-[#C41E3A]/10 to-transparent"></div>
+          <div className="lg:col-span-8 bg-black/20 backdrop-blur-sm border border-white/5 p-8 relative overflow-hidden flex flex-col">
              
-             {/* Mock Chart Area */}
-             <div className="relative z-10 w-full max-w-2xl">
-                <div className="flex items-center justify-between mb-8">
-                   <h4 className="text-sm font-bold uppercase tracking-wide text-slate-300">Prognozowane wyniki (Median PFS)</h4>
-                   <button className="text-slate-400 hover:text-white transition-colors"><Share2 className="w-4 h-4" /></button>
+             <div className="flex justify-between items-start mb-8">
+                <div>
+                   <h4 className="text-sm font-bold uppercase tracking-wide text-white mb-1">Prognoza Wyników Klinicznych</h4>
+                   <p className="text-[10px] text-slate-400">Na podstawie 124,000 przypadków z bazy NCI i badań 2024-2026</p>
                 </div>
-                
+                <div className="flex gap-2">
+                   <button className="text-slate-400 hover:text-white p-2 border border-white/10"><Share2 className="w-4 h-4" /></button>
+                   <button className="text-slate-400 hover:text-white p-2 border border-white/10"><Info className="w-4 h-4" /></button>
+                </div>
+             </div>
+
+             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                {/* Chart Area Mockup */}
                 <div className="space-y-6">
-                   {/* Bar 1 */}
                    <div>
                       <div className="flex justify-between text-xs font-bold text-white mb-2">
-                         <span>Sotorasib + Chemo</span>
-                         <span>14.2 mies.</span>
+                         <span>Sotorasib + Chemo (Zalecane)</span>
+                         <span className="text-emerald-400">14.2 mies. PFS</span>
                       </div>
-                      <div className="w-full h-4 bg-white/10 rounded-full overflow-hidden">
-                         <div className="w-[85%] h-full bg-emerald-500 rounded-full shadow-[0_0_15px_rgba(16,185,129,0.5)]"></div>
+                      <div className="w-full h-8 bg-white/5 relative">
+                         <div className="absolute left-0 top-0 h-full bg-emerald-600 w-[85%] flex items-center px-3 text-[10px] font-bold text-white shadow-[0_0_15px_rgba(5,150,105,0.4)]">
+                            HR 0.65
+                         </div>
                       </div>
                    </div>
-                   {/* Bar 2 */}
                    <div>
                       <div className="flex justify-between text-xs font-bold text-slate-400 mb-2">
                          <span>Docetaxel</span>
-                         <span>6.8 mies.</span>
+                         <span>6.8 mies. PFS</span>
                       </div>
-                      <div className="w-full h-4 bg-white/10 rounded-full overflow-hidden">
-                         <div className="w-[40%] h-full bg-slate-500 rounded-full"></div>
+                      <div className="w-full h-8 bg-white/5 relative">
+                         <div className="absolute left-0 top-0 h-full bg-slate-600 w-[40%] flex items-center px-3 text-[10px] font-bold text-slate-300">
+                            Reference
+                         </div>
                       </div>
                    </div>
-                   {/* Bar 3 */}
                    <div>
                       <div className="flex justify-between text-xs font-bold text-slate-400 mb-2">
                          <span>Immunoterapia mono</span>
-                         <span>4.2 mies.</span>
+                         <span>4.2 mies. PFS</span>
                       </div>
-                      <div className="w-full h-4 bg-white/10 rounded-full overflow-hidden">
-                         <div className="w-[25%] h-full bg-slate-600 rounded-full"></div>
+                      <div className="w-full h-8 bg-white/5 relative">
+                         <div className="absolute left-0 top-0 h-full bg-slate-700 w-[25%]"></div>
                       </div>
                    </div>
                 </div>
 
-                <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between">
-                   <div className="text-left">
-                      <p className="text-[10px] text-slate-400 uppercase tracking-widest mb-1">Prawdopodobieństwo sukcesu</p>
-                      <span className="text-2xl font-black text-white">87%</span>
-                      <span className="text-xs text-emerald-400 ml-2 font-bold">Wysokie</span>
+                {/* Key Metrics */}
+                <div className="grid grid-cols-2 gap-4">
+                   <div className="bg-white/5 p-4 border-l-2 border-emerald-500">
+                      <span className="text-[10px] text-slate-400 uppercase tracking-widest block mb-1">Prawdopodobieństwo</span>
+                      <span className="text-3xl font-black text-emerald-400">87%</span>
+                      <span className="text-[10px] text-emerald-600 block mt-1">Skuteczności</span>
                    </div>
-                   <button className="text-[10px] font-bold uppercase tracking-widest text-[#C41E3A] hover:text-white transition-colors flex items-center gap-1">
-                      Zobacz pełną analizę <ArrowRight className="w-3 h-3" />
-                   </button>
+                   <div className="bg-white/5 p-4 border-l-2 border-[#C41E3A]">
+                      <span className="text-[10px] text-slate-400 uppercase tracking-widest block mb-1">Ryzyko AE</span>
+                      <span className="text-3xl font-black text-[#C41E3A]">Gr 3+</span>
+                      <span className="text-[10px] text-red-400 block mt-1">Wymagany monitoring</span>
+                   </div>
                 </div>
+             </div>
+
+             <div className="mt-auto pt-6 border-t border-white/10 flex items-center justify-between">
+                <span className="text-[10px] text-slate-500 italic">
+                   Symulacja ma charakter poglądowy i nie zastępuje decyzji klinicznej lekarza.
+                </span>
+                <button className="text-xs font-bold uppercase tracking-widest text-[#C41E3A] hover:text-white transition-colors flex items-center gap-2">
+                   Pełny raport PDF <ArrowRight className="w-4 h-4" />
+                </button>
              </div>
           </div>
 

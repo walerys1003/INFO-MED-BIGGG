@@ -1,0 +1,70 @@
+📋 SZCZEGÓŁOWA SPECYFIKACJA SEKCJI
+SEKCJA 1: HERO - “ONCOLOGY COMMAND CENTER”
+Element	Specyfikacja
+Tło	Gradient ciemnogranatowy → bordowy (brand onkologii)
+Tytuł	“INFO MED ONKOLOGIA” - font 48px, bold, biały
+Podtytuł	Italic, 18px, szary jasny
+Statystyki	5 pill-badges z liczbami: Artykuły, Video, Podcast, Infografiki, Eksperci
+CTA	2 przyciski: “Subskrybuj” (primary), “Newsletter” (secondary)
+Live widget	Jeśli trwa transmisja - pulsujący czerwony dot + thumbnail
+Trending	Lista 5 pozycji z procentowym wzrostem zainteresowania
+SEKCJA 2: PARTNERZY STRATEGICZNI
+Element	Specyfikacja
+Maksymalnie	3 partnerów (firmy farmaceutyczne)
+Układ	3 karty równej szerokości
+Zawartość karty	Logo (SVG), nazwa roli partnera, CTA “Strefa [Nazwa]”
+Styl	Subtelne tło, border, bez agresywnej reklamy
+Oznaczenie	Dyskretny link “Informacja” wyjaśniający partnerstwo
+SEKCJA 3: EKSPERCI ONKOLOGII
+Element	Specyfikacja
+Karuzela	Horizontal scroll, 12 ekspertów
+Karta eksperta	Zdjęcie (okrągłe), Imię i tytuł, Specjalizacja, Statystyki, Cytat, 3 CTA
+Status online	Zielony dot jeśli ekspert aktywny
+Formularz Q&A	Dropdown wyboru eksperta, temat, textarea, submit
+Odpowiedź	Gwarancja 48h
+SEKCJA 4: CONTENT HUB
+Element	Specyfikacja
+Filtry	Format (radio), Temat (dropdown ×2), Sortowanie (radio)
+Layout	Bento Grid - asymetryczny
+Featured	Duża karta video/artykuł (span 2 kolumny)
+Karty standardowe	Miniatura, tytuł, lead, kategoria, statystyki
+Infinite scroll	“Załaduj więcej” button
+Wytyczne	Osobny pasek z PDF-ami
+SEKCJA 5: INTERAKTYWNE CASE STUDY
+Element	Specyfikacja
+Featured case	Duża karta z grafiką, opisem, CME points
+Progress tracker	Pasek postępu użytkownika, ukończone przypadki
+CME points	Widoczne punkty edukacyjne za każdy case
+Timer	Szacowany czas ukończenia
+Grid przypadków	4-5 mini kart z kolejnymi case studies
+SEKCJA 6: MEDICAL INSIGHTS
+Element	Specyfikacja
+Raporty	Interaktywny wykres (Chart.js), lista raportów
+Symulator	Formularz: typ nowotworu, mutacja, wiek → wynik symulacji
+Wyniki	OS, PFS, prawdopodobieństwo - wizualizacja
+SEKCJA 7: PERSONALIZED ADS
+Element	Specyfikacja
+Format	Oznaczony “Materiał sponsorowany” / “Informacja od partnera”
+Rotacja	Karuzela 3 reklam partnerów
+Zawartość	Logo, kreacja, nazwa leku, linki do ChPL i badań
+Disclaimer	“Materiał przeznaczony wyłącznie dla lekarzy”
+Personalizacja	AI dobiera reklamę do historii przeglądania
+SEKCJA 8: VIDEO HUB
+Element	Specyfikacja
+Filtry	Kategorie: Wywiady, Webinary, Konferencje, Procedury
+Featured video	Duży player z interactive chapters
+Chapters	Klikalne znaczniki czasowe
+Dodatkowe	Pobierz slajdy, Dyskusja, Notatki
+Grid	5 mini thumbnails kolejnych video
+SEKCJA 9: INFOGRAFIKI
+Element	Specyfikacja
+Featured	Duży preview z opcjami pobrania (PNG, PDF)
+Algorytmy	Interaktywne flowcharty - klikalne węzły
+Galeria	Horizontal scroll mini previews
+SEKCJA 10: SUBSKRYPCJA
+Element	Specyfikacja
+Tematy	Checkboxy z podkategoriami onkologii
+Format	Checkboxy typów treści
+Częstotliwość	Radio buttons
+Kanały	Email, Push, SMS
+
