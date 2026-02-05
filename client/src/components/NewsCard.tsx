@@ -25,7 +25,7 @@ export function NewsCard({ article, variant = "standard", className }: NewsCardP
            <div className="relative space-y-6">
              <div className="flex items-center gap-3">
                {article.isBreaking && (
-                  <span className="flex items-center gap-1.5 bg-[--color-brand-light] text-white text-[10px] font-black px-3 py-1.5 uppercase tracking-widest rounded-full shadow-lg shadow-rose-500/20">
+                  <span className="flex items-center gap-1.5 bg-rose-600 text-white text-[10px] font-black px-3 py-1.5 uppercase tracking-widest rounded-full shadow-[0_4px_12px_rgba(225,29,72,0.3)] border border-rose-500/50">
                     <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
                     Na żywo
                   </span>
