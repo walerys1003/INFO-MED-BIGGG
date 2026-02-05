@@ -244,6 +244,18 @@ export default function Home() {
                heroImage="/images/bento-laryngology.jpg" 
              />
 
+             <OpinionColumnBento 
+               specialization={specializations[20]} 
+               articles={getBentoArticles(specializations[20], 4)} 
+               heroImage="/images/news-lab.png" 
+             />
+
+             <NewsWireBento 
+               specialization={specializations[21]} 
+               articles={getBentoArticles(specializations[21], 5)} 
+               heroImage="/images/hero-conference.png" 
+             />
+
            </div>
         </section>
 
