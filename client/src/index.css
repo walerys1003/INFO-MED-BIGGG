@@ -31,13 +31,15 @@
   --color-border-default: #D1D5DB; /* Gray-300 */
   --color-border-strong: #9CA3AF; /* Gray-400 */
 
+  /* Missing variable that caused the error */
+  --color-border: #E5E7EB;
+
   /* Specialization Colors */
   --color-spec-onkologia: #C41E3A; --color-spec-onkologia-light: #FEF2F2;
   --color-spec-kardiologia: #BE123C; --color-spec-kardiologia-light: #FFF1F2;
-  /* ... keep existing ones ... */
   --color-spec-neurologia: #2563EB; --color-spec-neurologia-light: #EFF6FF;
   
-  --radius: 0px; /* SHARP corners for the "Classic News" feel, or minimal radius */
+  --radius: 0px; /* SHARP corners for the "Classic News" feel */
   
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
@@ -49,7 +51,7 @@
     @apply border-border;
   }
   body {
-    @apply font-sans antialiased bg-[#F9FAFB] text-slate-900;
+    @apply font-sans antialiased bg-[#FAFAFA] text-slate-900;
   }
   
   /* Typography Scale - Newspaper Elegance */

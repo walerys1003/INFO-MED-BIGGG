@@ -1,0 +1,248 @@
+🖼️ KOMPONENTY - Specyfikacje
+1. HERO VIDEO SECTION
+
+┌─────────────────────────────────────────────────────────────────┐
+│                                                                 │
+│  ┌───────────────────────────────────────────────────────────┐  │
+│  │                                                           │  │
+│  │              🔴 TRANSMISJA NA ŻYWO                        │  │
+│  │                                                           │  │
+│  │                    ▶ PLAY                                 │  │
+│  │              (video thumbnail)                            │  │
+│  │                                                           │  │
+│  │  ┌─────────────────────────────────────────────────────┐  │  │
+│  │  │ gradient overlay                                    │  │  │
+│  │  │                                                     │  │  │
+│  │  │ [PILL: KONFERENCJA]                                │  │  │
+│  │  │ Tytuł wydarzenia na 2 linijki                      │  │  │
+│  │  │ 👥 234 ogląda • 🕐 45 min                          │  │  │
+│  │  └─────────────────────────────────────────────────────┘  │  │
+│  │                                                           │  │
+│  └───────────────────────────────────────────────────────────┘  │
+│                                                                 │
+│  border-radius: 24px                                            │
+│  overflow: hidden                                               │
+│  box-shadow: 0 8px 32px rgba(0,0,0,0.15)                       │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+
+2. KARTA ARTYKUŁU
+
+┌────────────────────────────────────────┐
+│  ┌──────────────────────────────────┐  │
+│  │                                  │  │
+│  │         ZDJĘCIE                  │  │  border-radius: 12px
+│  │         aspect-ratio: 16/9       │  │  overflow: hidden
+│  │                                  │  │
+│  │  [PILL: KATEGORIA]               │  │  position: absolute
+│  │                                  │  │
+│  └──────────────────────────────────┘  │
+│                                        │
+│  TYTUŁ ARTYKUŁU NA                     │  font-size: 18px
+│  MAKSYMALNIE 2 LINIJKI                 │  font-weight: 600
+│                                        │
+│  Lead artykułu z opisem na             │  font-size: 14px
+│  2-3 linijki tekstu...                 │  color: #666
+│                                        │
+│  ───────────────────────────────────   │
+│  👁️ 1,234  •  🕐 2 godz.  •  💬 23    │  font-size: 12px
+│                                        │  color: #999
+└────────────────────────────────────────┘
+
+padding: 0 0 20px 0
+border-radius: 16px
+background: white
+box-shadow: 0 4px 24px rgba(0,0,0,0.06)
+
+3. KARTA EKSPERTA
+
+┌────────────────────────────────────────┐
+│                                        │
+│  ┌──────────┐                          │
+│  │          │  prof. dr hab. n. med.   │
+│  │  ZDJĘCIE │  IMIĘ NAZWISKO           │  font-weight: 600
+│  │  80x80   │  ─────────────────────   │
+│  │  okrągłe │  Specjalizacja           │  font-size: 13px
+│  │  🟢      │  Instytucja              │  color: #666
+│  └──────────┘                          │
+│                                        │
+│  "Cytat eksperta na temat             │  font-style: italic
+│   swojej dziedziny..."                │  border-left: 3px solid red
+│                                        │
+│  [PROFIL] [ZADAJ PYTANIE] [VIDEO]     │  gap: 8px
+│                                        │
+└────────────────────────────────────────┘
+
+4. KARTA VIDEO
+
+┌────────────────────────────────────────┐
+│  ┌──────────────────────────────────┐  │
+│  │                                  │  │
+│  │         ▶ PLAY BUTTON            │  │  centered, 64x64px
+│  │         (thumbnail)              │  │
+│  │                                  │  │
+│  │  ┌────────────────────────────┐  │  │
+│  │  │ 🔴 23:45                   │  │  │  duration badge
+│  │  └────────────────────────────┘  │  │  bottom-right
+│  └──────────────────────────────────┘  │
+│                                        │
+│  Tytuł video na 2 linijki              │
+│                                        │
+│  👨‍⚕️ Prof. Jan Nowak                   │
+│  👁️ 2,341 • 🎓 2 pkt CME              │
+│                                        │
+└────────────────────────────────────────┘
+
+5. SIDEBAR SEKCJA
+
+┌──────────────────────────────────┐
+│                                  │
+│  📰 NAJCZĘŚCIEJ CZYTANE          │  font-weight: 700
+│  ─────────────────────────────   │  border-bottom: 3px solid red
+│                                  │
+│  1. Tytuł artykułu na 2 linie   │  counter + title
+│     [👁️ 2,341]                   │  views badge
+│  ─────────────────────────────   │  border-bottom: 1px dashed
+│                                  │
+│  2. Tytuł artykułu...           │
+│     [👁️ 1,892]                   │
+│  ─────────────────────────────   │
+│                                  │
+│  3. Tytuł artykułu...           │
+│     [👁️ 1,456]                   │
+│                                  │
+│  [ZOBACZ WSZYSTKIE →]            │
+│                                  │
+└──────────────────────────────────┘
+
+background: #F8F8F8
+border-radius: 16px
+padding: 24px
+
+📱 RESPONSYWNOŚĆ
+
+/* Desktop XL */
+@media (min-width: 1400px) {
+  .container { max-width: 1400px; }
+  .bento-grid { grid-template-columns: repeat(12, 1fr); }
+}
+
+/* Desktop */
+@media (min-width: 1024px) and (max-width: 1399px) {
+  .main-layout { grid-template-columns: 1fr 280px; }
+}
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .main-layout { grid-template-columns: 1fr; }
+  .sidebar { display: none; } /* lub na dole */
+  .bento-grid { grid-template-columns: repeat(6, 1fr); }
+  .card-large { grid-column: span 6; }
+  .card-medium { grid-column: span 3; }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .bento-grid { grid-template-columns: 1fr; }
+  .card-large, .card-medium, .card-small { grid-column: span 1; }
+  section { padding: 32px 16px; }
+  .card { padding: 16px; }
+}
+
+🎬 ANIMACJE I INTERAKCJE
+Scroll Animations (Intersection Observer)
+
+// Elementy pojawiające się przy scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.animate-on-scroll').forEach(el => {
+  observer.observe(el);
+});
+
+Hover Effects
+
+/* Karty */
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Obrazki w kartach */
+.card-image {
+  overflow: hidden;
+  border-radius: 12px;
+}
+.card-image img {
+  transition: transform 0.4s ease;
+}
+.card:hover .card-image img {
+  transform: scale(1.05);
+}
+
+/* Linki */
+.link {
+  position: relative;
+}
+.link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #C41E3A;
+  transition: width 0.3s ease;
+}
+.link:hover::after {
+  width: 100%;
+}
+
+📦 PODSUMOWANIE DLA REPLIT
+ZACHOWAJ:
+
+    ✅ Kolorystykę czerwono-białą TVM24
+    ✅ Układ: header → hero → content + sidebar
+    ✅ Czerwone pill badges kategorii
+    ✅ Strukturę nawigacji
+
+ZMODERNIZUJ:
+
+    🔄 Czcionki → Inter + JetBrains Mono
+    🔄 Border-radius → 12-24px (zaokrąglone)
+    🔄 Cienie → soft shadows (blur)
+    🔄 Spacing → więcej oddechu (24-64px)
+    🔄 Animacje → micro-interactions na hover
+    🔄 Grid → CSS Grid (bento layout)
+    🔄 Karty → glassmorphism effect
+    🔄 Przyciski → gradient + shadow
+
+DODAJ:
+
+    ➕ Scroll animations (fade-in)
+    ➕ Sticky header z blur
+    ➕ Progress bar przy video
+    ➕ Skeleton loading states
+    ➕ Dark mode support (opcjonalnie)
+
+🔧 TECH STACK SUGEROWANY
+
+Frontend:
+- HTML5 + CSS3 (Custom Properties)
+- Vanilla JS lub React
+- CSS Grid + Flexbox
+- Intersection Observer API
+
+Opcjonalnie:
+- Tailwind CSS (utility classes)
+- GSAP (zaawansowane animacje)
+- Swiper.js (karuzele)
+
