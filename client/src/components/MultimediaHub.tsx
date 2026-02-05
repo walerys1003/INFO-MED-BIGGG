@@ -7,6 +7,7 @@ const multimediaData = {
     {
       id: 1,
       title: "Depresja 2026 - nowe horyzonty diagnostyki",
+      excerpt: "Najnowsze wytyczne dotyczące wczesnego wykrywania zaburzeń nastroju przy użyciu nowoczesnych narzędzi cyfrowych.",
       duration: "12:34",
       category: "PSYCHIATRIA",
       image: "https://images.unsplash.com/photo-1516062423079-7ca13cdc7f5a?auto=format&fit=crop&q=80&w=400",
@@ -15,6 +16,7 @@ const multimediaData = {
     {
       id: 2,
       title: "Ablacja FA - transmisja na żywo z sali",
+      excerpt: "Praktyczny pokaz techniki ablacji podłoża migotania przedsionków w czasie rzeczywistym z komentarzem eksperckim.",
       duration: "45:00",
       category: "KARDIOLOGIA",
       image: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=400",
@@ -25,24 +27,18 @@ const multimediaData = {
     {
       id: 3,
       title: "Standardy leczenia POChP w 2026",
+      excerpt: "Podsumowanie zmian w terapii wziewnej i nowych cząsteczek dopuszczonych do obrotu w bieżącym roku.",
       duration: "32 min",
       category: "PULMONOLOGIA",
       image: "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&q=80&w=400",
-      type: "audio"
-    },
-    {
-      id: 4,
-      title: "Mikrobiom a odporność - podcast ekspercki",
-      duration: "28 min",
-      category: "IMMUNOLOGIA",
-      image: "https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&q=80&w=400",
       type: "audio"
     }
   ],
   infographics: [
     {
       id: 4,
-      title: "Statystyki zachorowalności na grypę - Sezon 2026",
+      title: "Statystyki zachorowalności na grypę",
+      excerpt: "Wizualizacja danych epidemiologicznych z podziałem na regiony i grupy wiekowe w sezonie 2025/26.",
       duration: "PDF 1.2MB",
       category: "INFEKCJOLOGIA",
       image: "https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&q=80&w=400",
@@ -52,7 +48,8 @@ const multimediaData = {
   guidelines: [
     {
       id: 5,
-      title: "Algorytm postępowania w nadciśnieniu - Wytyczne 2026",
+      title: "Algorytm postępowania w nadciśnieniu",
+      excerpt: "Kluczowe kroki diagnostyczne i terapeutyczne u pacjentów z nadciśnieniem tętniczym opornym.",
       duration: "PDF 2.4MB",
       category: "KARDIOLOGIA",
       image: "https://images.unsplash.com/photo-1504868584819-f8e90526354c?auto=format&fit=crop&q=80&w=400",
@@ -121,19 +118,22 @@ export function MultimediaHub() {
               </div>
 
               <div className="flex flex-col justify-between py-0.5 flex-1 min-w-0">
-                <div>
+                <div className="mb-2">
                   <div className="text-[8px] font-black text-[--color-brand-primary] uppercase tracking-widest mb-1">
                     ● {item.category}
                   </div>
-                  <h3 className="text-[10px] font-bold text-slate-900 leading-tight group-hover:text-[--color-brand-primary] transition-colors line-clamp-2">
+                  <h3 className="text-[11px] font-bold text-slate-900 leading-tight group-hover:text-[--color-brand-primary] transition-colors mb-1 line-clamp-1">
                     {item.title}
                   </h3>
+                  <p className="text-[9px] text-slate-500 leading-normal line-clamp-2">
+                    {item.excerpt}
+                  </p>
                 </div>
                 
-                <div className="flex items-center gap-2">
-                  <button className="flex-1 bg-slate-900 hover:bg-[--color-brand-primary] text-white text-[8px] font-black py-1.5 rounded-lg transition-colors uppercase tracking-wider flex items-center justify-center gap-1">
+                <div className="flex items-center">
+                  <button className="flex items-center gap-1.5 bg-slate-900 hover:bg-[--color-brand-primary] text-white text-[8px] font-black px-3 py-1.5 rounded-lg transition-all duration-300 uppercase tracking-wider group/btn">
                     {activeTab === 'video' ? 'Oglądaj' : activeTab === 'audio' ? 'Słuchaj' : 'Pobierz'}
-                    <ChevronRight className="w-2 h-2" />
+                    <ChevronRight className="w-2.5 h-2.5 group-hover/btn:translate-x-0.5 transition-transform" />
                   </button>
                 </div>
               </div>
