@@ -1,104 +1,102 @@
-import { Check, Mail } from "lucide-react";
+import { Mail, Bell, Smartphone } from "lucide-react";
 
 export function OncologySubscription() {
   return (
-    <section className="py-20 bg-[#C41E3A] text-white relative overflow-hidden">
-      {/* Background Decor */}
-      <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
-      
-      <div className="max-w-[1000px] mx-auto px-4 md:px-6 relative z-10 text-center">
-         <span className="bg-white/10 backdrop-blur-sm px-4 py-1.5 text-[10px] font-black uppercase tracking-widest text-white border border-white/20 inline-block mb-6 shadow-lg">
-            Dołącz do społeczności
-         </span>
-         <h2 className="text-3xl md:text-5xl font-black mb-6 leading-tight">
-            Nie przegap przełomu w onkologii
-         </h2>
-         <p className="text-white/80 text-lg mb-12 max-w-2xl mx-auto">
-            Dołącz do 12,400+ onkologów otrzymujących spersonalizowane przeglądy doniesień.
-         </p>
+    <section className="py-20 bg-gradient-to-br from-slate-50 to-white border-t border-slate-200">
+      <div className="max-w-[1200px] mx-auto px-6">
+        <div className="text-center mb-12">
+           <span className="bg-[#C41E3A]/10 text-[#C41E3A] px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest mb-4 inline-block">
+              Newsletter Premium
+           </span>
+           <h2 className="text-3xl font-bold text-slate-900">Spersonalizuj Powiadomienia Onkologiczne</h2>
+           <p className="text-slate-500 mt-2">Wybierz tylko to, co Cię interesuje.</p>
+        </div>
 
-         <div className="bg-white rounded-none p-8 md:p-12 shadow-2xl text-left max-w-4xl mx-auto text-slate-900">
-            <form className="space-y-8">
-               
-               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                  <div className="space-y-4">
-                     <div>
-                        <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 block">Interesujące tematy</label>
-                        <div className="space-y-2 max-h-[160px] overflow-y-auto pr-2 custom-scrollbar">
-                           {['Rak płuca', 'Rak piersi', 'Czerniak', 'Nowotwory GI', 'Immunoterapia', 'Ginekologia', 'Urologia', 'Hematoonkologia'].map((topic) => (
-                              <label key={topic} className="flex items-center gap-3 cursor-pointer hover:bg-slate-50 p-1 transition-colors">
-                                 <input type="checkbox" className="accent-[#C41E3A] w-4 h-4 rounded-none border-slate-300" />
-                                 <span className="text-sm font-bold text-slate-700">{topic}</span>
-                              </label>
-                           ))}
-                        </div>
-                     </div>
-                     
-                     <div>
-                        <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 block">Format Treści</label>
-                        <div className="flex flex-wrap gap-4">
-                           {['Artykuły', 'Video', 'Podcast', 'Raporty', 'Case Study'].map((format) => (
-                              <label key={format} className="flex items-center gap-2 cursor-pointer">
-                                 <input type="checkbox" defaultChecked className="accent-[#C41E3A] w-4 h-4 rounded-none" />
-                                 <span className="text-xs font-bold text-slate-700">{format}</span>
-                              </label>
-                           ))}
-                        </div>
-                     </div>
-                  </div>
+        <div className="bg-white rounded-[24px] shadow-xl border border-slate-100 p-8 md:p-12">
+           <form className="grid grid-cols-1 md:grid-cols-3 gap-12">
+              
+              {/* Col 1: Topics */}
+              <div>
+                 <h3 className="text-sm font-black uppercase tracking-widest text-slate-900 mb-6 border-b border-slate-100 pb-2">1. Wybierz Tematy</h3>
+                 <div className="space-y-3">
+                    {['Rak płuca', 'Rak piersi', 'Czerniak', 'Nowotwory GI', 'Immunoterapia', 'Terapie celowane', 'Ginekologia', 'Urologia'].map((topic) => (
+                       <label key={topic} className="flex items-center gap-3 cursor-pointer group">
+                          <div className="relative flex items-center">
+                             <input type="checkbox" className="peer appearance-none w-5 h-5 border-2 border-slate-300 rounded checked:bg-[#C41E3A] checked:border-[#C41E3A] transition-colors" />
+                             <svg className="absolute w-3 h-3 text-white pointer-events-none opacity-0 peer-checked:opacity-100 left-1" viewBox="0 0 14 14" fill="none">
+                                <path d="M3 8L6 11L11 3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                             </svg>
+                          </div>
+                          <span className="text-sm font-medium text-slate-600 group-hover:text-slate-900 transition-colors">{topic}</span>
+                       </label>
+                    ))}
+                 </div>
+              </div>
 
-                  <div className="space-y-6 border-l border-slate-100 pl-8">
-                     <div>
-                        <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 block">Częstotliwość</label>
-                        <div className="space-y-2">
-                           {['Natychmiast (ważne)', 'Codziennie o 7:00', 'Raz w tygodniu', 'Raz w miesiącu'].map((freq, idx) => (
-                              <label key={idx} className="flex items-center gap-2 cursor-pointer">
-                                 <input type="radio" name="freq" defaultChecked={idx === 1} className="accent-[#C41E3A] w-4 h-4" />
-                                 <span className="text-xs font-bold text-slate-700">{freq}</span>
-                              </label>
-                           ))}
-                        </div>
-                     </div>
+              {/* Col 2: Format */}
+              <div>
+                 <h3 className="text-sm font-black uppercase tracking-widest text-slate-900 mb-6 border-b border-slate-100 pb-2">2. Format Treści</h3>
+                 <div className="space-y-3">
+                    {['Artykuły Naukowe', 'Video & Webinary', 'Podcasty', 'Wytyczne i Algorytmy', 'Case Study', 'Raporty rynkowe'].map((format) => (
+                       <label key={format} className="flex items-center gap-3 cursor-pointer group">
+                          <div className="relative flex items-center">
+                             <input type="checkbox" defaultChecked className="peer appearance-none w-5 h-5 border-2 border-slate-300 rounded checked:bg-[#C41E3A] checked:border-[#C41E3A] transition-colors" />
+                             <svg className="absolute w-3 h-3 text-white pointer-events-none opacity-0 peer-checked:opacity-100 left-1" viewBox="0 0 14 14" fill="none">
+                                <path d="M3 8L6 11L11 3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                             </svg>
+                          </div>
+                          <span className="text-sm font-medium text-slate-600 group-hover:text-slate-900 transition-colors">{format}</span>
+                       </label>
+                    ))}
+                 </div>
+              </div>
 
-                     <div>
-                        <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 block">Kanały</label>
-                        <div className="flex gap-6">
-                           <label className="flex items-center gap-2 cursor-pointer">
-                              <input type="checkbox" defaultChecked className="accent-[#C41E3A] w-4 h-4 rounded-none" />
-                              <span className="text-xs font-bold text-slate-700">Email</span>
-                           </label>
-                           <label className="flex items-center gap-2 cursor-pointer">
-                              <input type="checkbox" className="accent-[#C41E3A] w-4 h-4 rounded-none" />
-                              <span className="text-xs font-bold text-slate-700">Push</span>
-                           </label>
-                           <label className="flex items-center gap-2 cursor-pointer">
-                              <input type="checkbox" className="accent-[#C41E3A] w-4 h-4 rounded-none" />
-                              <span className="text-xs font-bold text-slate-700">SMS (Alert)</span>
-                           </label>
-                        </div>
-                     </div>
+              {/* Col 3: Freq & Channel */}
+              <div className="flex flex-col h-full">
+                 <h3 className="text-sm font-black uppercase tracking-widest text-slate-900 mb-6 border-b border-slate-100 pb-2">3. Kanały i Czas</h3>
+                 
+                 <div className="mb-8">
+                    <span className="text-[10px] font-bold uppercase text-slate-400 mb-3 block">Częstotliwość</span>
+                    <div className="space-y-2">
+                       {['Natychmiast (Alert)', 'Codziennie rano', 'Tygodniowe podsumowanie'].map((freq, i) => (
+                          <label key={i} className="flex items-center gap-3 cursor-pointer">
+                             <input type="radio" name="freq" defaultChecked={i===1} className="accent-[#C41E3A] w-4 h-4" />
+                             <span className="text-sm font-medium text-slate-600">{freq}</span>
+                          </label>
+                       ))}
+                    </div>
+                 </div>
 
-                     <div className="pt-2">
-                        <label className="text-[10px] font-black uppercase tracking-widest text-slate-400 mb-2 block">Email</label>
-                        <input type="email" placeholder="jan.kowalski@szpital.pl" className="w-full bg-slate-50 border border-slate-200 p-3 text-sm font-bold focus:border-[#C41E3A] outline-none" />
-                     </div>
-                  </div>
-               </div>
+                 <div className="mb-8">
+                    <span className="text-[10px] font-bold uppercase text-slate-400 mb-3 block">Kanały</span>
+                    <div className="flex gap-4">
+                       <label className="flex flex-col items-center gap-2 cursor-pointer p-3 border border-slate-200 rounded-lg hover:border-[#C41E3A] transition-colors w-full text-center bg-slate-50 peer-checked:bg-red-50">
+                          <Mail className="w-5 h-5 text-slate-600" />
+                          <span className="text-[10px] font-bold uppercase text-slate-500">Email</span>
+                          <input type="checkbox" defaultChecked className="hidden" />
+                       </label>
+                       <label className="flex flex-col items-center gap-2 cursor-pointer p-3 border border-slate-200 rounded-lg hover:border-[#C41E3A] transition-colors w-full text-center bg-slate-50">
+                          <Bell className="w-5 h-5 text-slate-600" />
+                          <span className="text-[10px] font-bold uppercase text-slate-500">Push</span>
+                          <input type="checkbox" className="hidden" />
+                       </label>
+                       <label className="flex flex-col items-center gap-2 cursor-pointer p-3 border border-slate-200 rounded-lg hover:border-[#C41E3A] transition-colors w-full text-center bg-slate-50">
+                          <Smartphone className="w-5 h-5 text-slate-600" />
+                          <span className="text-[10px] font-bold uppercase text-slate-500">SMS</span>
+                          <input type="checkbox" className="hidden" />
+                       </label>
+                    </div>
+                 </div>
 
-               <button type="button" className="w-full bg-[#0F172A] hover:bg-black text-white py-4 text-xs font-black uppercase tracking-widest transition-colors flex items-center justify-center gap-2 shadow-lg mt-8">
-                  <Mail className="w-4 h-4" /> Zapisz się bezpłatnie
-               </button>
-            </form>
-         </div>
+                 <div className="mt-auto">
+                    <button className="w-full bg-[#C41E3A] hover:bg-[#a01830] text-white py-4 rounded-[12px] text-xs font-black uppercase tracking-widest shadow-lg transition-all transform hover:-translate-y-1">
+                       Zapisz Preferencje
+                    </button>
+                 </div>
+              </div>
 
-         <div className="mt-10 flex justify-center gap-8 text-white/60">
-            <div className="flex items-center gap-2">
-               <Check className="w-4 h-4 text-white" /> <span className="text-xs font-bold">100% spamu free</span>
-            </div>
-            <div className="flex items-center gap-2">
-               <Check className="w-4 h-4 text-white" /> <span className="text-xs font-bold">Wypisz się kiedy chcesz</span>
-            </div>
-         </div>
+           </form>
+        </div>
       </div>
     </section>
   );

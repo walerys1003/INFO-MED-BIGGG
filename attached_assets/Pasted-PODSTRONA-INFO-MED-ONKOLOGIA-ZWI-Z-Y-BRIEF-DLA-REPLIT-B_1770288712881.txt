@@ -1,0 +1,162 @@
+PODSTRONA INFO MED ONKOLOGIA - ZWIĘZŁY BRIEF DLA REPLIT
+BRIEF 1: HEADER I NAWIGACJA
+
+Sticky header przyklejony do góry podczas scrollowania. Tło białe z delikatnym blur gdy user scrolluje.
+
+Zawartość od lewej: logo TVM24, czerwona etykieta "ONKOLOGIA", następnie menu poziome (Aktualności, Eksperci, Video, Podcast, Case Study, Raporty). Po prawej: ikona dzwoneczka powiadomień, ikona profilu użytkownika, przycisk "SUBSKRYBUJ" czerwony.
+
+Pod głównym headerem drugi pasek nawigacji z podkategoriami onkologii: Rak płuca, Rak piersi, Immunoterapia, Hematoonkologia, Czerniak, itd. Przewijany poziomo na mobile.
+BRIEF 2: SEKCJA HERO
+
+Pełna szerokość strony. Dwa elementy obok siebie.
+
+Lewa strona (60% szerokości): Duży player video lub thumbnail z przyciskiem play pośrodku. Jeśli trwa transmisja na żywo - pulsująca czerwona kropka z napisem "LIVE" i liczba oglądających. Na dole video gradient overlay z tytułem wydarzenia i czasem trwania.
+
+Prawa strona (40% szerokości): Blok "TRENDING W ONKOLOGII" - lista 5 najpopularniejszych tematów z procentowym wzrostem zainteresowania (strzałka w górę + procent). Pod spodem informacja o czasie ostatniej aktualizacji.
+
+Zaokrąglone rogi 24px, cień pod całą sekcją.
+BRIEF 3: PARTNERZY STRATEGICZNI
+
+Pasek pod hero. Tytuł sekcji: "PARTNERZY SERWISU ONKOLOGIA" wyrównany do lewej, po prawej mały link "Informacja".
+
+Trzy karty partnerów w jednym rzędzie, równej szerokości. Każda karta zawiera: logo firmy farmaceutycznej (Roche, Sanofi, MSD), pod logo nazwa roli (Partner Strategiczny, Partner Edukacyjny, itd.), przycisk "Strefa [nazwa firmy]".
+
+Karty z białym tłem, delikatnym cieniem, zaokrąglone 16px. Bez agresywnych kolorów - elegancko i dyskretnie.
+BRIEF 4: SEKCJA EKSPERCI
+
+Tytuł: "NASI EKSPERCI ONKOLOGII" z przyciskiem "WSZYSCY EKSPERCI" po prawej.
+
+Karuzela pozioma z kartami ekspertów, przewijana strzałkami lub gestem. Pokazuje 1 eksperta na raz w widoku desktop (duża karta).
+
+Karta eksperta zawiera: Okrągłe zdjęcie 100x100px z zieloną kropką statusu online, imię i tytuł naukowy, nazwa instytucji, specjalizacja (tagi), statystyki (ile artykułów, video, podcastów), cytat eksperta w cudzysłowie (2-3 zdania), trzy przyciski: Profil, Zadaj pytanie, Video.
+
+Pod karuzelą kropki nawigacyjne pokazujące który ekspert jest aktywny.
+BRIEF 5: FORMULARZ PYTAŃ DO EKSPERTA
+
+Bezpośrednio pod karuzelą ekspertów. Szare tło wyróżniające sekcję.
+
+Tytuł: "ZADAJ PYTANIE EKSPERTOWI"
+
+Formularz w jednym rzędzie: dropdown wyboru eksperta, dropdown tematu, pole tekstowe na pytanie, przycisk "WYŚLIJ". Pod formularzem informacja "Odpowiedź w ciągu 48h".
+BRIEF 6: CENTRUM TREŚCI - FILTRY
+
+Tytuł sekcji: "CENTRUM TREŚCI ONKOLOGICZNYCH"
+
+Pasek filtrów w jednym rzędzie. Filtry formatu jako przyciski-ikony: Wszystkie, Artykuły (ikona dokumentu), Video (ikona play), Audio (ikona słuchawek), Infografiki (ikona wykresu). Aktywny filtr podświetlony czerwonym.
+
+Obok dropdown "Temat" (lista nowotworów), dropdown "Sortuj" (Najnowsze, Popularne, Polecane, CME).
+BRIEF 7: CENTRUM TREŚCI - GRID ARTYKUŁÓW
+
+Bento grid z kartami różnej wielkości. Układ asymetryczny, nie nudna siatka identycznych prostokątów.
+
+Karta duża (featured): Zajmuje 2 kolumny. Duży thumbnail video/zdjęcie, tytuł na 2 linijki, autor ze zdjęciem, czas trwania, liczba wyświetleń, badge CME jeśli przyznaje punkty.
+
+Karty średnie: Thumbnail 16:9, etykieta kategorii w rogu zdjęcia, tytuł 2 linijki, krótki lead, metadane (wyświetlenia, czas publikacji).
+
+Karty małe: Tylko miniatura, tytuł, metadane.
+
+Mieszanka typów treści: artykuły, video, podcasty, infografiki - każdy typ ma swoją ikonę w rogu.
+
+Na dole przycisk "ZAŁADUJ WIĘCEJ".
+BRIEF 8: PASEK WYTYCZNYCH
+
+Wyróżniony pasek pełnej szerokości. Ciemnoszare lub granatowe tło.
+
+Tytuł: "WYTYCZNE ESMO/PTOK 2026"
+
+Poziomy rząd kart z ikonami PDF: NSCLC Guidelines, SCLC Guidelines, Rak piersi, Czerniak, itd. Każda karta to miniatura okładki PDF z przyciskiem pobierania.
+
+Po prawej przycisk "WSZYSTKIE WYTYCZNE".
+BRIEF 9: INTERAKTYWNE CASE STUDY
+
+Tytuł: "INTERAKTYWNE CASE STUDY" z przyciskiem "WSZYSTKIE PRZYPADKI" po prawej.
+
+Dwie kolumny:
+
+Lewa (70%): Featured case - duża karta z grafiką/zdjęciem przypadku, opis pacjenta (wiek, płeć, stadium), tytuł przypadku, informacja o punktach CME i czasie potrzebnym na ukończenie, duży przycisk "ROZPOCZNIJ PRZYPADEK".
+
+Prawa (30%): Blok "TWÓJ POSTĘP" - pasek postępu procentowego, lista kategorii z checkboxami (ukończone/w trakcie/nierozpoczęte), suma zdobytych punktów CME, link do certyfikatu.
+
+Pod spodem rząd mniejszych kart z kolejnymi przypadkami do rozwiązania.
+BRIEF 10: MEDICAL INSIGHTS
+
+Tytuł: "MEDICAL INSIGHTS"
+
+Dwie równe kolumny:
+
+Lewa - Raporty skuteczności: Interaktywny wykres (liniowy lub słupkowy) porównujący terapie. Pod wykresem lista linków do pełnych raportów: "Pembrolizumab vs Nivolumab", "Osimertinib 1L vs 2L", itd.
+
+Prawa - Symulator terapeutyczny: Formularz z dropdownami (typ nowotworu, mutacja, wiek pacjenta), przycisk "SYMULUJ TERAPIĘ", wyniki symulacji pokazane jako: przewidywany OS, PFS, prawdopodobieństwo powodzenia.
+BRIEF 11: REKLAMA SPONSOROWANA
+
+Wyraźnie oznaczona sekcja. Mały napis "MATERIAŁ SPONSOROWANY" lub "INFORMACJA OD PARTNERA" w górnym rogu.
+
+Jedna duża karta reklamowa: logo firmy farmaceutycznej, kreacja produktowa (zdjęcie opakowania lub grafika), nazwa leku, krótki opis wskazania, dwa linki: "Charakterystyka produktu" i "Badanie kliniczne".
+
+Na dole disclaimer: "Materiał przeznaczony wyłącznie dla lekarzy" i numer referencyjny.
+
+Karuzela jeśli więcej reklam - przewija się automatycznie lub strzałkami.
+BRIEF 12: VIDEO HUB
+
+Tytuł: "VIDEO HUB ONKOLOGIA" z przyciskiem "WSZYSTKIE VIDEO" po prawej.
+
+Pasek kategorii: przyciski Wszystkie, Wywiady, Webinary, Konferencje, Procedury.
+
+Featured video: Duży player zajmujący całą szerokość. Pod thumbnailem pasek z interaktywnymi rozdziałami (klikalne znaczniki czasowe: "00:00 Intro | 05:30 Diagnostyka | 15:00 Terapia"). Tytuł, autorzy, statystyki, przyciski: Oglądaj, Pobierz slajdy, Dyskusja.
+
+Pod spodem: Poziomy rząd 5 miniaturek kolejnych video do obejrzenia. Każda miniaturka ma czas trwania w rogu i badge CME jeśli dotyczy.
+BRIEF 13: INFOGRAFIKI
+
+Tytuł: "INFOGRAFIKI & WIZUALIZACJE"
+
+Dwie kolumny:
+
+Lewa - Featured infografika: Duży podgląd grafiki, przyciski: Powiększ, Pobierz PNG, Pobierz PDF.
+
+Prawa - Algorytmy leczenia: Lista interaktywnych flowchartów. Każdy element to nazwa algorytmu z miniaturką. Po kliknięciu otwiera się interaktywny diagram gdzie można klikać węzły.
+
+Pod spodem: Galeria miniaturek infografik w poziomym scrollu.
+BRIEF 14: PANEL SUBSKRYPCJI
+
+Wyróżnione tło (jasnoszare lub delikatny gradient).
+
+Tytuł: "SPERSONALIZUJ POWIADOMIENIA ONKOLOGICZNE"
+
+Trzy kolumny:
+
+Lewa - Wybierz tematy: Checkboxy z kategoriami (Rak płuca, Immunoterapia, Terapie celowane, itd.)
+
+Środkowa - Format treści: Checkboxy (Artykuły, Video, Podcast, Wytyczne, Case study)
+
+Prawa - Częstotliwość i kanały: Radio buttons częstotliwości (Natychmiast, Codziennie, Co tydzień), checkboxy kanałów (Email, Push, SMS)
+
+Duży przycisk "ZAPISZ PREFERENCJE" na dole wycentrowany.
+BRIEF 15: STREFY PARTNERÓW - FOOTER SEKCJA
+
+Tytuł: "STREFY PARTNERÓW ONKOLOGII"
+
+Trzy karty identyczne jak w Brief 3, ale z dodatkowymi informacjami: liczba materiałów w strefie, liczba video, liczba webinarów. Przycisk "WEJDŹ DO STREFY".
+BRIEF 16: FOOTER
+
+Ciemnoszare lub granatowe tło.
+
+Górna część: Ikony szybkiej nawigacji - Artykuły, Video, Podcast, Infografiki, Eksperci, Case Study.
+
+Dolna część: Link "Powrót do INFO MED", dropdown "Inne specjalizacje", link Kontakt.
+
+Copyright i informacje prawne na samym dole.
+BRIEF 17: STYL GLOBALNY
+
+Kolory: Czerwony #C41E3A jako akcent, biały i jasnoszary jako tła, ciemnoszary #1A1A1A jako tekst.
+
+Zaokrąglenia: Małe elementy 8px, karty 16px, duże sekcje 24px, pill badges pełne zaokrąglenie.
+
+Cienie: Delikatne, rozmyte - rgba(0,0,0,0.06) do rgba(0,0,0,0.12).
+
+Czcionki: Inter dla wszystkiego, grubość 400 dla tekstu, 600 dla nagłówków.
+
+Hover: Karty unoszą się o 4px w górę, obrazki lekko się powiększają, linki dostają podkreślenie.
+
+Spacing: Dużo oddechu - sekcje oddzielone 64px, karty mają 24px padding, odstępy w gridzie 24px.
+
+Te 17 briefów opisuje kompletną stronę od góry do dołu. Każdy brief to osobna sekcja do zakodowania.

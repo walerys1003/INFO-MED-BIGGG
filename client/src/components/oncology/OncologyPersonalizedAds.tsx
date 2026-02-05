@@ -1,70 +1,54 @@
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Info } from "lucide-react";
 
 export function OncologyPersonalizedAds() {
   return (
-    <section className="py-12 bg-slate-50 border-t border-slate-200">
-      <div className="max-w-[1400px] mx-auto px-4 md:px-6">
-        <div className="flex items-center justify-between mb-6">
-          <span className="text-[10px] font-bold uppercase tracking-widest text-slate-400 border border-slate-200 px-2 py-0.5 bg-white">
-            Materiał Sponsorowany
-          </span>
-          <span className="text-[9px] text-slate-400 uppercase">
-             Materiał przeznaczony wyłącznie dla lekarzy
-          </span>
-        </div>
+    <section className="py-12 bg-white">
+      <div className="max-w-[1400px] mx-auto px-6">
+        
+        {/* Ad Container */}
+        <div className="relative bg-white border border-slate-200 rounded-[16px] p-8 md:p-12 shadow-sm hover:shadow-md transition-all overflow-hidden group">
+           {/* "Sponsored" Label */}
+           <div className="absolute top-0 right-0 bg-slate-100 text-slate-500 text-[9px] font-bold uppercase tracking-widest px-3 py-1 rounded-bl-lg border-l border-b border-slate-200">
+              Materiał Sponsorowany
+           </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-           {/* Ad 1 */}
-           <div className="bg-white border border-slate-200 p-6 flex flex-col items-start hover:shadow-lg transition-all cursor-pointer group">
-              <div className="h-8 mb-4">
-                 <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Hoffmann-La_Roche_logo.svg/2560px-Hoffmann-La_Roche_logo.svg.png" className="h-full object-contain grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all" />
+           <div className="flex flex-col md:flex-row gap-8 items-center">
+              {/* Logo / Product Image */}
+              <div className="w-full md:w-1/3 flex flex-col items-center justify-center border-r border-slate-100 pr-8">
+                 <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/AstraZeneca_logo_2017.svg/2560px-AstraZeneca_logo_2017.svg.png" className="max-h-12 object-contain mb-6 grayscale group-hover:grayscale-0 transition-all" />
+                 <div className="bg-slate-50 p-4 rounded-lg w-full text-center">
+                    <span className="text-xl font-black text-slate-900 block">TAGRISSO</span>
+                    <span className="text-[10px] text-slate-400 uppercase tracking-widest">(osimertinib)</span>
+                 </div>
               </div>
-              <h4 className="font-bold text-slate-900 leading-tight mb-2">
-                 Nowe wskazania refundacyjne dla atezolizumabu w 2026 roku
-              </h4>
-              <p className="text-xs text-slate-500 mb-4 line-clamp-2">
-                 Zobacz pełną listę wskazań w niedrobnokomórkowym raku płuca oraz raku urotelialnym.
-              </p>
-              <div className="mt-auto pt-4 border-t border-slate-100 w-full flex justify-between items-center">
-                 <span className="text-[10px] font-bold uppercase text-[#C41E3A]">Sprawdź ChPL</span>
-                 <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-[#C41E3A]" />
+
+              {/* Content */}
+              <div className="w-full md:w-2/3">
+                 <h3 className="text-2xl font-bold text-slate-900 mb-3 leading-tight">
+                    Przełomowe wyniki badania FLAURA2: Nowy standard w 1. linii leczenia EGFRm NSCLC
+                 </h3>
+                 <p className="text-slate-600 text-sm leading-relaxed mb-6 max-w-2xl">
+                    Poznaj szczegółowe dane dotyczące czasu wolnego od progresji choroby (PFS) oraz profilu bezpieczeństwa terapii skojarzonej. Materiał zawiera analizę podgrup i wytyczne dawkowania.
+                 </p>
+                 
+                 <div className="flex flex-wrap gap-4">
+                    <button className="bg-[#1A1A1A] text-white px-6 py-3 rounded-lg text-xs font-bold uppercase tracking-widest hover:bg-black transition-colors flex items-center gap-2">
+                       Charakterystyka Produktu <ExternalLink className="w-3 h-3" />
+                    </button>
+                    <button className="bg-white border border-slate-300 text-slate-700 px-6 py-3 rounded-lg text-xs font-bold uppercase tracking-widest hover:bg-slate-50 transition-colors flex items-center gap-2">
+                       Badanie Kliniczne <ExternalLink className="w-3 h-3" />
+                    </button>
+                 </div>
               </div>
            </div>
 
-           {/* Ad 2 */}
-           <div className="bg-white border border-slate-200 p-6 flex flex-col items-start hover:shadow-lg transition-all cursor-pointer group">
-              <div className="h-8 mb-4">
-                 <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/AstraZeneca_logo_2017.svg/2560px-AstraZeneca_logo_2017.svg.png" className="h-full object-contain grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all" />
-              </div>
-              <h4 className="font-bold text-slate-900 leading-tight mb-2">
-                 Webinar: Postępy w leczeniu raka jajnika
-              </h4>
-              <p className="text-xs text-slate-500 mb-4 line-clamp-2">
-                 Dołącz do spotkania z ekspertami. Omawiamy wyniki badania PAOLA-1 i SOLO-1.
-              </p>
-              <div className="mt-auto pt-4 border-t border-slate-100 w-full flex justify-between items-center">
-                 <span className="text-[10px] font-bold uppercase text-[#C41E3A]">Zarejestruj się</span>
-                 <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-[#C41E3A]" />
-              </div>
-           </div>
-
-           {/* Ad 3 */}
-           <div className="bg-white border border-slate-200 p-6 flex flex-col items-start hover:shadow-lg transition-all cursor-pointer group">
-              <div className="h-8 mb-4">
-                 <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/MSD_logo.svg/2560px-MSD_logo.svg.png" className="h-full object-contain grayscale opacity-50 group-hover:grayscale-0 group-hover:opacity-100 transition-all" />
-              </div>
-              <h4 className="font-bold text-slate-900 leading-tight mb-2">
-                 Keytruda: 5-letnie obserwacje w czerniaku
-              </h4>
-              <p className="text-xs text-slate-500 mb-4 line-clamp-2">
-                 Analiza długoterminowych wyników przeżycia całkowitego (OS) u pacjentów z zaawansowanym czerniakiem.
-              </p>
-              <div className="mt-auto pt-4 border-t border-slate-100 w-full flex justify-between items-center">
-                 <span className="text-[10px] font-bold uppercase text-[#C41E3A]">Czytaj raport</span>
-                 <ExternalLink className="w-3 h-3 text-slate-400 group-hover:text-[#C41E3A]" />
-              </div>
+           {/* Disclaimer */}
+           <div className="mt-8 pt-4 border-t border-slate-100 flex justify-between items-center text-[9px] text-slate-400">
+              <span className="uppercase tracking-widest">Materiał przeznaczony wyłącznie dla profesjonalistów medycznych</span>
+              <span>PL/TAG/0024/2026 • Data przygotowania: Luty 2026</span>
            </div>
         </div>
+
       </div>
     </section>
   );

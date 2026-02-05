@@ -1,57 +1,49 @@
-import { ArrowRight, Info } from "lucide-react";
+import { Info, ArrowRight } from "lucide-react";
 
 const partners = [
   {
     name: "ROCHE",
     logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Hoffmann-La_Roche_logo.svg/2560px-Hoffmann-La_Roche_logo.svg.png",
-    role: "Immunoterapia",
-    color: "bg-blue-500"
+    role: "Partner Strategiczny"
   },
   {
-    name: "ASTRAZENECA",
-    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/AstraZeneca_logo_2017.svg/2560px-AstraZeneca_logo_2017.svg.png",
-    role: "Rak Płuca",
-    color: "bg-purple-500"
+    name: "SANOFI",
+    logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Sanofi-Logo-2022.svg/2560px-Sanofi-Logo-2022.svg.png",
+    role: "Partner Edukacyjny"
   },
   {
     name: "MSD",
     logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/MSD_logo.svg/2560px-MSD_logo.svg.png",
-    role: "Onkologia",
-    color: "bg-teal-500"
+    role: "Partner Naukowy"
   }
 ];
 
 export function OncologyPartnerZones() {
   return (
-    <section className="py-12 bg-white border-b border-slate-100">
-      <div className="max-w-[1440px] mx-auto px-4 md:px-8">
-        <div className="flex items-center justify-between mb-8">
-           <h3 className="text-xs font-bold uppercase tracking-widest text-slate-400">Partnerzy Strategiczni</h3>
-           <a href="#" className="flex items-center gap-1 text-[10px] text-slate-400 hover:text-slate-600 transition-colors">
-              <Info className="w-3 h-3" /> Info
+    <section className="py-8 bg-[#FAFAFA] border-b border-slate-200">
+      <div className="max-w-[1400px] mx-auto px-6">
+        <div className="flex items-center justify-between mb-6">
+           <h3 className="text-sm font-bold uppercase tracking-widest text-slate-500">PARTNERZY SERWISU ONKOLOGIA</h3>
+           <a href="#" className="text-xs font-medium text-slate-400 hover:text-[#C41E3A] transition-colors flex items-center gap-1">
+              <Info className="w-3 h-3" /> Informacja
            </a>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {partners.map((partner) => (
-            <div key={partner.name} className="group relative bg-slate-50 rounded-[20px] p-1 overflow-hidden hover:shadow-lg transition-all cursor-pointer">
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-slate-200 to-transparent group-hover:via-[#C41E3A] transition-all"></div>
-              
-              <div className="bg-white rounded-[16px] p-6 h-full flex items-center justify-between border border-slate-100 group-hover:border-slate-200 transition-colors">
-                 <div className="flex items-center gap-4">
-                    <div className="h-10 w-24 flex items-center justify-center opacity-60 group-hover:opacity-100 transition-all grayscale group-hover:grayscale-0">
-                       <img src={partner.logo} alt={partner.name} className="max-h-full max-w-full object-contain" />
-                    </div>
-                    <div className="w-px h-8 bg-slate-100"></div>
-                    <div>
-                       <span className="text-[10px] font-bold text-slate-400 block uppercase tracking-wider mb-0.5">Strefa</span>
-                       <span className="text-xs font-bold text-slate-900 block">{partner.role}</span>
-                    </div>
-                 </div>
-                 <div className="w-8 h-8 rounded-full bg-slate-50 flex items-center justify-center group-hover:bg-[#C41E3A] group-hover:text-white transition-all">
-                    <ArrowRight className="w-4 h-4" />
-                 </div>
-              </div>
+            <div key={partner.name} className="bg-white rounded-[16px] p-6 shadow-sm border border-slate-100 flex items-center justify-between group cursor-pointer hover:shadow-md transition-all">
+               <div className="flex items-center gap-4">
+                  <div className="h-8 w-24 flex items-center justify-start">
+                     <img src={partner.logo} alt={partner.name} className="max-h-full max-w-full object-contain grayscale opacity-70 group-hover:grayscale-0 group-hover:opacity-100 transition-all" />
+                  </div>
+                  <div className="w-px h-8 bg-slate-100"></div>
+                  <div>
+                     <span className="text-[10px] font-bold text-slate-400 block uppercase tracking-wider mb-0.5">{partner.role}</span>
+                  </div>
+               </div>
+               <button className="text-[11px] font-bold uppercase text-[#C41E3A] border border-[#C41E3A] px-3 py-1.5 rounded-lg hover:bg-[#C41E3A] hover:text-white transition-colors">
+                  Strefa {partner.name}
+               </button>
             </div>
           ))}
         </div>
