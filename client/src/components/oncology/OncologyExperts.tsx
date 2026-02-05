@@ -42,109 +42,77 @@ export function OncologyExperts() {
   const [activeSlide, setActiveSlide] = useState(0);
 
   return (
-    <section className="py-16 bg-white">
-      <div className="max-w-[1400px] mx-auto px-6">
-        
-        {/* Header */}
-        <div className="flex items-center justify-between mb-12">
-          <h2 className="text-3xl font-bold text-slate-900 uppercase tracking-tight">Nasi Eksperci Onkologii</h2>
-          <button className="text-xs font-bold uppercase tracking-widest text-[#C41E3A] border border-[#C41E3A] px-4 py-2 rounded-lg hover:bg-[#C41E3A] hover:text-white transition-colors">
-            Wszyscy eksperci
-          </button>
-        </div>
+    <section className="py-16">
+        {/* Carousel Container */}
+        <div className="relative bg-gradient-to-br from-white to-slate-50 border border-slate-100 rounded-[40px] p-12 shadow-card overflow-hidden">
+           {/* Background Decor */}
+           <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-rose-50 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3"></div>
 
-        {/* Experts Carousel (Desktop View - 1 Large Card) */}
-        <div className="relative bg-white border border-slate-100 rounded-[24px] p-8 shadow-sm mb-16">
-           <div className="flex flex-col md:flex-row gap-8 items-center md:items-start">
-              {/* Photo */}
-              <div className="relative shrink-0">
-                 <div className="w-[100px] h-[100px] rounded-full p-1 bg-gradient-to-br from-slate-100 to-slate-200">
-                    <img src={experts[activeSlide].image} className="w-full h-full rounded-full object-cover" />
+           <div className="flex flex-col md:flex-row gap-12 items-center relative z-10">
+              {/* Photo & Status */}
+              <div className="relative shrink-0 group">
+                 <div className="w-[180px] h-[180px] rounded-full p-2 bg-white shadow-xl">
+                    <img src={experts[activeSlide].image} className="w-full h-full rounded-full object-cover border-4 border-slate-50" />
                  </div>
                  {experts[activeSlide].isOnline && (
-                    <div className="absolute bottom-1 right-1 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full" title="Online"></div>
+                    <div className="absolute bottom-4 right-4 bg-white px-3 py-1 rounded-full shadow-lg flex items-center gap-2 border border-slate-100">
+                       <div className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+                       <span className="text-[10px] font-bold uppercase tracking-widest text-slate-600">Online</span>
+                    </div>
                  )}
               </div>
 
-              {/* Info */}
+              {/* Info Content */}
               <div className="flex-1 text-center md:text-left">
-                 <h3 className="text-2xl font-bold text-slate-900 mb-1">{experts[activeSlide].name}</h3>
-                 <p className="text-sm text-slate-500 mb-2">{experts[activeSlide].title}, {experts[activeSlide].institution}</p>
-                 <div className="flex flex-wrap justify-center md:justify-start gap-2 mb-4">
-                    {experts[activeSlide].specialization.map(s => (
-                       <span key={s} className="bg-slate-100 text-slate-600 px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wide">{s}</span>
-                    ))}
+                 <div className="mb-2">
+                    <span className="text-[10px] font-black text-rose-500 uppercase tracking-[0.2em]">Ekspert Tygodnia</span>
                  </div>
-                 <div className="flex justify-center md:justify-start gap-6 text-[11px] font-bold text-slate-400 uppercase tracking-widest mb-6 font-mono">
-                    <span>{experts[activeSlide].stats.articles} Artykułów</span>
-                    <span>{experts[activeSlide].stats.video} Video</span>
-                    <span>{experts[activeSlide].stats.podcast} Podcastów</span>
-                 </div>
-                 <blockquote className="text-lg italic text-slate-700 border-l-4 border-[#C41E3A] pl-4 mb-6 leading-relaxed">
+                 <h3 className="text-3xl md:text-4xl font-black text-slate-900 mb-2 leading-tight">{experts[activeSlide].name}</h3>
+                 <p className="text-sm font-medium text-slate-500 mb-6 uppercase tracking-wide">{experts[activeSlide].title}, {experts[activeSlide].institution}</p>
+                 
+                 <blockquote className="text-xl md:text-2xl font-serif italic text-slate-700 mb-8 leading-relaxed max-w-2xl">
                     "{experts[activeSlide].quote}"
                  </blockquote>
                  
-                 <div className="flex gap-4 justify-center md:justify-start">
-                    <button className="btn-secondary py-2 px-6 text-xs">Profil</button>
-                    <button className="btn-primary py-2 px-6 text-xs bg-[#C41E3A] text-white">Zadaj pytanie</button>
-                    <button className="flex items-center gap-2 text-slate-600 font-bold text-xs px-4 hover:text-[#C41E3A]"><Play className="w-4 h-4" /> Video</button>
+                 <div className="flex flex-wrap gap-4 justify-center md:justify-start">
+                    <button className="btn-modern px-8 text-xs shadow-rose-500/20">Profil Eksperta</button>
+                    <button className="px-8 py-3.5 rounded-full border border-slate-200 text-slate-600 font-bold text-xs uppercase tracking-wide hover:border-rose-500 hover:text-rose-500 transition-all bg-white">Zadaj Pytanie</button>
+                 </div>
+              </div>
+              
+              {/* Stats Column */}
+              <div className="hidden lg:flex flex-col gap-4 border-l border-slate-200 pl-12 min-w-[200px]">
+                 <div className="text-center">
+                    <span className="block text-3xl font-black text-slate-900">{experts[activeSlide].stats.articles}</span>
+                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Artykuły</span>
+                 </div>
+                 <div className="w-full h-px bg-slate-100"></div>
+                 <div className="text-center">
+                    <span className="block text-3xl font-black text-slate-900">{experts[activeSlide].stats.video}</span>
+                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Video</span>
+                 </div>
+                 <div className="w-full h-px bg-slate-100"></div>
+                 <div className="text-center">
+                    <span className="block text-3xl font-black text-slate-900">{experts[activeSlide].stats.podcast}</span>
+                    <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Podcasty</span>
                  </div>
               </div>
            </div>
 
-           {/* Navigation Dots */}
-           <div className="flex justify-center gap-2 mt-8">
+           {/* Navigation */}
+           <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3">
               {experts.map((_, idx) => (
                  <button 
                     key={idx}
                     onClick={() => setActiveSlide(idx)}
-                    className={cn("w-2 h-2 rounded-full transition-all", activeSlide === idx ? "bg-[#C41E3A] w-6" : "bg-slate-200")}
+                    className={cn("h-1.5 rounded-full transition-all duration-300", activeSlide === idx ? "bg-rose-500 w-8" : "bg-slate-200 w-2 hover:bg-slate-300")}
                  />
               ))}
            </div>
            
-           {/* Arrow Nav */}
-           <button onClick={() => setActiveSlide(prev => (prev === 0 ? experts.length - 1 : prev - 1))} className="absolute top-1/2 -translate-y-1/2 left-4 p-2 bg-white shadow-md rounded-full text-slate-400 hover:text-[#C41E3A] border border-slate-100"><ChevronLeft className="w-6 h-6" /></button>
-           <button onClick={() => setActiveSlide(prev => (prev === experts.length - 1 ? 0 : prev + 1))} className="absolute top-1/2 -translate-y-1/2 right-4 p-2 bg-white shadow-md rounded-full text-slate-400 hover:text-[#C41E3A] border border-slate-100"><ChevronRight className="w-6 h-6" /></button>
+           <button onClick={() => setActiveSlide(prev => (prev === 0 ? experts.length - 1 : prev - 1))} className="absolute top-1/2 -translate-y-1/2 left-4 w-12 h-12 bg-white shadow-card rounded-full text-slate-400 hover:text-rose-500 flex items-center justify-center transition-all hover:scale-110 z-20"><ChevronLeft className="w-6 h-6" /></button>
+           <button onClick={() => setActiveSlide(prev => (prev === experts.length - 1 ? 0 : prev + 1))} className="absolute top-1/2 -translate-y-1/2 right-4 w-12 h-12 bg-white shadow-card rounded-full text-slate-400 hover:text-rose-500 flex items-center justify-center transition-all hover:scale-110 z-20"><ChevronRight className="w-6 h-6" /></button>
         </div>
-
-        {/* Q&A Form Section */}
-        <div className="bg-slate-100 rounded-[16px] p-8 border border-slate-200">
-           <h3 className="text-xl font-bold text-slate-900 mb-6 flex items-center gap-2">
-              <MessageSquare className="w-5 h-5 text-[#C41E3A]" /> ZADAJ PYTANIE EKSPERTOWI
-           </h3>
-           
-           <div className="grid grid-cols-1 lg:grid-cols-[200px_200px_1fr_auto] gap-4 items-end">
-              <div>
-                 <label className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2 block">Wybierz Eksperta</label>
-                 <select className="w-full bg-white border border-slate-300 rounded-[12px] px-4 py-3 text-sm focus:border-[#C41E3A] outline-none font-medium text-slate-700">
-                    {experts.map(e => <option key={e.id}>{e.name}</option>)}
-                 </select>
-              </div>
-              <div>
-                 <label className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2 block">Temat</label>
-                 <select className="w-full bg-white border border-slate-300 rounded-[12px] px-4 py-3 text-sm focus:border-[#C41E3A] outline-none font-medium text-slate-700">
-                    <option>Konsultacja przypadku</option>
-                    <option>Pytanie o lek</option>
-                    <option>Inne</option>
-                 </select>
-              </div>
-              <div>
-                 <label className="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-2 block">Treść Pytania</label>
-                 <input type="text" placeholder="Wpisz swoje pytanie..." className="w-full bg-white border border-slate-300 rounded-[12px] px-4 py-3 text-sm focus:border-[#C41E3A] outline-none" />
-              </div>
-              <div>
-                 <button className="bg-[#1A1A1A] hover:bg-black text-white px-8 py-3 rounded-[12px] text-xs font-bold uppercase tracking-widest transition-colors flex items-center gap-2 h-[46px]">
-                    Wyślij
-                 </button>
-              </div>
-           </div>
-           <p className="text-[10px] text-slate-400 mt-3 font-medium flex items-center gap-1">
-              <CheckCircle2 className="w-3 h-3 text-emerald-500" /> Gwarantowana odpowiedź w ciągu 48h
-           </p>
-        </div>
-
-      </div>
     </section>
   );
 }

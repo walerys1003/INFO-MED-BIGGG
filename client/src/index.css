@@ -6,59 +6,63 @@
 @theme inline {
   --font-sans: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
-  /* Premium Serif for Editorial Headlines */
   --font-serif: 'Playfair Display', 'Source Serif 4', Georgia, serif;
 
-  /* 2026 Advanced Color Palette - "Medical Rose & Deep Slate" */
-  /* Primary Brand: Trust & Authority */
-  --color-brand-primary: #BE123C; /* Rose-700: Deeper, more sophisticated red */
-  --color-brand-dark: #881337;    /* Rose-900 */
-  --color-brand-light: #E11D48;   /* Rose-600 */
+  /* 2026 Future-Med Palette */
+  /* Primary: The "Pulse" of the brand */
+  --color-brand-primary: #E11D48; /* Vibrant Rose-600 */
+  --color-brand-dark: #881337;    /* Deep Rose-900 */
+  --color-brand-light: #F43F5E;   /* Bright Rose-500 */
   
-  /* Secondary: Tech & Precision */
+  /* Secondary: "Clinical Precision" */
   --color-tech-slate: #0F172A;    /* Slate-900 */
   --color-tech-surface: #1E293B;  /* Slate-800 */
+  --color-tech-subtle: #334155;   /* Slate-700 */
   
-  /* Accents: Modern & Fresh */
-  --color-accent-teal: #0D9488;   /* Teal-600: Healing/Calm */
+  /* Accents: "Bio-Digital" */
+  --color-accent-teal: #0D9488;   /* Teal-600: Healing */
   --color-accent-indigo: #4F46E5; /* Indigo-600: Innovation */
+  --color-accent-violet: #7C3AED; /* Violet-600: Research */
 
-  /* Surface Colors */
+  /* Surface: "Sterile High-End" */
   --color-surface-base: #FAFAFA;  /* Warm White */
-  --color-surface-paper: #FFFFFF;
-  --color-surface-subtle: #F8FAFC;
+  --color-surface-paper: #FFFFFF; /* Pure White */
+  --color-surface-muted: #F1F5F9; /* Slate-100 */
   
-  /* Typography Colors */
-  --color-text-primary: #0F172A;
-  --color-text-secondary: #475569;
-  --color-text-tertiary: #94A3B8;
+  /* Typography */
+  --color-text-primary: #020617;  /* Slate-950 */
+  --color-text-secondary: #475569; /* Slate-600 */
+  --color-text-tertiary: #94A3B8; /* Slate-400 */
   
-  /* Modern Radius System */
+  /* Modern Radius System - "Liquid UI" */
   --radius-sm: 8px;
-  --radius-md: 16px;  /* Increased for friendlier UI */
-  --radius-lg: 24px;  /* Standard for cards */
-  --radius-xl: 32px;  /* Hero sections */
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-2xl: 40px;
   --radius-full: 9999px;
   
-  /* Advanced Shadow System */
-  --shadow-soft: 0 4px 20px -2px rgba(15, 23, 42, 0.05); /* Clean lift */
-  --shadow-hover: 0 20px 40px -4px rgba(15, 23, 42, 0.1); /* Deep hover */
-  --shadow-glow: 0 0 40px -10px rgba(190, 18, 60, 0.3); /* Rose glow */
+  /* Depth System */
+  --shadow-subtle: 0 2px 10px -2px rgba(15, 23, 42, 0.03);
+  --shadow-card: 0 4px 20px -4px rgba(15, 23, 42, 0.08);
+  --shadow-float: 0 20px 40px -8px rgba(15, 23, 42, 0.12);
+  --shadow-glow: 0 0 60px -15px rgba(225, 29, 72, 0.25);
   
-  /* Glassmorphism Variables */
-  --color-glass-bg: rgba(255, 255, 255, 0.85);
-  --color-glass-border: rgba(255, 255, 255, 0.6);
+  /* Glass Variables */
+  --color-glass-bg: rgba(255, 255, 255, 0.7);
+  --color-glass-border: rgba(255, 255, 255, 0.5);
+  --color-glass-highlight: rgba(255, 255, 255, 0.8);
 }
 
 @layer base {
   * {
-    border-color: rgba(148, 163, 184, 0.1); /* Subtle borders */
+    border-color: rgba(148, 163, 184, 0.1);
   }
   body {
     @apply font-sans antialiased bg-surface-base text-text-primary;
     background-image: 
-      radial-gradient(circle at 0% 0%, rgba(225, 29, 72, 0.03) 0%, transparent 50%),
-      radial-gradient(circle at 100% 100%, rgba(15, 23, 42, 0.03) 0%, transparent 50%);
+      radial-gradient(circle at 0% 0%, rgba(225, 29, 72, 0.03) 0%, transparent 40%),
+      radial-gradient(circle at 100% 0%, rgba(79, 70, 229, 0.03) 0%, transparent 40%);
     background-attachment: fixed;
   }
   
@@ -68,65 +72,61 @@
     font-weight: 700;
     letter-spacing: -0.02em;
   }
-  
-  /* Display Headers use Serif for elegance */
-  .font-display {
-    font-family: var(--font-serif);
-  }
 }
 
 @layer components {
-  /* Premium Glass Card */
-  .glass-card {
-    background: var(--color-glass-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--color-glass-border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-soft);
-    transition: all 0.4s cubic-bezier(0.2, 0, 0, 1);
+  /* Ultra-Premium Card */
+  .card-premium {
+    @apply bg-white border border-white/60 shadow-card rounded-[24px] transition-all duration-500 relative overflow-hidden;
+    backdrop-filter: blur(20px);
   }
   
-  .glass-card:hover {
-    transform: translateY(-4px) scale(1.005);
-    box-shadow: var(--shadow-hover);
-    border-color: rgba(255, 255, 255, 0.9);
-  }
-  
-  /* Gradient Buttons */
-  .btn-primary {
-    background: linear-gradient(135deg, var(--color-brand-light) 0%, var(--color-brand-primary) 100%);
-    @apply text-white border-none rounded-full px-8 py-3.5 font-bold tracking-wide shadow-lg transition-all duration-300;
-    box-shadow: 0 4px 14px rgba(190, 18, 60, 0.3);
-  }
-  
-  .btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 8px 25px rgba(190, 18, 60, 0.4);
-    filter: brightness(1.1);
-  }
-  
-  /* Gradient Text */
-  .text-gradient {
-    background: linear-gradient(135deg, var(--color-brand-primary) 0%, var(--color-brand-dark) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  
-  /* Category Pills */
-  .pill-premium {
-    @apply px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest transition-all;
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid rgba(0, 0, 0, 0.05);
-    color: var(--color-text-secondary);
-  }
-  
-  .pill-premium:hover {
-    @apply bg-brand-primary text-white border-transparent;
+  .card-premium:hover {
+    @apply shadow-float border-white/80;
+    transform: translateY(-4px);
   }
 
-  /* Image Overlays */
-  .overlay-gradient-dark {
-    background: linear-gradient(180deg, rgba(15, 23, 42, 0) 0%, rgba(15, 23, 42, 0.6) 60%, rgba(15, 23, 42, 0.9) 100%);
+  .card-premium::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-white/80 via-transparent to-transparent opacity-0 transition-opacity duration-500;
+  }
+  
+  .card-premium:hover::before {
+    @apply opacity-100;
+  }
+  
+  /* Buttons */
+  .btn-modern {
+    @apply relative overflow-hidden rounded-full px-8 py-3.5 font-bold tracking-wide transition-all duration-300 shadow-lg active:scale-95;
+    background: linear-gradient(135deg, var(--color-brand-light) 0%, var(--color-brand-primary) 100%);
+    color: white;
+  }
+  
+  .btn-modern:hover {
+    box-shadow: 0 10px 30px -5px rgba(225, 29, 72, 0.4);
+    transform: translateY(-2px);
+  }
+
+  .btn-glass {
+    @apply bg-white/80 backdrop-blur-md border border-slate-200 text-slate-700 rounded-full px-6 py-2.5 font-semibold text-xs transition-all hover:bg-white hover:shadow-md hover:text-brand-primary hover:border-brand-primary/20;
+  }
+  
+  /* Typography Accents */
+  .text-gradient-primary {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, var(--color-brand-primary) 0%, var(--color-brand-dark) 100%);
+  }
+
+  /* Tags */
+  .tag-pill {
+    @apply px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest border transition-all;
+  }
+  
+  .tag-pill.active {
+    @apply bg-brand-primary text-white border-brand-primary shadow-lg shadow-brand-primary/20;
+  }
+  
+  .tag-pill.inactive {
+    @apply bg-slate-50 text-slate-500 border-slate-200 hover:bg-white hover:border-brand-primary/30 hover:text-brand-primary;
   }
 }
