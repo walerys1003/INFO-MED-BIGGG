@@ -7,6 +7,7 @@ import { SpecializationModule } from "@/components/SpecializationModule";
 import { OncologyBento, NeurologyBento, CardiologyBento, DiabetologyBento } from "@/components/BentoSpecialization";
 import { PulmonologyBento, RheumatologyBento, GastroenterologyBento, DermatologyBento, PsychiatryBento, EndocrinologyBento } from "@/components/StandardBentoSpecialization";
 import { EditorialClassicBento, NewsWireBento, MediaLightBento, OpinionColumnBento } from "@/components/CompactBentoSpecialization";
+import { MultimediaHub } from "@/components/MultimediaHub";
 
 export default function Home() {
   // Helpers to get data
@@ -116,15 +117,7 @@ export default function Home() {
            </div>
            
            <div className="md:col-span-3">
-             <div className="bg-[--color-surface-light] p-6 h-full flex flex-col items-center justify-center text-center border border-[--color-border-default]">
-                <span className="text-xs font-bold text-[--color-text-tertiary] uppercase mb-2">Reklama</span>
-                <div className="w-full aspect-square bg-gray-200 flex items-center justify-center mb-4 text-[--color-text-muted] font-mono text-xs">
-                  300x250
-                </div>
-                <p className="text-sm font-bold text-[--color-text-secondary]">
-                  Miejsce na Twoją reklamę
-                </p>
-             </div>
+             <MultimediaHub />
            </div>
         </section>
 
