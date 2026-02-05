@@ -4,9 +4,10 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  /* Keeping Serif for specific editorial/exclusive accents only if needed, but primary headers are now Sans per 2026 spec */
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
 
   /* Premium "TVM24 Redesign" 2026 Palette */
   --color-brand-primary: #C41E3A; /* Classic deep red */
@@ -18,56 +19,109 @@
   
   --color-text-primary: #111827;
   --color-text-secondary: #4B5563;
+  --color-text-tertiary: #9CA3AF;
   
+  /* Modern Radius System */
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
   --radius-xl: 24px;
+  --radius-full: 9999px;
   
-  --shadow-soft: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
-  --shadow-glow: 0 0 15px rgba(196, 30, 58, 0.3);
-  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+  /* Shadows */
+  --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.12);
+  --shadow-glow: 0 0 20px rgba(196, 30, 58, 0.25);
+  
+  /* Glassmorphism */
+  --color-glass-bg: rgba(255, 255, 255, 0.95);
+  --color-glass-border: rgba(255, 255, 255, 0.2);
 }
 
 @layer base {
   * {
-    border-color: #E5E7EB; /* Default border color instead of @apply border-border */
+    border-color: rgba(0, 0, 0, 0.05);
   }
   body {
-    @apply font-sans antialiased bg-[#F8F9FA] text-slate-900;
+    @apply font-sans antialiased bg-[#FAFAFA] text-slate-900;
+    line-height: 1.6;
   }
   
+  /* 2026 Typography Update: Sans-Serif Headers by default for modern look */
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-serif);
+    font-family: var(--font-sans);
     color: var(--color-text-primary);
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+  
+  /* Data / Stats Typography */
+  .font-data {
+    font-family: var(--font-mono);
   }
   
   button, nav, .ui-label, .meta-text {
     font-family: var(--font-sans);
   }
+  
+  a {
+    transition: color 0.2s ease;
+  }
 }
 
 @layer components {
-  .glass-panel {
-    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-[var(--shadow-glass)];
+  /* Glass Card */
+  .glass-card {
+    background: var(--color-glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--color-glass-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
   
-  .card-hover {
-    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lg;
+  .glass-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-hover);
   }
   
-  .section-title {
-    @apply font-serif text-2xl font-bold text-slate-900 mb-6 relative inline-block;
+  /* Buttons */
+  .btn-primary {
+    background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);
+    @apply text-white border-none rounded-[12px] px-6 py-3 font-semibold shadow-lg transition-all duration-300;
+    box-shadow: 0 4px 14px rgba(196, 30, 58, 0.4);
   }
   
-  .section-title::after {
-    content: '';
-    @apply absolute -bottom-2 left-0 w-full h-1 bg-[#C41E3A] rounded-full;
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(196, 30, 58, 0.5);
   }
   
-  .badge-pill {
-    @apply px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest;
+  .btn-secondary {
+    @apply bg-transparent border-2 border-[#C41E3A] text-[#C41E3A] rounded-[12px] px-6 py-3 font-semibold transition-all duration-300 hover:bg-red-50;
+  }
+
+  /* Pills */
+  .category-pill {
+    @apply bg-[#C41E3A] text-white px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider;
+  }
+  
+  .pill-immunoterapia { @apply bg-[#C41E3A]; }
+  .pill-rak-pluca { @apply bg-[#2563EB]; }
+  .pill-rak-piersi { @apply bg-[#DB2777]; }
+  .pill-hematoonkologia { @apply bg-[#7C3AED]; }
+
+  /* Section Spacing */
+  .section-spacing {
+    @apply py-16 gap-8;
+  }
+  
+  /* Image Overlays */
+  .image-overlay {
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.1) 50%, rgba(0, 0, 0, 0.7) 100%);
+  }
+  
+  .video-overlay {
+    background: linear-gradient(135deg, rgba(196, 30, 58, 0.8) 0%, rgba(26, 26, 26, 0.9) 100%);
   }
 }

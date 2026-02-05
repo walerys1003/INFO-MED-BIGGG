@@ -1,0 +1,229 @@
+✨ MODERNIZACJA 2026 - CO ZMIENIĆ
+1. TYPOGRAPHY - Unowocześnienie czcionek
+
+Było (stare):
+
+font-family: Arial, sans-serif;
+
+Ma być (2026):
+
+/* Nagłówki */
+font-family: 'Inter', 'SF Pro Display', -apple-system, sans-serif;
+font-weight: 600;
+letter-spacing: -0.02em;
+
+/* Body */
+font-family: 'Inter', sans-serif;
+font-weight: 400;
+line-height: 1.6;
+
+/* Dane/statystyki */
+font-family: 'JetBrains Mono', monospace;
+
+2. KARTY - Glassmorphism & Soft Shadows
+
+Było (stare):
+
+.card {
+  border: 1px solid #ddd;
+  background: #fff;
+}
+
+Ma być (2026):
+
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+
+3. BORDER-RADIUS - Zaokrąglenia
+
+Było: border-radius: 0 lub 4px
+
+Ma być (2026):
+
+--radius-sm: 8px;    /* małe elementy */
+--radius-md: 12px;   /* karty */
+--radius-lg: 16px;   /* duże karty */
+--radius-xl: 24px;   /* hero sections */
+--radius-full: 9999px; /* pill badges */
+
+4. SPACING - Więcej "oddechu"
+
+Było: Ciasny layout, mało padding
+
+Ma być (2026):
+
+/* Sekcje */
+section {
+  padding: 64px 0;
+  gap: 32px;
+}
+
+/* Karty */
+.card {
+  padding: 24px;
+  gap: 16px;
+}
+
+/* Grid gap */
+.grid {
+  gap: 24px;
+}
+
+5. MICRO-ANIMATIONS
+
+Dodaj:
+
+/* Hover na linkach */
+a {
+  transition: color 0.2s ease;
+}
+
+/* Hover na obrazkach */
+.image-container img {
+  transition: transform 0.4s ease;
+}
+.image-container:hover img {
+  transform: scale(1.05);
+}
+
+/* Fade-in przy scroll */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease-out;
+}
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+6. GRADIENT OVERLAYS na zdjęciach
+
+Było: Brak overlay lub prosty ciemny
+
+Ma być (2026):
+
+.image-overlay {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.1) 50%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
+}
+
+/* Dla kart video */
+.video-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(196, 30, 58, 0.8) 0%,    /* czerwony TVM */
+    rgba(26, 26, 26, 0.9) 100%
+  );
+}
+
+7. BUTTONS - Nowoczesne przyciski
+
+Było:
+
+.button {
+  background: #C41E3A;
+  border: none;
+  padding: 8px 16px;
+}
+
+Ma być (2026):
+
+.button-primary {
+  background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(196, 30, 58, 0.4);
+  transition: all 0.3s ease;
+}
+
+.button-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(196, 30, 58, 0.5);
+}
+
+.button-secondary {
+  background: transparent;
+  border: 2px solid #C41E3A;
+  border-radius: 12px;
+  color: #C41E3A;
+}
+
+8. ETYKIETY KATEGORII (Pills)
+
+Ma być (2026):
+
+.category-pill {
+  background: #C41E3A;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Dla różnych kategorii onkologii */
+.pill-immunoterapia { background: #C41E3A; }
+.pill-rak-pluca { background: #2563EB; }
+.pill-rak-piersi { background: #DB2777; }
+.pill-hematoonkologia { background: #7C3AED; }
+
+📐 LAYOUT STRUCTURE - Modernizacja układu
+Header (sticky, przezroczysty przy scroll)
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.header.scrolled {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+Grid System (CSS Grid zamiast float)
+
+/* Główny layout */
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Bento Grid dla treści */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+}
+
+.card-large { grid-column: span 8; }
+.card-medium { grid-column: span 6; }
+.card-small { grid-column: span 4; }
+.card-full { grid-column: span 12; }

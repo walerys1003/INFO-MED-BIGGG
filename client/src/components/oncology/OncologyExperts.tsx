@@ -62,13 +62,13 @@ const experts = [
 
 export function OncologyExperts() {
   return (
-    <section className="py-20 bg-white">
-      <div className="max-w-[1440px] mx-auto px-4 md:px-8">
+    <section className="bg-white/50 py-16">
+      <div className="max-w-[1400px] mx-auto px-6">
         
         <div className="flex items-end justify-between mb-12">
           <div>
             <span className="text-[#C41E3A] font-bold uppercase tracking-widest text-xs mb-3 block">Board of Experts</span>
-            <h2 className="text-4xl font-serif font-bold text-slate-900">Nasi Eksperci</h2>
+            <h2 className="text-3xl font-bold text-slate-900">Nasi Eksperci</h2>
           </div>
           <button className="group text-xs font-black uppercase tracking-widest text-slate-500 hover:text-[#C41E3A] flex items-center gap-2 transition-colors">
             Wszyscy eksperci <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -76,9 +76,9 @@ export function OncologyExperts() {
         </div>
 
         {/* Carousel */}
-        <div className="flex gap-6 overflow-x-auto pb-12 snap-x no-scrollbar -mx-4 px-4 md:mx-0 md:px-0">
+        <div className="flex gap-6 overflow-x-auto pb-12 snap-x no-scrollbar -mx-6 px-6">
           {experts.map((expert) => (
-            <div key={expert.id} className="min-w-[280px] bg-white rounded-[24px] border border-slate-100 p-6 shadow-xl shadow-slate-200/40 hover:-translate-y-2 transition-transform duration-300 snap-center group relative overflow-hidden">
+            <div key={expert.id} className="min-w-[280px] glass-card p-6 hover:-translate-y-2 transition-transform duration-300 snap-center group relative overflow-hidden bg-white">
               <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-[#C41E3A] to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity"></div>
               
               <div className="flex flex-col items-center text-center">
@@ -96,15 +96,15 @@ export function OncologyExperts() {
 
                 <div className="w-full h-px bg-slate-100 mb-4"></div>
 
-                <p className="text-xs font-medium text-slate-600 mb-6 min-h-[40px] line-clamp-2">
+                <p className="text-xs font-medium text-slate-600 mb-6 min-h-[40px] line-clamp-2 italic">
                    "{expert.quote}"
                 </p>
 
                 <div className="flex gap-2 w-full">
-                   <button className="flex-1 py-2 rounded-lg bg-slate-50 text-slate-600 text-[10px] font-bold uppercase tracking-wide hover:bg-slate-100 transition-colors">
+                   <button className="flex-1 py-2 rounded-[10px] bg-slate-50 text-slate-600 text-[10px] font-bold uppercase tracking-wide hover:bg-slate-100 transition-colors border border-slate-200">
                       Profil
                    </button>
-                   <button className="flex-1 py-2 rounded-lg bg-[#C41E3A] text-white text-[10px] font-bold uppercase tracking-wide hover:bg-[#a01830] transition-colors shadow-lg shadow-red-500/20">
+                   <button className="flex-1 py-2 rounded-[10px] bg-white text-[#C41E3A] text-[10px] font-bold uppercase tracking-wide hover:bg-red-50 transition-colors border border-[#C41E3A]">
                       Pytanie
                    </button>
                 </div>
