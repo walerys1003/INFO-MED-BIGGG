@@ -253,7 +253,7 @@ export function NewsCard({ article, variant = "standard", className }: NewsCardP
       <div className={cn("group flex items-center gap-4 py-4 border-b border-slate-100 last:border-0 hover:bg-slate-50 transition-colors px-3 rounded-xl -mx-3", className)}>
          {/* Optional Mini Image */}
          {article.image ? (
-            <div className="shrink-0 relative w-16 h-16 rounded-lg overflow-hidden shadow-sm group-hover:shadow-md transition-all">
+            <div className="shrink-0 relative w-24 h-20 rounded-lg overflow-hidden shadow-sm group-hover:shadow-md transition-all">
                <img src={article.image} alt="" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
                <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors" />
             </div>
