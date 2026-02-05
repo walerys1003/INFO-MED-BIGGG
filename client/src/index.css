@@ -8,93 +8,40 @@
   --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
 
-  /* Richer, deeper brand palette for 2026 - Optimized for Trust & Stability */
-  --color-brand-primary: #BE123C; /* Rose-700: Elegant, deep crimson */
-  --color-brand-dark: #881337; /* Rose-900 */
-  --color-brand-light: #F43F5E; /* Rose-500 */
-  --color-brand-subtle: #FFF1F2; /* Rose-50 */
+  /* Premium "TVM24 Redesign" 2026 Palette */
+  --color-brand-primary: #C41E3A; /* Classic deep red - Trusted */
+  --color-brand-dark: #8B0000; /* Darker, authoritative red */
+  --color-brand-light: #EF4444; /* Vivid red for modern accents */
   
-  /* Accent Colors for "Modernity" without Kitsch */
-  --color-accent-gold: #B45309; /* Amber-700 */
-  --color-accent-blue: #0F766E; /* Teal-700 */
-  --color-accent-navy: #0F172A; /* Slate-900 */
+  --color-accent-navy: #0F172A; /* Deep Navy - Professional */
+  --color-accent-slate: #334155; /* Slate - Technical */
+  --color-accent-blue: #0284C7; /* Link blue - Information */
   
   --color-surface-white: #FFFFFF;
-  --color-surface-off-white: #F1F5F9; /* Slate-100: Slightly cooler/deeper for contrast with white cards */
-  --color-surface-light: #F8FAFC; /* Slate-50 */
-  --color-surface-muted: #E2E8F0; /* Slate-200 */
-  --color-surface-card: #FFFFFF;
+  --color-surface-off-white: #FAFAFA; /* Warmer, paper-like background */
+  --color-surface-light: #F8FAFC;
+  --color-surface-muted: #F1F5F9;
   
-  --color-text-primary: #0F172A; /* Slate-900: Sharpest black */
-  --color-text-secondary: #334155; /* Slate-700: High readability */
-  --color-text-tertiary: #64748B; /* Slate-500 */
-  --color-text-muted: #94A3B8; /* Slate-400 */
+  --color-text-primary: #111827; /* Near black - Sharp contrast */
+  --color-text-secondary: #4B5563; /* Gray-600 */
+  --color-text-tertiary: #9CA3AF;
   --color-text-inverse: #FFFFFF;
 
-  --color-border-light: #F1F5F9;
-  --color-border-default: #E2E8F0;
-  --color-border-strong: #CBD5E1;
+  --color-border-light: #E5E7EB; /* Gray-200 */
+  --color-border-default: #D1D5DB; /* Gray-300 */
+  --color-border-strong: #9CA3AF; /* Gray-400 */
 
-  /* ... Specialization Colors remain same ... */
-  --color-spec-onkologia: #7C3AED; --color-spec-onkologia-light: #F5F3FF;
+  /* Specialization Colors */
+  --color-spec-onkologia: #C41E3A; --color-spec-onkologia-light: #FEF2F2;
   --color-spec-kardiologia: #BE123C; --color-spec-kardiologia-light: #FFF1F2;
-  --color-spec-diabetologia: #EA580C; --color-spec-diabetologia-light: #FFF7ED;
+  /* ... keep existing ones ... */
   --color-spec-neurologia: #2563EB; --color-spec-neurologia-light: #EFF6FF;
-  --color-spec-pulmonologia: #0891B2; --color-spec-pulmonologia-light: #ECFEFF;
-  --color-spec-reumatologia: #9333EA; --color-spec-reumatologia-light: #FAF5FF;
-  --color-spec-gastroenterologia: #059669; --color-spec-gastroenterologia-light: #ECFDF5;
-  --color-spec-dermatologia: #DB2777; --color-spec-dermatologia-light: #FDF2F8;
-  --color-spec-psychiatria: #4F46E5; --color-spec-psychiatria-light: #EEF2FF;
-  --color-spec-endokrynologia: #D97706; --color-spec-endokrynologia-light: #FFFBEB;
-  --color-spec-infekcjologia: #E11D48; --color-spec-infekcjologia-light: #FFF1F2;
-  --color-spec-hematologia: #9F1239; --color-spec-hematologia-light: #FFF1F2;
-  --color-spec-nefrologia: #0D9488; --color-spec-nefrologia-light: #F0FDFA;
-  --color-spec-anestezjologia: #475569; --color-spec-anestezjologia-light: #F8FAFC;
-  --color-spec-alergologia: #65A30D; --color-spec-alergologia-light: #F7FEE7;
-  --color-spec-urologia: #3B82F6; --color-spec-urologia-light: #EFF6FF;
-  --color-spec-oftalmologia: #06B6D4; --color-spec-oftalmologia-light: #ECFEFF;
-  --color-spec-ginekologia: #EC4899; --color-spec-ginekologia-light: #FDF2F8;
-  --color-spec-ortopedia: #57534E; --color-spec-ortopedia-light: #FAFAF9;
-  --color-spec-laryngologia: #F97316; --color-spec-laryngologia-light: #FFF7ED;
-
-  /* Standard Shadcn/UI mappings */
-  --color-background: var(--color-surface-off-white);
-  --color-foreground: var(--color-text-primary);
   
-  --color-card: var(--color-surface-card);
-  --color-card-foreground: var(--color-text-primary);
+  --radius: 0px; /* SHARP corners for the "Classic News" feel, or minimal radius */
   
-  --color-popover: var(--color-surface-white);
-  --color-popover-foreground: var(--color-text-primary);
-  
-  --color-primary: var(--color-brand-primary);
-  --color-primary-foreground: var(--color-text-inverse);
-  
-  --color-secondary: var(--color-surface-light);
-  --color-secondary-foreground: var(--color-text-primary);
-  
-  --color-muted: var(--color-surface-muted);
-  --color-muted-foreground: var(--color-text-muted);
-  
-  --color-accent: var(--color-surface-light);
-  --color-accent-foreground: var(--color-brand-primary);
-  
-  --color-destructive: #9F1239;
-  --color-destructive-foreground: white;
-  
-  --color-border: var(--color-border-default);
-  --color-input: var(--color-border-default);
-  --color-ring: var(--color-brand-primary);
-  
-  --radius: 1.5rem; /* 24px - significantly rounder for 2026 look */
-  
-  /* Advanced Shadows - Softer, deeper, more ambient */
-  --shadow-sm: 0 2px 4px 0 rgb(0 0 0 / 0.02);
-  --shadow-md: 0 4px 8px -1px rgb(0 0 0 / 0.04), 0 2px 4px -2px rgb(0 0 0 / 0.02);
-  --shadow-lg: 0 12px 24px -4px rgb(0 0 0 / 0.06), 0 4px 6px -4px rgb(0 0 0 / 0.02);
-  --shadow-xl: 0 20px 30px -5px rgb(0 0 0 / 0.07), 0 8px 10px -6px rgb(0 0 0 / 0.02);
-  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.15);
-  --shadow-card-hover: 0 25px 40px -10px rgba(0, 0, 0, 0.08), 0 10px 20px -10px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-elevated: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 }
 
 @layer base {
@@ -102,57 +49,34 @@
     @apply border-border;
   }
   body {
-    @apply font-sans antialiased bg-background text-foreground;
-    /* Clean, almost clinical but warm background */
-    background-color: #F1F5F9; 
-    background-image: none; /* Removing noise/gradients for the ultra-clean look */
+    @apply font-sans antialiased bg-[#F9FAFB] text-slate-900;
   }
   
-  /* Typography Scale - High Contrast, Editorial */
-  h1 {
-    font-size: clamp(2.5rem, 2.25rem + 1.5vw, 3.5rem);
-    line-height: 1.05;
-    font-weight: 800;
-    letter-spacing: -0.04em;
+  /* Typography Scale - Newspaper Elegance */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif);
     color: var(--color-text-primary);
-  }
-  h2 {
-    font-size: clamp(1.85rem, 1.6rem + 1vw, 2.5rem);
-    line-height: 1.15;
     font-weight: 700;
-    letter-spacing: -0.03em;
-    color: var(--color-text-primary);
-  }
-  h3 {
-    font-size: clamp(1.35rem, 1.25rem + 0.5vw, 1.75rem);
-    line-height: 1.3;
-    font-weight: 600;
     letter-spacing: -0.02em;
   }
-  p {
-    line-height: 1.75; 
-    color: var(--color-text-secondary);
+  
+  /* Overrides for specific UI elements to keep them Sans */
+  button, nav, .ui-label, .meta-text {
+    font-family: var(--font-sans);
   }
 }
 
 @layer components {
-  .glass-panel {
-    @apply bg-white/80 backdrop-blur-xl border border-white/40 shadow-sm;
+  /* The "TVM Exclusive" Card Style */
+  .news-card-premium {
+    @apply bg-white border border-slate-200 shadow-sm transition-all duration-300 hover:shadow-md hover:border-slate-300;
   }
   
-  .glass-card {
-    @apply bg-white/90 backdrop-blur-md border border-white/50 shadow-sm transition-all duration-300;
-  }
-  
-  .glass-badge {
-    @apply bg-white/95 backdrop-blur-md shadow-sm border border-white/30;
+  .section-header-serif {
+    @apply font-serif text-2xl font-bold text-slate-900 border-b-2 border-[#C41E3A] pb-2 mb-6 inline-block;
   }
 
-  .hover-lift {
-    @apply transition-transform duration-300 ease-out hover:-translate-y-1;
-  }
-  
-  .text-gradient-brand {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-[--color-brand-primary] to-[--color-brand-light];
+  .red-square-badge {
+    @apply bg-[#C41E3A] text-white px-1.5 py-0.5 text-[10px] font-sans font-bold uppercase tracking-wider inline-block;
   }
 }

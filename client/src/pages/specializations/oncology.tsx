@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { 
   Bell, Search, User, Play, Activity, 
   TrendingUp, ArrowRight, FileText, 
-  Mic, Microscope
+  Mic, Microscope, ChevronRight, Menu, Share2
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Footer } from "@/components/Footer";
@@ -18,19 +18,41 @@ import { OncologyInfographics } from "@/components/oncology/OncologyInfographics
 import { OncologyPartnerZones } from "@/components/oncology/OncologyPartnerZones";
 import { OncologySubscription } from "@/components/oncology/OncologySubscription";
 
-// Data for Oncology Page (Hero Section)
+// Data
 const oncologyTrends = [
-  { id: 1, title: "Immunoterapia CAR-T", growth: "+234%", color: "text-emerald-500" },
-  { id: 2, title: "Terapie celowane EGFR", growth: "+89%", color: "text-emerald-500" },
-  { id: 3, title: "Liquid biopsy", growth: "+67%", color: "text-emerald-500" },
-  { id: 4, title: "Pembrolizumab adjuwant", growth: "+45%", color: "text-emerald-500" },
-  { id: 5, title: "Rak płuca - NSCLC", growth: "+38%", color: "text-emerald-500" },
+  { id: 1, title: "Immunoterapia CAR-T", growth: "+234%" },
+  { id: 2, title: "Terapie celowane EGFR", growth: "+89%" },
+  { id: 3, title: "Liquid biopsy", growth: "+67%" },
 ];
 
-const partners = [
-  { name: "ROCHE", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/Hoffmann-La_Roche_logo.svg/2560px-Hoffmann-La_Roche_logo.svg.png" },
-  { name: "MSD", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e5/MSD_logo.svg/2560px-MSD_logo.svg.png" },
-  { name: "ASTRAZENECA", logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/AstraZeneca_logo.svg/2560px-AstraZeneca_logo.svg.png" },
+const featuredNews = [
+  {
+    id: 1,
+    title: "Przełom w leczeniu raka płuca: Wyniki badania LAURA",
+    excerpt: "Osimertinib w leczeniu uzupełniającym u pacjentów z nieoperacyjnym rakiem płuca w stopniu III z mutacją EGFR - pełna analiza wyników.",
+    image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=800",
+    category: "RAK PŁUCA",
+    author: "prof. dr hab. med. A. Kowalska",
+    date: "Dzisiaj, 08:30"
+  },
+  {
+    id: 2,
+    title: "Nowe standardy w immunoterapii raka endometrium",
+    excerpt: "Dostarlimab w połączeniu z chemioterapią zmienia paradygmat leczenia.",
+    image: "https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?auto=format&fit=crop&q=80&w=800",
+    category: "GINEKOLOGIA",
+    author: "dr n. med. P. Nowak",
+    date: "Wczoraj, 14:15"
+  },
+  {
+    id: 3,
+    title: "Refundacja 2026: Lista nowych cząsteczek onkologicznych",
+    excerpt: "Ministerstwo Zdrowia publikuje projekt nowej listy refundacyjnej. Kluczowe zmiany dla pacjentów.",
+    image: "https://images.unsplash.com/photo-1576086213369-97a306d36557?auto=format&fit=crop&q=80&w=800",
+    category: "SYSTEM OCHRONY ZDROWIA",
+    author: "Redakcja",
+    date: "Wczoraj, 11:00"
+  }
 ];
 
 export default function OncologyPage() {
@@ -45,240 +67,262 @@ export default function OncologyPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#F5F5F5] font-sans selection:bg-rose-200 selection:text-rose-900">
+    <div className="min-h-screen bg-[#F9FAFB] font-sans selection:bg-red-100 selection:text-red-900">
       
-      {/* 1. STICKY HEADER */}
-      <header className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b",
-        isScrolled 
-          ? "bg-white/90 backdrop-blur-md border-slate-200 shadow-sm py-2" 
-          : "bg-white border-transparent py-4"
-      )}>
-        <div className="max-w-[1400px] mx-auto px-4 md:px-6">
-          <div className="flex items-center justify-between">
-            
-            {/* Logo Area */}
-            <div className="flex items-center gap-6">
-              <Link href="/" className="flex items-center gap-2 group">
-                <div className="bg-[#C41E3A] text-white px-2 py-1 font-black text-xl tracking-tighter uppercase rounded-md shadow-sm group-hover:bg-[#8B0000] transition-colors">
-                  TVM
-                </div>
-                <div className="flex flex-col -space-y-1">
-                  <span className="text-slate-900 font-black text-xl tracking-tighter">24</span>
-                </div>
-              </Link>
-              <div className="hidden md:flex items-center gap-3 pl-6 border-l border-slate-200">
-                <div className="w-2 h-2 bg-[#C41E3A] rounded-full animate-pulse"></div>
-                <span className="text-sm font-black uppercase tracking-widest text-[#C41E3A]">Onkologia</span>
+      {/* 1. COMPACT PREMIUM HEADER */}
+      <header className="bg-white border-b border-slate-200 sticky top-0 z-50">
+        {/* Top Utility Bar */}
+        <div className="bg-[#111827] text-white py-1.5 px-4 text-[10px] font-medium tracking-wide hidden md:block">
+          <div className="max-w-[1400px] mx-auto flex justify-between items-center">
+            <div className="flex gap-6">
+              <span>INFO MED PROFESSIONAL</span>
+              <span className="text-slate-400">Dla Lekarzy i Farmaceutów</span>
+            </div>
+            <div className="flex gap-4 text-slate-300">
+              <span className="hover:text-white cursor-pointer">Logowanie</span>
+              <span className="hover:text-white cursor-pointer">Rejestracja</span>
+              <span className="hover:text-white cursor-pointer">Newsletter</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Main Nav */}
+        <div className="max-w-[1400px] mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-8">
+            <Link href="/" className="flex items-center gap-2 group">
+              <div className="bg-[#C41E3A] text-white px-2 py-1 font-serif font-black text-2xl tracking-tighter shadow-sm">
+                TVM
               </div>
+              <div className="flex flex-col -space-y-1">
+                <span className="text-slate-900 font-black text-2xl tracking-tighter font-serif">24</span>
+              </div>
+            </Link>
+            
+            <div className="hidden lg:flex items-center h-full">
+              <div className="w-px h-8 bg-slate-200 mx-4"></div>
+              <span className="text-[#C41E3A] font-serif font-bold text-lg tracking-wide uppercase">Onkologia</span>
             </div>
 
-            {/* Navigation */}
-            <nav className="hidden lg:flex items-center gap-6">
-              {['Aktualności', 'Eksperci', 'Video', 'Podcast', 'Case Study', 'Raporty', 'Wytyczne'].map((item) => (
-                <a key={item} href="#" className="text-xs font-bold uppercase tracking-wide text-slate-600 hover:text-[#C41E3A] transition-colors">
+            <nav className="hidden xl:flex items-center gap-1 ml-4">
+              {['Wiadomości', 'Klinika', 'Konferencje', 'Leki', 'Wytyczne', 'Premium'].map((item) => (
+                <a key={item} href="#" className="px-3 py-2 text-xs font-bold uppercase tracking-wide text-slate-600 hover:text-[#C41E3A] hover:bg-slate-50 transition-colors rounded-sm">
                   {item}
                 </a>
               ))}
             </nav>
+          </div>
 
-            {/* Actions */}
-            <div className="flex items-center gap-3">
-              <button className="p-2 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-full transition-colors">
-                <Search className="w-5 h-5" />
-              </button>
-              <button className="p-2 text-slate-500 hover:text-slate-900 hover:bg-slate-100 rounded-full transition-colors relative">
-                <Bell className="w-5 h-5" />
-                <span className="absolute top-2 right-2 w-2 h-2 bg-[#C41E3A] rounded-full border border-white"></span>
-              </button>
-              <button className="hidden sm:flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-full text-xs font-bold uppercase tracking-wide hover:bg-[#C41E3A] transition-colors shadow-lg hover:shadow-[#C41E3A]/20">
-                <User className="w-4 h-4" />
-                <span>Strefa Lekarza</span>
-              </button>
-            </div>
+          <div className="flex items-center gap-2">
+            <button className="p-2 text-slate-600 hover:bg-slate-100 rounded-full">
+              <Search className="w-5 h-5" />
+            </button>
+            <button className="md:hidden p-2 text-slate-600">
+              <Menu className="w-6 h-6" />
+            </button>
           </div>
         </div>
       </header>
 
-      <main className="pt-24">
+      <main className="pb-20">
         
-        {/* 2. HERO SECTION - "ONCOLOGY COMMAND CENTER" */}
-        <section className="max-w-[1400px] mx-auto px-4 md:px-6 mb-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* 2. SPLIT HERO SECTION (TVM Redesign Style) */}
+        <section className="bg-white border-b border-slate-200 py-8 md:py-12">
+          <div className="max-w-[1400px] mx-auto px-4 md:px-6">
             
-            {/* Left: Main Dashboard (8 cols) */}
-            <div className="lg:col-span-8 flex flex-col gap-6">
+            <div className="flex items-center gap-2 mb-6">
+              <span className="w-2 h-2 bg-[#C41E3A]"></span>
+              <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-[#C41E3A]">Temat Dnia</h2>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
               
-              {/* Header Card */}
-              <div className="bg-white rounded-3xl p-8 border border-slate-200 shadow-xl relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-rose-50 rounded-full blur-3xl -mr-16 -mt-16 opacity-50"></div>
-                <div className="relative z-10">
-                  <div className="flex items-center gap-3 mb-4">
-                    <span className="bg-slate-100 text-slate-600 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest">
-                      Centrum Wiedzy
-                    </span>
-                    <span className="text-slate-400 text-xs font-mono">ID: ONCO-2026-X</span>
-                  </div>
+              {/* Left: Multimedia/Live (7 cols) */}
+              <div className="lg:col-span-7">
+                <div className="relative aspect-video bg-slate-900 group cursor-pointer overflow-hidden shadow-lg border border-slate-200">
+                  <img src="https://source.unsplash.com/random/1200x800?conference,medical" className="w-full h-full object-cover opacity-80 group-hover:opacity-60 transition-opacity duration-500" />
                   
-                  <h1 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight mb-2">
-                    INFO MED <span className="text-[#C41E3A]">ONKOLOGIA</span>
-                  </h1>
-                  <p className="text-lg text-slate-600 font-medium mb-8 max-w-2xl">
-                    Centrum wiedzy onkologicznej dla polskich specjalistów. 
-                    Najnowsze doniesienia, algorytmy terapeutyczne i analizy AI.
-                  </p>
-
-                  <div className="grid grid-cols-2 sm:grid-cols-5 gap-4">
-                    {[
-                      { icon: FileText, count: 247, label: "Artykuły" },
-                      { icon: Play, count: 89, label: "Video" },
-                      { icon: Mic, count: 34, label: "Podcast" },
-                      { icon: Activity, count: 156, label: "Infograf." },
-                      { icon: Microscope, count: 12, label: "Eksperci" },
-                    ].map((stat, idx) => (
-                      <div key={idx} className="bg-slate-50 border border-slate-100 rounded-2xl p-3 text-center hover:bg-white hover:shadow-md transition-all cursor-pointer group">
-                        <stat.icon className="w-5 h-5 mx-auto mb-2 text-slate-400 group-hover:text-[#C41E3A] transition-colors" />
-                        <div className="text-xl font-black text-slate-900 leading-none mb-1 font-mono">{stat.count}</div>
-                        <div className="text-[9px] font-bold uppercase tracking-wider text-slate-500">{stat.label}</div>
-                      </div>
-                    ))}
+                  {/* Live Badge */}
+                  <div className="absolute top-4 left-4 flex items-center gap-2 bg-[#C41E3A] text-white px-3 py-1 text-[10px] font-bold uppercase tracking-widest shadow-md animate-pulse">
+                    <span className="w-2 h-2 bg-white rounded-full"></span> Transmisja na żywo
                   </div>
-                </div>
-              </div>
 
-              {/* Live & Trending Row */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                
-                {/* Live Module */}
-                <div className="bg-[#1A1A1A] rounded-3xl p-1 overflow-hidden shadow-2xl relative group cursor-pointer">
-                  <div className="absolute inset-0 bg-gradient-to-br from-[#C41E3A]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                  <div className="bg-[#222] rounded-[20px] p-6 h-full flex flex-col justify-between relative z-10 border border-white/5">
-                    <div>
-                      <div className="flex items-center justify-between mb-6">
-                        <span className="flex items-center gap-2 text-[#C41E3A] text-[10px] font-black uppercase tracking-widest">
-                          <span className="relative flex h-2 w-2">
-                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                            <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
-                          </span>
-                          Live Now
-                        </span>
-                        <span className="text-white/40 text-[10px] font-mono">156 widzów</span>
-                      </div>
-                      <h3 className="text-white text-xl font-bold mb-2 leading-tight">Immunoterapia 2026: Nowe perspektywy</h3>
-                      <p className="text-white/60 text-xs mb-4">Webinar na żywo z prof. K. Nowakiem</p>
+                  {/* Play Button Overlay */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="w-20 h-20 bg-white/10 backdrop-blur-sm border border-white/30 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                      <Play className="w-8 h-8 text-white fill-white ml-1" />
                     </div>
-                    <button className="w-full bg-[#C41E3A] hover:bg-[#8B0000] text-white py-3 rounded-xl text-xs font-bold uppercase tracking-widest transition-all flex items-center justify-center gap-2">
-                      <Play className="w-3 h-3 fill-current" /> Dołącz do transmisji
-                    </button>
+                  </div>
+
+                  {/* Title Overlay */}
+                  <div className="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/90 via-black/50 to-transparent">
+                    <h1 className="text-2xl md:text-4xl font-serif font-bold text-white leading-tight mb-2 drop-shadow-md">
+                      Konferencja w Łodzi: Biomechanika Przyszłości 2026
+                    </h1>
+                    <p className="text-slate-200 text-sm md:text-base font-sans font-medium max-w-2xl line-clamp-2">
+                      Eksperci z całego świata dyskutują o nowych technologiach w chirurgii onkologicznej. Dołącz do transmisji online.
+                    </p>
                   </div>
                 </div>
+              </div>
 
-                {/* Trending Stats */}
-                <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm">
-                  <div className="flex items-center gap-2 mb-6 border-b border-slate-100 pb-4">
-                    <TrendingUp className="w-4 h-4 text-[#C41E3A]" />
-                    <span className="text-xs font-black uppercase tracking-widest text-slate-900">Trending w Onkologii</span>
-                  </div>
-                  <div className="space-y-4">
-                    {oncologyTrends.map((trend, idx) => (
-                      <div key={trend.id} className="flex items-center justify-between group cursor-pointer">
-                        <div className="flex items-center gap-3">
-                          <span className="text-xs font-mono font-bold text-slate-300 w-4">{idx + 1}.</span>
-                          <span className="text-sm font-bold text-slate-700 group-hover:text-[#C41E3A] transition-colors">{trend.title}</span>
-                        </div>
-                        <span className={`text-xs font-mono font-bold ${trend.color} bg-emerald-50 px-1.5 py-0.5 rounded`}>{trend.growth}</span>
+              {/* Right: Featured News List (5 cols) */}
+              <div className="lg:col-span-5 flex flex-col justify-between h-full">
+                <div className="space-y-6">
+                  {featuredNews.map((news) => (
+                    <div key={news.id} className="group cursor-pointer flex gap-4 items-start pb-6 border-b border-slate-100 last:border-0 last:pb-0">
+                      <div className="w-32 aspect-[4/3] shrink-0 bg-slate-100 overflow-hidden shadow-sm relative">
+                         <img src={news.image} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                         {news.category === "RAK PŁUCA" && <div className="absolute top-0 right-0 w-3 h-3 bg-[#C41E3A]"></div>}
                       </div>
-                    ))}
-                  </div>
-                  <div className="mt-6 pt-4 border-t border-slate-100 text-center">
-                    <button className="text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-slate-900 transition-colors flex items-center justify-center gap-1 mx-auto">
-                      Zobacz pełny raport <ArrowRight className="w-3 h-3" />
-                    </button>
-                  </div>
-                </div>
-
-              </div>
-
-            </div>
-
-            {/* Right: Sidebar / Sticky (4 cols) */}
-            <div className="lg:col-span-4 flex flex-col gap-6">
-              
-              {/* Subscribe Box */}
-              <div className="bg-[#C41E3A] rounded-3xl p-6 text-white shadow-xl shadow-red-900/20 relative overflow-hidden group h-full">
-                <div className="absolute top-0 right-0 w-32 h-32 bg-white rounded-full blur-[50px] opacity-10 group-hover:opacity-20 transition-opacity"></div>
-                <div className="relative z-10 flex flex-col h-full justify-between">
-                  <div>
-                    <h3 className="text-xl font-black mb-2">Bądź na bieżąco</h3>
-                    <p className="text-white/80 text-xs mb-6">
-                      Otrzymuj codzienne podsumowanie najważniejszych doniesień onkologicznych oraz alerty o nowych terapiach.
-                    </p>
-                  </div>
-                  <div className="space-y-3">
-                    <input type="email" placeholder="Twój adres e-mail" className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-white placeholder:text-white/50 text-sm focus:outline-none focus:bg-white/20 transition-colors" />
-                    <button className="w-full bg-white text-[#C41E3A] py-3 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-slate-50 transition-colors shadow-lg">
-                      Zapisz się
-                    </button>
-                    <p className="text-[10px] text-white/40 text-center mt-2">
-                      Dołącz do 12,400+ onkologów
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </section>
-
-        {/* 3. PARTNERS STRIP */}
-        <section className="max-w-[1400px] mx-auto px-4 md:px-6 mb-20">
-          <div className="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm">
-             <div className="flex flex-col md:flex-row items-center justify-between gap-8">
-               <div className="md:w-64 shrink-0 border-r border-slate-100 pr-8 mr-4">
-                 <span className="text-[10px] font-bold uppercase tracking-widest text-[#C41E3A] block mb-1">Strefa Partnera</span>
-                 <h3 className="text-lg font-black text-slate-900 leading-tight">Partnerzy Strategiczni Onkologii</h3>
-               </div>
-               <div className="flex-1 grid grid-cols-2 md:grid-cols-4 gap-8 items-center opacity-60 grayscale hover:grayscale-0 hover:opacity-100 transition-all duration-500">
-                  {partners.map((partner, idx) => (
-                    <div key={idx} className="h-12 flex items-center justify-center bg-slate-50 rounded-lg p-2 hover:bg-white hover:shadow-sm transition-all cursor-pointer border border-transparent hover:border-slate-100">
-                      <img src={partner.logo} alt={partner.name} className="max-h-full max-w-full object-contain" />
+                      <div>
+                        <div className="flex items-center gap-2 mb-1.5">
+                          <span className="text-[9px] font-bold uppercase tracking-widest text-[#C41E3A]">{news.category}</span>
+                          <span className="text-[9px] text-slate-400 font-medium">| {news.date}</span>
+                        </div>
+                        <h3 className="font-serif font-bold text-lg leading-snug text-slate-900 group-hover:text-[#C41E3A] transition-colors mb-2">
+                          {news.title}
+                        </h3>
+                        <p className="text-xs text-slate-500 leading-relaxed line-clamp-2 font-sans">
+                          {news.excerpt}
+                        </p>
+                      </div>
                     </div>
                   ))}
-                  <div className="h-12 bg-slate-50 rounded-lg flex items-center justify-center text-xs font-bold text-slate-400">
-                     + Zostań Partnerem
+                </div>
+                
+                {/* Trending Strip */}
+                <div className="mt-6 pt-4 border-t-2 border-slate-900">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-xs font-bold uppercase tracking-widest text-slate-900 flex items-center gap-2">
+                      <TrendingUp className="w-4 h-4 text-[#C41E3A]" /> Trendy
+                    </span>
                   </div>
-               </div>
-               <div className="shrink-0 pl-8 border-l border-slate-100">
-                  <button className="text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-[#C41E3A] flex items-center gap-1 transition-colors">
-                    Współpraca <ArrowRight className="w-3 h-3" />
-                  </button>
-               </div>
-             </div>
+                  <div className="flex flex-wrap gap-2">
+                    {oncologyTrends.map(t => (
+                      <span key={t.id} className="bg-slate-100 hover:bg-[#C41E3A] hover:text-white px-2 py-1 text-[10px] font-bold uppercase transition-colors cursor-pointer text-slate-600 border border-slate-200">
+                        {t.title} <span className="opacity-50 ml-1">{t.growth}</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+            </div>
           </div>
         </section>
 
-        {/* 4. EXPERTS SECTION (NEW) */}
+        {/* 3. EXCLUSIVE MED / EDITORIAL SECTION */}
+        <section className="max-w-[1400px] mx-auto px-4 md:px-6 py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+            
+            {/* Left Sidebar: Editorial / Experts (3 cols) */}
+            <div className="lg:col-span-3 border-r border-slate-200 pr-8 hidden lg:block">
+              <h3 className="font-serif font-bold text-xl text-[#C41E3A] mb-6 pb-2 border-b border-slate-200">
+                Redakcja
+              </h3>
+              <div className="space-y-6">
+                {[1, 2, 3, 4, 5].map((i) => (
+                  <div key={i} className="flex gap-3 items-center group cursor-pointer">
+                    <div className="w-10 h-10 rounded-full bg-slate-200 overflow-hidden grayscale group-hover:grayscale-0 transition-all">
+                      <img src={`https://source.unsplash.com/random/100x100?person,${i}`} className="w-full h-full object-cover" />
+                    </div>
+                    <div>
+                      <h4 className="text-xs font-bold text-slate-900 group-hover:text-[#C41E3A] transition-colors">Prof. Jan Nowak</h4>
+                      <p className="text-[10px] text-slate-500 uppercase tracking-wide">Onkolog Kliniczny</p>
+                    </div>
+                    <div className="ml-auto opacity-0 group-hover:opacity-100 transition-opacity">
+                      <ArrowRight className="w-3 h-3 text-[#C41E3A]" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Ad / Promo Slot */}
+              <div className="mt-12 bg-slate-100 p-6 text-center border border-slate-200">
+                <span className="text-[9px] text-slate-400 uppercase tracking-widest block mb-2">Reklama</span>
+                <h4 className="font-serif font-bold text-slate-900 mb-2">Konferencja ASCO 2026</h4>
+                <p className="text-xs text-slate-500 mb-4">Zarejestruj się już teraz.</p>
+                <button className="text-[10px] font-bold uppercase bg-slate-900 text-white px-4 py-2 hover:bg-[#C41E3A] transition-colors w-full">
+                  Sprawdź
+                </button>
+              </div>
+            </div>
+
+            {/* Main Content: Exclusive Med (9 cols) */}
+            <div className="lg:col-span-9">
+              <div className="flex items-center gap-3 mb-8">
+                <div className="bg-[#C41E3A] text-white px-2 py-0.5 text-xs font-bold uppercase tracking-widest">
+                  TVM24
+                </div>
+                <h2 className="text-xl font-sans font-bold uppercase tracking-widest text-slate-400">Exclusive Med</h2>
+                <div className="h-px bg-slate-200 flex-1 ml-4"></div>
+                <Link href="#" className="text-xs font-bold text-slate-500 hover:text-[#C41E3A] uppercase tracking-wide">
+                  Zobacz wszystkie
+                </Link>
+              </div>
+
+              {/* Exclusive Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12">
+                {[1, 2].map((item) => (
+                  <div key={item} className="group">
+                    <div className="mb-4 overflow-hidden relative aspect-[16/9] shadow-sm">
+                      <img src={`https://source.unsplash.com/random/800x600?surgery,${item}`} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 grayscale-[20%] group-hover:grayscale-0" />
+                      <div className="absolute bottom-0 left-0 bg-[#C41E3A] text-white px-3 py-1 text-[10px] font-bold uppercase tracking-widest">
+                        Case Study
+                      </div>
+                    </div>
+                    <h3 className="font-serif font-bold text-2xl text-slate-900 leading-tight mb-3 group-hover:text-[#C41E3A] transition-colors">
+                      Nowatorska metoda resekcji guza trzustki z użyciem robota da Vinci
+                    </h3>
+                    <div className="flex gap-4 text-xs text-slate-500 font-medium mb-3 border-l-2 border-[#C41E3A] pl-3">
+                      <span>Prof. W. Kowalczyk</span>
+                      <span>•</span>
+                      <span>Czytania: 8 min</span>
+                    </div>
+                    <p className="text-sm text-slate-600 leading-relaxed font-sans line-clamp-3">
+                      Szczegółowy opis przypadku pacjenta z zaawansowanym stadium nowotworu, u którego zastosowano eksperymentalną terapię skojarzoną przed zabiegiem operacyjnym.
+                    </p>
+                  </div>
+                ))}
+              </div>
+
+              {/* Secondary Row - 3 Cols */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-12 pt-12 border-t border-slate-100">
+                {[1, 2, 3].map((item) => (
+                  <div key={item} className="group flex flex-col h-full bg-white border border-slate-100 p-4 hover:shadow-lg transition-all hover:-translate-y-1 hover:border-slate-200">
+                    <div className="flex items-center justify-between mb-3">
+                      <span className="text-[9px] font-bold uppercase tracking-widest text-[#C41E3A]">Farma Med</span>
+                      <Share2 className="w-3 h-3 text-slate-300 hover:text-slate-600 cursor-pointer" />
+                    </div>
+                    <h4 className="font-serif font-bold text-lg leading-snug text-slate-900 mb-3 group-hover:text-[#C41E3A] transition-colors">
+                      Zamknięcie fabryki leków w Europie: Konsekwencje
+                    </h4>
+                    <div className="mt-auto pt-3 flex items-center gap-2">
+                      <div className="w-1/3 h-1 bg-[#C41E3A]"></div>
+                      <div className="w-full h-1 bg-slate-100"></div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        {/* 4. MODULAR COMPONENTS INTEGRATION */}
+        {/* We keep the functional components but style them to match the new clean look if possible, 
+            or wrap them in sections that match the design system. */}
+        
+        <div className="border-t border-slate-200 bg-[#F8FAFC]">
+          <OncologyPartnerZones />
+        </div>
+
         <OncologyExperts />
-
-        {/* 5. CONTENT HUB (NEW) */}
-        <OncologyContentHub />
-
-        {/* 6. INTERACTIVE CASE STUDIES (NEW) */}
-        <OncologyCaseStudies />
-
-        {/* 7. MEDICAL INSIGHTS (NEW) */}
         <OncologyMedicalInsights />
-
-        {/* 8. VIDEO HUB (NEW) */}
         <OncologyVideoHub />
-
-        {/* 9. INFOGRAPHICS (NEW) */}
+        <OncologyCaseStudies />
+        <OncologyContentHub />
         <OncologyInfographics />
-
-        {/* 10. PARTNER ZONES (NEW) */}
-        <OncologyPartnerZones />
-
-        {/* 11. SUBSCRIPTION (NEW) */}
         <OncologySubscription />
 
       </main>
