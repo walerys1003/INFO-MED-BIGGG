@@ -154,7 +154,6 @@ export function MultimediaHub() {
       </div>
     </div>
   );
-  );
 }
 
 export default MultimediaHub;
