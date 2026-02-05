@@ -91,7 +91,7 @@ export default function Home() {
 
         {/* OPINION & LIST SECTION */}
         <section className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-16 border-t border-[--color-border-light] pt-8">
-           <div className="md:col-span-4">
+           <div className="md:col-span-3">
              <div className="flex items-center gap-2 mb-4">
                <div className="w-1 h-6 bg-[--color-text-primary]"></div>
                <h3 className="text-xl font-bold uppercase tracking-wider">Opinie Ekspertów</h3>
@@ -103,7 +103,7 @@ export default function Home() {
              </div>
            </div>
            
-           <div className="md:col-span-5">
+           <div className="md:col-span-4">
              <div className="flex items-center gap-2 mb-4">
                <div className="w-1 h-6 bg-[--color-brand-primary]"></div>
                <h3 className="text-xl font-bold uppercase tracking-wider">Najważniejsze dzisiaj</h3>
@@ -116,7 +116,7 @@ export default function Home() {
              </div>
            </div>
            
-           <div className="md:col-span-3">
+           <div className="md:col-span-5">
              <MultimediaHub />
            </div>
         </section>
