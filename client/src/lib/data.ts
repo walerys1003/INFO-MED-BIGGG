@@ -10,7 +10,7 @@ export interface Specialization {
 
 export const specializations: Specialization[] = [
   // Premium - Level 1
-  { id: "onkologia", name: "ONKOLOGIA", colorVar: "--color-spec-onkologia", lightColorVar: "--color-spec-onkologia-light", slug: "onkologia" },
+  { id: "onkologia", name: "ONKOLOGIA", colorVar: "--color-spec-onkologia", lightColorVar: "--color-spec-onkologia-light", slug: "onkologia" }, // Link: /onkologia
   { id: "kardiologia", name: "KARDIOLOGIA", colorVar: "--color-spec-kardiologia", lightColorVar: "--color-spec-kardiologia-light", slug: "kardiologia" },
   { id: "neurologia", name: "NEUROLOGIA", colorVar: "--color-spec-neurologia", lightColorVar: "--color-spec-neurologia-light", slug: "neurologia" },
   { id: "diabetologia", name: "DIABETOLOGIA", colorVar: "--color-spec-diabetologia", lightColorVar: "--color-spec-diabetologia-light", slug: "diabetologia" },

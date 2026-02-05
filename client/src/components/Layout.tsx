@@ -98,13 +98,18 @@ export function Header() {
               Home
             </Link>
             {specializations.map((spec) => (
-              <a
+              <Link
                 key={spec.id}
-                href={`#${spec.slug}`}
-                className="group shrink-0 px-3.5 py-1 text-[10px] md:text-[11px] font-bold text-[--color-text-secondary] uppercase tracking-wider hover:text-[--color-brand-primary] bg-white/50 hover:bg-white rounded-full transition-all whitespace-nowrap border border-transparent hover:border-slate-200 hover:shadow-sm"
+                href={spec.id === 'onkologia' ? '/onkologia' : `/#${spec.slug}`}
+                className={cn(
+                  "group shrink-0 px-3.5 py-1 text-[10px] md:text-[11px] font-bold uppercase tracking-wider transition-all whitespace-nowrap border rounded-full hover:shadow-sm",
+                  spec.id === 'onkologia' 
+                    ? "text-white bg-[#C41E3A] border-[#C41E3A] hover:bg-[#A01830] hover:border-[#A01830]" 
+                    : "text-[--color-text-secondary] bg-white/50 hover:bg-white border-transparent hover:border-slate-200 hover:text-[--color-brand-primary]"
+                )}
               >
                 {spec.name}
-              </a>
+              </Link>
             ))}
           </nav>
         </div>

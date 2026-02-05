@@ -1,0 +1,555 @@
+# 📋 WYTYCZNE WIZUALNE DLA REPLIT.COM
+## Podstrona INFO MED ONKOLOGIA - Styl bazowy + Modernizacja 2026
+
+---
+
+## 🎯 ZAŁOŻENIE GŁÓWNE
+
+**Bazuj na załączonym designie TVM24** (czerwono-biały, klasyczny portal newsowy) ale **zmodernizuj go** do standardów 2026 zachowując rozpoznawalność marki.
+
+---
+
+## 🎨 STYL WIZUALNY - CO ZACHOWAĆ Z ORYGINAŁU
+
+### Kolorystyka bazowa (zachować):
+```css
+:root {
+  --primary-red: #C41E3A;        /* Czerwony TVM24 - główny akcent */
+  --secondary-red: #8B0000;      /* Ciemniejszy czerwony */
+  --text-dark: #1A1A1A;          /* Tekst główny */
+  --text-gray: #666666;          /* Tekst pomocniczy */
+  --background-white: #FFFFFF;   /* Tło kart */
+  --background-light: #F5F5F5;   /* Tło sekcji */
+  --border-light: #E0E0E0;       /* Obramowania */
+}
+```
+
+### Elementy do zachowania:
+- Logo TVM24 w lewym górnym rogu
+- Czerwone akcenty i etykiety kategorii
+- Biało-szare tło
+- Układ: nagłówek → hero → sekcje treści → sidebar
+- Czerwone przyciski "ZOBACZ WIĘCEJ"
+- Etykiety kategorii (czerwone pill badges)
+
+---
+
+## ✨ MODERNIZACJA 2026 - CO ZMIENIĆ
+
+### 1. TYPOGRAPHY - Unowocześnienie czcionek
+
+**Było (stare):**
+```css
+font-family: Arial, sans-serif;
+```
+
+**Ma być (2026):**
+```css
+/* Nagłówki */
+font-family: 'Inter', 'SF Pro Display', -apple-system, sans-serif;
+font-weight: 600;
+letter-spacing: -0.02em;
+
+/* Body */
+font-family: 'Inter', sans-serif;
+font-weight: 400;
+line-height: 1.6;
+
+/* Dane/statystyki */
+font-family: 'JetBrains Mono', monospace;
+```
+
+### 2. KARTY - Glassmorphism & Soft Shadows
+
+**Było (stare):**
+```css
+.card {
+  border: 1px solid #ddd;
+  background: #fff;
+}
+```
+
+**Ma być (2026):**
+```css
+.card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+```
+
+### 3. BORDER-RADIUS - Zaokrąglenia
+
+**Było:** `border-radius: 0` lub `4px`
+
+**Ma być (2026):**
+```css
+--radius-sm: 8px;    /* małe elementy */
+--radius-md: 12px;   /* karty */
+--radius-lg: 16px;   /* duże karty */
+--radius-xl: 24px;   /* hero sections */
+--radius-full: 9999px; /* pill badges */
+```
+
+### 4. SPACING - Więcej "oddechu"
+
+**Było:** Ciasny layout, mało padding
+
+**Ma być (2026):**
+```css
+/* Sekcje */
+section {
+  padding: 64px 0;
+  gap: 32px;
+}
+
+/* Karty */
+.card {
+  padding: 24px;
+  gap: 16px;
+}
+
+/* Grid gap */
+.grid {
+  gap: 24px;
+}
+```
+
+### 5. MICRO-ANIMATIONS
+
+**Dodaj:**
+```css
+/* Hover na linkach */
+a {
+  transition: color 0.2s ease;
+}
+
+/* Hover na obrazkach */
+.image-container img {
+  transition: transform 0.4s ease;
+}
+.image-container:hover img {
+  transform: scale(1.05);
+}
+
+/* Fade-in przy scroll */
+.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease-out;
+}
+.animate-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+```
+
+### 6. GRADIENT OVERLAYS na zdjęciach
+
+**Było:** Brak overlay lub prosty ciemny
+
+**Ma być (2026):**
+```css
+.image-overlay {
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(0, 0, 0, 0.1) 50%,
+    rgba(0, 0, 0, 0.7) 100%
+  );
+}
+
+/* Dla kart video */
+.video-overlay {
+  background: linear-gradient(
+    135deg,
+    rgba(196, 30, 58, 0.8) 0%,    /* czerwony TVM */
+    rgba(26, 26, 26, 0.9) 100%
+  );
+}
+```
+
+### 7. BUTTONS - Nowoczesne przyciski
+
+**Było:**
+```css
+.button {
+  background: #C41E3A;
+  border: none;
+  padding: 8px 16px;
+}
+```
+
+**Ma być (2026):**
+```css
+.button-primary {
+  background: linear-gradient(135deg, #C41E3A 0%, #8B0000 100%);
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(196, 30, 58, 0.4);
+  transition: all 0.3s ease;
+}
+
+.button-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(196, 30, 58, 0.5);
+}
+
+.button-secondary {
+  background: transparent;
+  border: 2px solid #C41E3A;
+  border-radius: 12px;
+  color: #C41E3A;
+}
+```
+
+### 8. ETYKIETY KATEGORII (Pills)
+
+**Ma być (2026):**
+```css
+.category-pill {
+  background: #C41E3A;
+  color: white;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Dla różnych kategorii onkologii */
+.pill-immunoterapia { background: #C41E3A; }
+.pill-rak-pluca { background: #2563EB; }
+.pill-rak-piersi { background: #DB2777; }
+.pill-hematoonkologia { background: #7C3AED; }
+```
+
+---
+
+## 📐 LAYOUT STRUCTURE - Modernizacja układu
+
+### Header (sticky, przezroczysty przy scroll)
+```css
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+}
+
+.header.scrolled {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+```
+
+### Grid System (CSS Grid zamiast float)
+```css
+/* Główny layout */
+.main-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap: 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Bento Grid dla treści */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 24px;
+}
+
+.card-large { grid-column: span 8; }
+.card-medium { grid-column: span 6; }
+.card-small { grid-column: span 4; }
+.card-full { grid-column: span 12; }
+```
+
+---
+
+## 🖼️ KOMPONENTY - Specyfikacje
+
+### 1. HERO VIDEO SECTION
+```
+┌─────────────────────────────────────────────────────────────────┐
+│                                                                 │
+│  ┌───────────────────────────────────────────────────────────┐  │
+│  │                                                           │  │
+│  │              🔴 TRANSMISJA NA ŻYWO                        │  │
+│  │                                                           │  │
+│  │                    ▶ PLAY                                 │  │
+│  │              (video thumbnail)                            │  │
+│  │                                                           │  │
+│  │  ┌─────────────────────────────────────────────────────┐  │  │
+│  │  │ gradient overlay                                    │  │  │
+│  │  │                                                     │  │  │
+│  │  │ [PILL: KONFERENCJA]                                │  │  │
+│  │  │ Tytuł wydarzenia na 2 linijki                      │  │  │
+│  │  │ 👥 234 ogląda • 🕐 45 min                          │  │  │
+│  │  └─────────────────────────────────────────────────────┘  │  │
+│  │                                                           │  │
+│  └───────────────────────────────────────────────────────────┘  │
+│                                                                 │
+│  border-radius: 24px                                            │
+│  overflow: hidden                                               │
+│  box-shadow: 0 8px 32px rgba(0,0,0,0.15)                       │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+```
+
+### 2. KARTA ARTYKUŁU
+```
+┌────────────────────────────────────────┐
+│  ┌──────────────────────────────────┐  │
+│  │                                  │  │
+│  │         ZDJĘCIE                  │  │  border-radius: 12px
+│  │         aspect-ratio: 16/9       │  │  overflow: hidden
+│  │                                  │  │
+│  │  [PILL: KATEGORIA]               │  │  position: absolute
+│  │                                  │  │
+│  └──────────────────────────────────┘  │
+│                                        │
+│  TYTUŁ ARTYKUŁU NA                     │  font-size: 18px
+│  MAKSYMALNIE 2 LINIJKI                 │  font-weight: 600
+│                                        │
+│  Lead artykułu z opisem na             │  font-size: 14px
+│  2-3 linijki tekstu...                 │  color: #666
+│                                        │
+│  ───────────────────────────────────   │
+│  👁️ 1,234  •  🕐 2 godz.  •  💬 23    │  font-size: 12px
+│                                        │  color: #999
+└────────────────────────────────────────┘
+
+padding: 0 0 20px 0
+border-radius: 16px
+background: white
+box-shadow: 0 4px 24px rgba(0,0,0,0.06)
+```
+
+### 3. KARTA EKSPERTA
+```
+┌────────────────────────────────────────┐
+│                                        │
+│  ┌──────────┐                          │
+│  │          │  prof. dr hab. n. med.   │
+│  │  ZDJĘCIE │  IMIĘ NAZWISKO           │  font-weight: 600
+│  │  80x80   │  ─────────────────────   │
+│  │  okrągłe │  Specjalizacja           │  font-size: 13px
+│  │  🟢      │  Instytucja              │  color: #666
+│  └──────────┘                          │
+│                                        │
+│  "Cytat eksperta na temat             │  font-style: italic
+│   swojej dziedziny..."                │  border-left: 3px solid red
+│                                        │
+│  [PROFIL] [ZADAJ PYTANIE] [VIDEO]     │  gap: 8px
+│                                        │
+└────────────────────────────────────────┘
+```
+
+### 4. KARTA VIDEO
+```
+┌────────────────────────────────────────┐
+│  ┌──────────────────────────────────┐  │
+│  │                                  │  │
+│  │         ▶ PLAY BUTTON            │  │  centered, 64x64px
+│  │         (thumbnail)              │  │
+│  │                                  │  │
+│  │  ┌────────────────────────────┐  │  │
+│  │  │ 🔴 23:45                   │  │  │  duration badge
+│  │  └────────────────────────────┘  │  │  bottom-right
+│  └──────────────────────────────────┘  │
+│                                        │
+│  Tytuł video na 2 linijki              │
+│                                        │
+│  👨‍⚕️ Prof. Jan Nowak                   │
+│  👁️ 2,341 • 🎓 2 pkt CME              │
+│                                        │
+└────────────────────────────────────────┘
+```
+
+### 5. SIDEBAR SEKCJA
+```
+┌──────────────────────────────────┐
+│                                  │
+│  📰 NAJCZĘŚCIEJ CZYTANE          │  font-weight: 700
+│  ─────────────────────────────   │  border-bottom: 3px solid red
+│                                  │
+│  1. Tytuł artykułu na 2 linie   │  counter + title
+│     [👁️ 2,341]                   │  views badge
+│  ─────────────────────────────   │  border-bottom: 1px dashed
+│                                  │
+│  2. Tytuł artykułu...           │
+│     [👁️ 1,892]                   │
+│  ─────────────────────────────   │
+│                                  │
+│  3. Tytuł artykułu...           │
+│     [👁️ 1,456]                   │
+│                                  │
+│  [ZOBACZ WSZYSTKIE →]            │
+│                                  │
+└──────────────────────────────────┘
+
+background: #F8F8F8
+border-radius: 16px
+padding: 24px
+```
+
+---
+
+## 📱 RESPONSYWNOŚĆ
+
+```css
+/* Desktop XL */
+@media (min-width: 1400px) {
+  .container { max-width: 1400px; }
+  .bento-grid { grid-template-columns: repeat(12, 1fr); }
+}
+
+/* Desktop */
+@media (min-width: 1024px) and (max-width: 1399px) {
+  .main-layout { grid-template-columns: 1fr 280px; }
+}
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .main-layout { grid-template-columns: 1fr; }
+  .sidebar { display: none; } /* lub na dole */
+  .bento-grid { grid-template-columns: repeat(6, 1fr); }
+  .card-large { grid-column: span 6; }
+  .card-medium { grid-column: span 3; }
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+  .bento-grid { grid-template-columns: 1fr; }
+  .card-large, .card-medium, .card-small { grid-column: span 1; }
+  section { padding: 32px 16px; }
+  .card { padding: 16px; }
+}
+```
+
+---
+
+## 🎬 ANIMACJE I INTERAKCJE
+
+### Scroll Animations (Intersection Observer)
+```javascript
+// Elementy pojawiające się przy scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.animate-on-scroll').forEach(el => {
+  observer.observe(el);
+});
+```
+
+### Hover Effects
+```css
+/* Karty */
+.card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* Obrazki w kartach */
+.card-image {
+  overflow: hidden;
+  border-radius: 12px;
+}
+.card-image img {
+  transition: transform 0.4s ease;
+}
+.card:hover .card-image img {
+  transform: scale(1.05);
+}
+
+/* Linki */
+.link {
+  position: relative;
+}
+.link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #C41E3A;
+  transition: width 0.3s ease;
+}
+.link:hover::after {
+  width: 100%;
+}
+```
+
+---
+
+## 📦 PODSUMOWANIE DLA REPLIT
+
+### ZACHOWAJ:
+1. ✅ Kolorystykę czerwono-białą TVM24
+2. ✅ Układ: header → hero → content + sidebar
+3. ✅ Czerwone pill badges kategorii
+4. ✅ Strukturę nawigacji
+
+### ZMODERNIZUJ:
+1. 🔄 Czcionki → Inter + JetBrains Mono
+2. 🔄 Border-radius → 12-24px (zaokrąglone)
+3. 🔄 Cienie → soft shadows (blur)
+4. 🔄 Spacing → więcej oddechu (24-64px)
+5. 🔄 Animacje → micro-interactions na hover
+6. 🔄 Grid → CSS Grid (bento layout)
+7. 🔄 Karty → glassmorphism effect
+8. 🔄 Przyciski → gradient + shadow
+
+### DODAJ:
+1. ➕ Scroll animations (fade-in)
+2. ➕ Sticky header z blur
+3. ➕ Progress bar przy video
+4. ➕ Skeleton loading states
+5. ➕ Dark mode support (opcjonalnie)
+
+---
+
+## 🔧 TECH STACK SUGEROWANY
+
+```
+Frontend:
+- HTML5 + CSS3 (Custom Properties)
+- Vanilla JS lub React
+- CSS Grid + Flexbox
+- Intersection Observer API
+
+Opcjonalnie:
+- Tailwind CSS (utility classes)
+- GSAP (zaawansowane animacje)
+- Swiper.js (karuzele)
+```
+
+---
+
+Ta specyfikacja pozwala zachować **rozpoznawalność marki TVM24** jednocześnie wprowadzając **nowoczesne trendy 2026**: zaokrąglenia, miękkie cienie, animacje, lepszą typografię i więcej przestrzeni.
