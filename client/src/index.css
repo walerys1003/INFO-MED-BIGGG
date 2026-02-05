@@ -9,76 +9,65 @@
   --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
 
   /* Premium "TVM24 Redesign" 2026 Palette */
-  --color-brand-primary: #C41E3A; /* Classic deep red - Trusted */
-  --color-brand-dark: #8B0000; /* Darker, authoritative red */
-  --color-brand-light: #EF4444; /* Vivid red for modern accents */
+  --color-brand-primary: #C41E3A; /* Classic deep red */
+  --color-brand-dark: #8B0000; /* Darker red */
+  --color-brand-light: #EF4444; /* Vivid red */
   
-  --color-accent-navy: #0F172A; /* Deep Navy - Professional */
-  --color-accent-slate: #334155; /* Slate - Technical */
-  --color-accent-blue: #0284C7; /* Link blue - Information */
+  --color-accent-navy: #0F172A; /* Deep Navy */
+  --color-accent-slate: #334155; /* Slate */
   
-  --color-surface-white: #FFFFFF;
-  --color-surface-off-white: #FAFAFA; /* Warmer, paper-like background */
-  --color-surface-light: #F8FAFC;
-  --color-surface-muted: #F1F5F9;
+  --color-text-primary: #111827;
+  --color-text-secondary: #4B5563;
   
-  --color-text-primary: #111827; /* Near black - Sharp contrast */
-  --color-text-secondary: #4B5563; /* Gray-600 */
-  --color-text-tertiary: #9CA3AF;
-  --color-text-inverse: #FFFFFF;
-
-  --color-border-light: #E5E7EB; /* Gray-200 */
-  --color-border-default: #D1D5DB; /* Gray-300 */
-  --color-border-strong: #9CA3AF; /* Gray-400 */
-
-  /* Missing variable that caused the error */
-  --color-border: #E5E7EB;
-
-  /* Specialization Colors */
-  --color-spec-onkologia: #C41E3A; --color-spec-onkologia-light: #FEF2F2;
-  --color-spec-kardiologia: #BE123C; --color-spec-kardiologia-light: #FFF1F2;
-  --color-spec-neurologia: #2563EB; --color-spec-neurologia-light: #EFF6FF;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
   
-  --radius: 0px; /* SHARP corners for the "Classic News" feel */
-  
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
-  --shadow-elevated: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-soft: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+  --shadow-glow: 0 0 15px rgba(196, 30, 58, 0.3);
+  --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
 }
 
 @layer base {
   * {
-    @apply border-border;
+    border-color: #E5E7EB; /* Default border color instead of @apply border-border */
   }
   body {
-    @apply font-sans antialiased bg-[#FAFAFA] text-slate-900;
+    @apply font-sans antialiased bg-[#F8F9FA] text-slate-900;
   }
   
-  /* Typography Scale - Newspaper Elegance */
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-serif);
     color: var(--color-text-primary);
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.01em;
   }
   
-  /* Overrides for specific UI elements to keep them Sans */
   button, nav, .ui-label, .meta-text {
     font-family: var(--font-sans);
   }
 }
 
 @layer components {
-  /* The "TVM Exclusive" Card Style */
-  .news-card-premium {
-    @apply bg-white border border-slate-200 shadow-sm transition-all duration-300 hover:shadow-md hover:border-slate-300;
+  .glass-panel {
+    @apply bg-white/80 backdrop-blur-md border border-white/20 shadow-[var(--shadow-glass)];
   }
   
-  .section-header-serif {
-    @apply font-serif text-2xl font-bold text-slate-900 border-b-2 border-[#C41E3A] pb-2 mb-6 inline-block;
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lg;
   }
-
-  .red-square-badge {
-    @apply bg-[#C41E3A] text-white px-1.5 py-0.5 text-[10px] font-sans font-bold uppercase tracking-wider inline-block;
+  
+  .section-title {
+    @apply font-serif text-2xl font-bold text-slate-900 mb-6 relative inline-block;
+  }
+  
+  .section-title::after {
+    content: '';
+    @apply absolute -bottom-2 left-0 w-full h-1 bg-[#C41E3A] rounded-full;
+  }
+  
+  .badge-pill {
+    @apply px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest;
   }
 }
