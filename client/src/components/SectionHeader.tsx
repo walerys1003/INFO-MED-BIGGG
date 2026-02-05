@@ -21,7 +21,7 @@ export function SectionHeader({ title, colorVar, className, href = "#" }: Sectio
           <span className="text-xl md:text-2xl font-black uppercase tracking-tight text-slate-900 leading-none">
             INFO MED
           </span>
-          <h2 className="text-xl md:text-2xl font-black uppercase tracking-tight font-sans leading-none" style={{ color: color }}>
+          <h2 className="text-xl md:text-2xl font-black uppercase tracking-tight font-sans leading-none opacity-80" style={{ color: color }}>
             {title}
           </h2>
         </div>

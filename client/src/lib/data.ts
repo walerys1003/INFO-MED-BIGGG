@@ -108,8 +108,8 @@ export const articles: Article[] = [
   },
   {
     id: "6",
-    title: "Nowe wytyczne w leczeniu cukrzycy typu 2 u młodzieży",
-    excerpt: "Zaktualizowane standardy Polskiego Towarzystwa Diabetologicznego kładą nacisk na wczesną interwencję farmakologiczną.",
+    title: "Jak zmienia się podejście do leczenia cukrzycy typu 2 – porównanie SGLT-2 i GLP-1",
+    excerpt: "Zaawansowane systemy AI analizują tysiące publikacji naukowych, aby dostarczać syntetyczne raporty dla lekarzy.",
     category: specializations[3], // Diabetologia
     date: "10 min temu",
     type: "article",
@@ -117,17 +117,17 @@ export const articles: Article[] = [
   },
   {
     id: "7",
-    title: "Przełom w terapii RZS: Nowy lek biologiczny refundowany",
-    excerpt: "Ministerstwo Zdrowia ogłosiło nową listę refundacyjną obejmującą innowacyjne terapie reumatologiczne.",
+    title: "Wpływ terapii immunomodulacyjnych na leczenie RZS – najnowsze wyniki badań",
+    excerpt: "Dynamiczne raporty na temat skuteczności leków i terapii – AI porównuje wyniki badań i generuje przejrzyste podsumowania.",
     category: specializations[5], // Reumatologia
     date: "1 godz. temu",
     type: "article",
     image: "/images/news-rheumatology.jpg"
   },
-   {
+  {
     id: "8",
-    title: "Epidemia grypy w odwrocie - raport PZH",
-    excerpt: "Liczba zachorowań spada trzeci tydzień z rzędu, jednak eksperci ostrzegają przed drugą falą.",
+    title: "Które terapie biologiczne w onkologii wykazują najlepszą skuteczność w 2026 roku?",
+    excerpt: "AI-Generated Medical Insights – codziennie aktualizowane raporty AI, analizujące najważniejsze zmiany w terapii i diagnostyce.",
     category: specializations[10], // Infekcjologia
     date: "3 godz. temu",
     type: "article",

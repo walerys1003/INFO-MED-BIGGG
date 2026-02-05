@@ -1,0 +1,63 @@
+INFO MED – Centrum Wiedzy dla Specjalistów Medycznych
+INFO MED to kluczowy moduł platformy PFM (Platforma Farma Marketingu), dedykowany profesjonalistom medycznym, którzy poszukują aktualnej, rzetelnej i pogłębionej wiedzy na temat swojej specjalizacji.
+To dynamiczna przestrzeń edukacyjna i analityczna, w której lekarze, naukowcy i eksperci kliniczni mogą korzystać z:
+✅ Najświeższych informacji branżowych, tworzonych przez sztuczną inteligencję i zweryfikowanych przez ekspertów.
+✅ Zaawansowanych analiz przypadków klinicznych, pomagających w podejmowaniu decyzji terapeutycznych.
+✅ Ekskluzywnych raportów naukowych, które agregują i podsumowują najnowsze badania, ułatwiając lekarzom szybkie przyswojenie kluczowych danych.
+✅ Dedykowanych kanałów tematycznych, dostosowanych do każdej specjalizacji medycznej.
+INFO MED nie jest zwykłą bazą artykułów – to inteligentny ekosystem wiedzy, który łączy sztuczną inteligencję, doświadczenie lekarzy i interaktywne narzędzia edukacyjne, dostarczając kompleksowe wsparcie diagnostyczne i terapeutyczne.
+
+📌 Struktura i funkcjonalność INFO MED
+1️ Dedykowane kanały dla każdej specjalizacji – Twoje centrum eksperckiej wiedzy
+📡 INFO MED to unikalna przestrzeń, w której każda specjalizacja medyczna ma swój dedykowany kanał. Lekarze mogą w jednym miejscu śledzić aktualności, analizy, przypadki kliniczne i innowacyjne terapie w swojej dziedzinie.
+✅ 20 specjalizacji – precyzyjnie wyselekcjonowane tematy dla lekarzy różnych dziedzin.
+✅ Każdy kanał zawiera najnowsze badania, raporty, artykuły i interaktywne analizy przypadków.
+✅ Możliwość subskrypcji konkretnej specjalizacji i otrzymywania spersonalizowanych powiadomień.
+✅ Ekskluzywne treści dostępne tylko dla lekarzy danej dziedziny.
+📌 Lista specjalizacji dostępnych w INFO MED:
+🔹 Onkologia – najnowsze terapie celowane, immunoterapia, badania nad terapiami genowymi.
+🔹 Kardiologia – innowacje w leczeniu nadciśnienia, niewydolności serca i prewencji zawałów.
+🔹 Diabetologia – nowoczesne podejście do leczenia cukrzycy, GLP-1 i SGLT-2.
+🔹 Neurologia – nowe terapie na SM, Alzheimer, Parkinson i udary mózgu.
+🔹 Pulmonologia – aktualne wytyczne w leczeniu POChP, astmy i infekcji płucnych.
+🔹 Reumatologia – terapie biologiczne w leczeniu RZS, tocznia i spondyloartropatii.
+🔹 Gastroenterologia – przełomowe leczenie wrzodziejącego zapalenia jelita i choroby Leśniowskiego-Crohna.
+🔹 Dermatologia – innowacje w leczeniu łuszczycy, AZS i trądziku hormonalnego.
+🔹 Psychiatria – nowoczesne podejście do leczenia depresji, schizofrenii i choroby afektywnej dwubiegunowej.
+🔹 Endokrynologia – hormony, otyłość i zaburzenia metaboliczne pod lupą AI.
+🔹 Choroby zakaźne (Infekcjologia) – nowe strategie walki z COVID-19, HIV, gruźlicą i infekcjami szpitalnymi.
+🔹 Hematologia – innowacje w leczeniu białaczek, chłoniaków i niedokrwistości.
+🔹 Nefrologia – przeszczepy nerek, dializy i postępy w nefrologii eksperymentalnej.
+🔹 Anestezjologia i terapia bólu – nowe techniki znieczulenia, leki opioidowe i alternatywne metody terapii bólu.
+🔹 Alergologia – immunoterapia alergenowa i nowe biologiczne leki na astmę oskrzelową.
+🔹 Urologia – rak prostaty, terapie hormonalne i innowacje w leczeniu kamicy nerkowej.
+🔹 Oftalmologia – terapie na AMD, jaskrę i choroby rogówki.
+🔹 Ginekologia i położnictwo – nowe metody antykoncepcji, terapie hormonalne i leczenie endometriozy.
+🔹 Ortopedia i traumatologia – innowacyjne protezy, regeneracja chrząstki i leczenie osteoporozy.
+🔹 Otorynolaryngologia (Laryngologia) – terapie przewlekłych chorób zatok, nowoczesne aparaty słuchowe i diagnostyka bezdechu sennego.
+🔹 Każda specjalizacja to osobne środowisko tematyczne, które nieustannie się rozwija, dostosowując się do najnowszych odkryć naukowych i rekomendacji towarzystw medycznych.
+
+2️ Artykuły i raporty AI generowane dla każdej dziedziny medycyny
+🤖 Zaawansowane systemy AI codziennie analizują tysiące publikacji naukowych i baz danych medycznych, aby dostarczać syntetyczne raporty i przystępne analizy dla lekarzy.
+✅ AI-Generated Medical Insights – codziennie aktualizowane raporty AI, analizujące najważniejsze zmiany w terapii i diagnostyce.
+✅ Przetwarzanie tysięcy badań klinicznych z baz PubMed, ScienceDirect i Nature Medicine.
+✅ Dynamiczne raporty na temat skuteczności leków i terapii – AI porównuje wyniki badań i generuje przejrzyste podsumowania.
+✅ Infografiki i wizualizacje AI – skomplikowane dane przedstawiane w łatwo przyswajalnej formie.
+🚀 Przykładowe analizy:
+✔ „Które terapie biologiczne w onkologii wykazują najlepszą skuteczność w 2024 roku?”
+✔ „Jak zmienia się podejście do leczenia cukrzycy typu 2 – porównanie SGLT-2 i GLP-1”
+✔ „Wpływ terapii immunomodulacyjnych na leczenie RZS – najnowsze wyniki badań”
+
+3️ Patronaty profesorów i naukowców nad treściami
+INFO MED to nie tylko sztuczna inteligencja – to także wiedza czołowych ekspertów, którzy nadzorują treści i dostarczają dodatkowy komentarz naukowy.
+✅ Każda specjalizacja ma swoich patronów naukowych – wybitnych profesorów i lekarzy, którzy opiniują i weryfikują treści.
+✅ Możliwość zadawania pytań ekspertom – użytkownicy mogą komentować i uczestniczyć w dyskusjach na forum danej specjalizacji.
+✅ Interaktywne wideokasty z naukowcami – rozmowy o przełomowych terapiach i przyszłości medycyny.
+
+4️ Moduł interaktywnych przypadków klinicznych
+📊 Symulacje realnych przypadków klinicznych, które pozwalają lekarzom testować swoją wiedzę i podejmować decyzje terapeutyczne.
+✅ Studia przypadków w formie quizów i testów interaktywnych.
+✅ Ocena skuteczności różnych metod leczenia w oparciu o AI.
+✅ Symulacje terapeutyczne – lekarze mogą sprawdzić różne strategie leczenia na podstawie rzeczywistych badań klinicznych.
+
+📌 INFO MED to najbardziej kompleksowy i inteligentny moduł wiedzy medycznej w PFM, łączący AI, naukowców i lekarzy w jeden interaktywny ekosystem!
