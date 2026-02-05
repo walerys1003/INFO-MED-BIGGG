@@ -22,7 +22,7 @@ export function OncologyBento({ specialization, articles, heroImage }: BentoProp
       <div className="flex items-center justify-between border-b border-slate-100 pb-4">
         <h2 className="text-xl font-black uppercase tracking-tight text-slate-900 flex items-center gap-3">
            <span className="w-3 h-3 rounded-full shadow-sm" style={{ backgroundColor: color }}></span>
-           Info Med {specialization.name}
+           {specialization.name}
         </h2>
         <button className="text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-slate-900 flex items-center gap-2 group transition-colors hover:text-[--color-brand-primary]">
           Zobacz wszystkie <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
@@ -154,7 +154,7 @@ export function NeurologyBento({ specialization, articles, heroImage }: BentoPro
        <div className="flex items-center justify-between border-b border-slate-100 pb-4">
         <h2 className="text-xl font-black uppercase tracking-tight text-slate-900 flex items-center gap-3">
            <span className="w-3 h-3 rounded-full shadow-sm" style={{ backgroundColor: color }}></span>
-           Info Med {specialization.name}
+           {specialization.name}
         </h2>
         <button className="text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-slate-900 flex items-center gap-2 group transition-colors hover:text-[--color-brand-primary]">
           Zobacz wszystkie <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
@@ -271,7 +271,7 @@ export function CardiologyBento({ specialization, articles, heroImage }: BentoPr
        <div className="flex items-center justify-between border-b border-slate-100 pb-4">
         <h2 className="text-xl font-black uppercase tracking-tight text-slate-900 flex items-center gap-3">
            <span className="w-3 h-3 rounded-full shadow-sm" style={{ backgroundColor: color }}></span>
-           Info Med {specialization.name}
+           {specialization.name}
         </h2>
         <button className="text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-slate-900 flex items-center gap-2 group transition-colors hover:text-[--color-brand-primary]">
           Zobacz wszystkie <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />
@@ -396,7 +396,7 @@ export function DiabetologyBento({ specialization, articles, heroImage }: BentoP
        <div className="flex items-center justify-between border-b border-slate-100 pb-4">
         <h2 className="text-xl font-black uppercase tracking-tight text-slate-900 flex items-center gap-3">
            <span className="w-3 h-3 rounded-full shadow-sm" style={{ backgroundColor: color }}></span>
-           Info Med {specialization.name}
+           {specialization.name}
         </h2>
         <button className="text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-slate-900 flex items-center gap-2 group transition-colors hover:text-[--color-brand-primary]">
           Zobacz wszystkie <ArrowRight className="w-3 h-3 transition-transform group-hover:translate-x-1" />

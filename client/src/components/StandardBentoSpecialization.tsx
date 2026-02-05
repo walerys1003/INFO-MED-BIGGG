@@ -20,7 +20,7 @@ export function PulmonologyBento({ specialization, articles, heroImage }: BentoP
       <div className="flex items-center justify-between border-b border-slate-100 pb-3">
         <h2 className="text-xl font-black uppercase tracking-tight text-slate-900 flex items-center gap-3">
            <span className="w-3 h-3 rounded-full shadow-sm" style={{ backgroundColor: color }}></span>
-           Info Med {specialization.name}
+           {specialization.name}
         </h2>
         <button className="text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-slate-900 flex items-center gap-1 group-hover/section:text-[--color-brand-primary] transition-colors">
           Wszystkie <ArrowRight className="w-3 h-3" />
@@ -95,7 +95,7 @@ export function RheumatologyBento({ specialization, articles, heroImage }: Bento
       <div className="flex items-center justify-between border-b border-slate-100 pb-3">
         <h2 className="text-xl font-black uppercase tracking-tight text-slate-900 flex items-center gap-3">
            <span className="w-3 h-3 rounded-full shadow-sm" style={{ backgroundColor: color }}></span>
-           Info Med {specialization.name}
+           {specialization.name}
         </h2>
         <button className="text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-slate-900 flex items-center gap-1 group-hover/section:text-[--color-brand-primary] transition-colors">
           Wszystkie <ArrowRight className="w-3 h-3" />
@@ -172,7 +172,7 @@ export function GastroenterologyBento({ specialization, articles, heroImage }: B
       <div className="flex items-center justify-between border-b border-slate-100 pb-3">
         <h2 className="text-xl font-black uppercase tracking-tight text-slate-900 flex items-center gap-3">
            <span className="w-3 h-3 rounded-full shadow-sm" style={{ backgroundColor: color }}></span>
-           Info Med {specialization.name}
+           {specialization.name}
         </h2>
         <button className="text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-slate-900 flex items-center gap-1 group-hover/section:text-[--color-brand-primary] transition-colors">
           Wszystkie <ArrowRight className="w-3 h-3" />
@@ -243,7 +243,7 @@ export function DermatologyBento({ specialization, articles, heroImage }: BentoP
       <div className="flex items-center justify-between border-b border-slate-100 pb-3">
         <h2 className="text-xl font-black uppercase tracking-tight text-slate-900 flex items-center gap-3">
            <span className="w-3 h-3 rounded-full shadow-sm" style={{ backgroundColor: color }}></span>
-           Info Med {specialization.name}
+           {specialization.name}
         </h2>
         <button className="text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-slate-900 flex items-center gap-1 group-hover/section:text-[--color-brand-primary] transition-colors">
           Wszystkie <ArrowRight className="w-3 h-3" />
@@ -303,7 +303,7 @@ export function PsychiatryBento({ specialization, articles, heroImage }: BentoPr
       <div className="flex items-center justify-between border-b border-slate-100 pb-3">
         <h2 className="text-xl font-black uppercase tracking-tight text-slate-900 flex items-center gap-3">
            <span className="w-3 h-3 rounded-full shadow-sm" style={{ backgroundColor: color }}></span>
-           Info Med {specialization.name}
+           {specialization.name}
         </h2>
         <button className="text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-slate-900 flex items-center gap-1 group-hover/section:text-[--color-brand-primary] transition-colors">
           Wszystkie <ArrowRight className="w-3 h-3" />
@@ -379,7 +379,7 @@ export function EndocrinologyBento({ specialization, articles, heroImage }: Bent
       <div className="flex items-center justify-between border-b border-slate-100 pb-3">
         <h2 className="text-xl font-black uppercase tracking-tight text-slate-900 flex items-center gap-3">
            <span className="w-3 h-3 rounded-full shadow-sm" style={{ backgroundColor: color }}></span>
-           Info Med {specialization.name}
+           {specialization.name}
         </h2>
         <button className="text-[10px] font-bold uppercase tracking-widest text-slate-400 hover:text-slate-900 flex items-center gap-1 group-hover/section:text-[--color-brand-primary] transition-colors">
           Wszystkie <ArrowRight className="w-3 h-3" />

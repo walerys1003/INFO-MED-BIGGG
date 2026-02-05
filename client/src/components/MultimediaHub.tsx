@@ -139,11 +139,14 @@ export function MultimediaHub() {
                   </p>
                 </div>
                 
-                <div className="flex items-center">
+                <div className="flex items-center justify-between">
                   <button className="flex items-center gap-1.5 bg-slate-900 hover:bg-[--color-brand-primary] text-white text-[8px] font-black px-3 py-1.5 rounded-lg transition-all duration-300 uppercase tracking-wider group/btn">
                     {activeTab === 'video' ? 'Oglądaj' : activeTab === 'audio' ? 'Słuchaj' : 'Pobierz'}
                     <ChevronRight className="w-2.5 h-2.5 group-hover/btn:translate-x-0.5 transition-transform" />
                   </button>
+                  <span className="text-[7px] font-black uppercase tracking-[0.1em] text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-sm border border-emerald-100 flex items-center gap-1 group-hover:bg-emerald-600 group-hover:text-white group-hover:border-emerald-600 transition-all cursor-default">
+                    Dostęp bezpłatny
+                  </span>
                 </div>
               </div>
             </div>
